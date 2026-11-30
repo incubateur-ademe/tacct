@@ -1,7 +1,8 @@
 'use client';
 
 import { Body } from '@/design-system/base/Textes';
-import { ReactNode, useId } from 'react';
+import useWindowDimensions from '@/hooks/windowDimensions';
+import { ChangeEvent, KeyboardEvent, ReactNode, useId } from 'react';
 import { COULEURS } from './couleurs';
 import styles from './questionnaire.module.scss';
 
@@ -15,6 +16,7 @@ interface Props {
   icone?: ReactNode;
   autoFocus?: boolean;
   autoComplete?: string;
+  multiligneMobile?: boolean;
 }
 
 export const ChampTexte = ({
@@ -26,10 +28,28 @@ export const ChampTexte = ({
   erreur,
   icone,
   autoFocus = false,
-  autoComplete
+  autoComplete,
+  multiligneMobile = false
 }: Props) => {
   const id = useId();
   const idErreur = `${id}-erreur`;
+  const { width } = useWindowDimensions();
+  const multiligne = multiligneMobile && width !== undefined && width <= 620;
+
+  const classeSaisie = `${styles.champSaisie} ${icone ? styles.champSaisieAvecIcone : ''} ${
+    erreur ? styles.champSaisieErreur : ''
+  }`;
+  const attributsCommuns = {
+    id,
+    placeholder,
+    value,
+    autoFocus,
+    autoComplete,
+    'aria-invalid': !!erreur,
+    'aria-describedby': erreur ? idErreur : undefined,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      onChange(event.target.value)
+  };
 
   return (
     <div className={styles.champ}>
@@ -44,20 +64,18 @@ export const ChampTexte = ({
             {icone}
           </span>
         )}
-        <input
-          id={id}
-          type={type}
-          className={`${styles.champSaisie} ${icone ? styles.champSaisieAvecIcone : ''} ${
-            erreur ? styles.champSaisieErreur : ''
-          }`}
-          placeholder={placeholder}
-          value={value}
-          autoFocus={autoFocus}
-          autoComplete={autoComplete}
-          aria-invalid={!!erreur}
-          aria-describedby={erreur ? idErreur : undefined}
-          onChange={(event) => onChange(event.target.value)}
-        />
+        {multiligne ? (
+          <textarea
+            {...attributsCommuns}
+            rows={2}
+            className={`${classeSaisie} ${styles.champSaisieMultiligne}`}
+            onKeyDown={(event: KeyboardEvent<HTMLTextAreaElement>) => {
+              if (event.key === 'Enter') event.preventDefault();
+            }}
+          />
+        ) : (
+          <input {...attributsCommuns} type={type} className={classeSaisie} />
+        )}
       </div>
       {erreur && (
         <div id={idErreur} role="alert">

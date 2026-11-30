@@ -103,6 +103,7 @@ export const QuestionProfil = ({
             value={profilAutre}
             onChange={onChangementProfilAutre}
             erreur={erreurProfilAutre}
+            multiligneMobile
           />
         </div>
       )}
