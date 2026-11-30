@@ -21,9 +21,9 @@ const FeuxForetCharts = (props: Props) => {
     0
   );
   const onglets = [
+    ...(carte ? ['Cartographie'] : []),
     ...(sumTypes > 3 ? ['Répartition'] : []),
-    'Évolution',
-    ...(carte ? ['Cartographie'] : [])
+    'Évolution'
   ];
   const ongletActif = onglets.includes(datavizTab) ? datavizTab : onglets[0];
 

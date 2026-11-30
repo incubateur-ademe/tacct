@@ -35,7 +35,7 @@ export const FeuxDeForet = (props: {
   const code = searchParams.get('code')!;
   const type = searchParams.get('type')!;
   const libelle = searchParams.get('libelle')!;
-  const [datavizTab, setDatavizTab] = useState<string>('Répartition');
+  const [datavizTab, setDatavizTab] = useState<string>('Cartographie');
   const carte = useMemo(() => {
     const departsParCommune = new Map<string, PartCommune>();
     incendiesForet.forEach((feu) => {
