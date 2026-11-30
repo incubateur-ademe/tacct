@@ -400,3 +400,17 @@ $height-notice: 461px;
         margin: 0 0 0 1em;
     }
 }
+
+@media screen and (max-width: 1015px) {
+    .cookieConsentWrapper {
+        width: auto;
+        margin: 0;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        .acceptCookieBtn,
+        .declineCookieBtn {
+            margin: 0;
+        }
+    }
+}
