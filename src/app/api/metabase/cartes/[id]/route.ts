@@ -1,3 +1,5 @@
+import { CARTES_PUBLIQUES } from '@/components/statistiques/configuration';
+import { auth } from '@/lib/auth/authOptions';
 import { carteExiste } from '@/lib/queries/metabase/executer';
 import { lireGranularite, lirePeriode } from '@/lib/queries/metabase/periode';
 import { obtenirCarte } from '@/lib/queries/metabase/resultats';
@@ -10,6 +12,9 @@ export const GET = async (
   { params }: { params: Promise<{ id: string }> }
 ) => {
   const id = Number((await params).id);
+  if (!CARTES_PUBLIQUES.has(id) && !(await auth())) {
+    return NextResponse.json({ erreur: 'Non autorisé' }, { status: 401 });
+  }
   if (!Number.isInteger(id) || !carteExiste(id)) {
     return NextResponse.json({ erreur: 'Carte inconnue' }, { status: 404 });
   }

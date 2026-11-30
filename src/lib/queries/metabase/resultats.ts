@@ -1,5 +1,5 @@
-import { TABLEAUX_DE_BORD } from '@/app/(main)/metabase/configuration';
-import type { Bloc, BlocCarte } from '@/app/(main)/metabase/types';
+import { TABLEAUX_DE_BORD } from '@/components/statistiques/configuration';
+import type { Bloc, BlocCarte } from '@/components/statistiques/types';
 import { prisma } from '@/lib/queries/db';
 import { cleCarte, parametresParDefaut } from './cle';
 import { executerCarte } from './executer';

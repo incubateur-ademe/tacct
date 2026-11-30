@@ -5,7 +5,7 @@ import type { ResultatCarte } from '@/lib/queries/metabase/types';
 import { useRef, useState } from 'react';
 import { Grille } from './Grille';
 import styles from './metabase.module.scss';
-import { TABLEAUX_DE_BORD } from './configuration';
+import type { TableauDeBord } from './types';
 
 type Resultats = Record<string, ResultatCarte>;
 
@@ -18,15 +18,15 @@ const chargerResultats = async (id: number): Promise<Resultats> => {
   }
 };
 
-export const TableauxDeBord = ({ initiaux }: { initiaux: Resultats }) => {
-  const premier = TABLEAUX_DE_BORD[0];
+export const TableauxDeBord = ({ tableaux, initiaux }: { tableaux: TableauDeBord[]; initiaux: Resultats }) => {
+  const premier = tableaux[0];
   const [actif, setActif] = useState(premier.nom);
   const [resultats, setResultats] = useState<Record<number, Resultats>>({ [premier.id]: initiaux });
   const demandes = useRef(new Set([premier.id]));
 
   const changer = (nom: string) => {
     setActif(nom);
-    const tableau = TABLEAUX_DE_BORD.find((candidat) => candidat.nom === nom);
+    const tableau = tableaux.find((candidat) => candidat.nom === nom);
     if (!tableau || demandes.current.has(tableau.id)) return;
     demandes.current.add(tableau.id);
     void chargerResultats(tableau.id).then((recus) =>
@@ -36,14 +36,14 @@ export const TableauxDeBord = ({ initiaux }: { initiaux: Resultats }) => {
 
   return (
     <Onglets
-      onglets={TABLEAUX_DE_BORD.map((tableau) => ({ libelle: tableau.nom }))}
+      onglets={tableaux.map((tableau) => ({ libelle: tableau.nom }))}
       ongletActif={actif}
       onChange={changer}
       variante="souligne"
-      ariaLabel="Tableaux de bord Metabase"
+      ariaLabel="Tableaux de bord"
     >
       <div className={styles.panneaux}>
-        {TABLEAUX_DE_BORD.map((tableau) => {
+        {tableaux.map((tableau) => {
           const recus = resultats[tableau.id];
           if (!recus && tableau.nom !== actif) return null;
           return (

@@ -98,7 +98,7 @@ const pagePublique: TableauDeBord = {
 
 const pagePrivee: TableauDeBord = {
   id: 5,
-  nom: 'Page stats privée',
+  nom: 'Stats privées',
   blocs: [
     { type: 'titre', texte: 'North Star', position: { ligne: 0, colonne: 0, largeur: 24, hauteur: 1 } },
     {
@@ -339,7 +339,7 @@ const tableauUsages: Omit<BlocCarte, 'position'> = {
 
 const pageComptes: TableauDeBord = {
   id: 6,
-  nom: 'Page comptes utilisateur',
+  nom: 'Comptes utilisateurs',
   blocs: [
     {
       type: 'carte',
@@ -397,7 +397,7 @@ const pageComptes: TableauDeBord = {
 
 const pageTacctoscope: TableauDeBord = {
   id: 7,
-  nom: 'Page TACCToscope',
+  nom: 'TACCToscope',
   blocs: [
     {
       type: 'carte',
@@ -471,3 +471,11 @@ const pageTacctoscope: TableauDeBord = {
 };
 
 export const TABLEAUX_DE_BORD: TableauDeBord[] = [pagePublique, pagePrivee, pageComptes, pageTacctoscope];
+
+export const TABLEAU_PUBLIC = pagePublique;
+
+export const TABLEAUX_PRIVES: TableauDeBord[] = [pagePrivee, pageTacctoscope, pageComptes];
+
+export const CARTES_PUBLIQUES = new Set(
+  pagePublique.blocs.flatMap((bloc) => (bloc.type === 'carte' ? [bloc.carte] : []))
+);
