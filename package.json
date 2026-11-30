@@ -20,6 +20,7 @@
     "metabase:precalcul": "node etl/precalculMetabase.mjs",
     "build:etl": "esbuild etl/index.mjs --bundle --platform=node --format=cjs --outfile=dist/etl.js",
     "build:etl-population": "esbuild etl/runPopulation.mjs --bundle --platform=node --format=cjs --outfile=dist/etlPopulation.js",
+    "build:surveiller-cron": "esbuild etl/surveillerCron.mjs --bundle --platform=node --format=cjs --outfile=dist/surveillerCron.js",
     "eslint": "eslint --fix ./src",
     "test": "jest",
     "test:e2e": "playwright test"
