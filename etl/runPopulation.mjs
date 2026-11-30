@@ -93,22 +93,29 @@ async function loadPopulation() {
     );
     if (!resp.ok)
         throw new Error(`Erreur chargement population: ${resp.status}`);
-    const buffer = await resp.arrayBuffer();
-    const workbook = XLSX.read(buffer, { type: 'array' });
+    const workbook = XLSX.read(await resp.arrayBuffer(), {
+        type: 'array',
+        dense: true,
+        cellFormula: false,
+        cellHTML: false,
+        cellText: false
+    });
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1, range: 5 }); // header=5 (0-indexed)
-    const headers = jsonData[0];
-    const rows = jsonData.slice(1).map((row) => {
-        const obj = {};
-        headers.forEach((h, i) => (obj[h] = row[i]));
-        return obj;
-    });
-    return rows
-        .map((row) => ({
-            code_geographique: row['CODGEO'],
-            population_2023: row['PMUN2023']
-        }))
-        .filter((row) => row.code_geographique && row.population_2023);
+    const iCode = jsonData[0].indexOf('CODGEO');
+    const iPopulation = jsonData[0].indexOf('PMUN2023');
+    if (iCode === -1 || iPopulation === -1) {
+        throw new Error('Colonnes CODGEO ou PMUN2023 absentes du fichier population');
+    }
+    const population = [];
+    for (let i = 1; i < jsonData.length; i++) {
+        const code_geographique = jsonData[i][iCode];
+        const population_2023 = jsonData[i][iPopulation];
+        if (code_geographique && population_2023) {
+            population.push({ code_geographique, population_2023 });
+        }
+    }
+    return population;
 }
 
 async function loadTerritoires() {
@@ -123,7 +130,7 @@ async function loadTerritoires() {
 
 async function loadSirenCode() {
     const resp = await fetch(
-        'https://data.smartidf.services/api/explore/v2.1/catalog/datasets/georef-france-matching-siren-code/exports/csv?lang=fr&timezone=Europe%2FBerlin&use_labels=true&delimiter=%3B'
+        'https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/georef-france-matching-siren-code/exports/csv?lang=fr&timezone=Europe%2FBerlin&use_labels=true&delimiter=%3B'
     );
     if (!resp.ok)
         throw new Error(`Erreur chargement siren_code: ${resp.status}`);
