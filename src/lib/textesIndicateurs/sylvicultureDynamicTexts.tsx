@@ -152,12 +152,12 @@ export const EmploisSylvicultureDynamicText = ({
   return (
     <Body weight="bold" style={style}>
       {avertissementCommune}
-      {lieu.charAt(0).toUpperCase() + lieu.slice(1)}, la
-      sylviculture, l’exploitation forestière et le travail du bois
-      représentent {part < 0.1 ? 'moins de 0,1' : Round(part, 1)}&nbsp;% des
-      postes salariés, soit {numberWithSpacesRegex(postes)}{' '}
-      {postes === 1 ? 'poste' : 'postes'}. En France, cette part est de
-      0,3&nbsp;%.
+      {lieu.charAt(0).toUpperCase() + lieu.slice(1)}, la sylviculture,
+      l’exploitation forestière et le travail du bois cumulés représentent{' '}
+      {numberWithSpacesRegex(postes)}{' '}
+      {postes === 1 ? 'poste salarié' : 'postes salariés'}, soit{' '}
+      {part < 0.1 ? 'moins de 0,1' : Round(part, 1)}&nbsp;% de l’ensemble des
+      postes salariés. En France, cette part est de 0,3&nbsp;%.
     </Body>
   );
 };

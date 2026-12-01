@@ -120,7 +120,7 @@ export const DonneesSylviculture = ({
         </div>
 
         {/* Emplois de la sylviculture */}
-        <div id="Emplois-de-la-sylviculture" className={styles.indicateurWrapper}>
+        <div id="Emplois-de-la-sylviculture" className={styles.indicateurMapWrapper}>
           <div className={styles.h3Titles}>
             <H3 style={{ color: 'var(--principales-vert)', fontSize: '1.25rem' }}>
               Emplois de la sylviculture

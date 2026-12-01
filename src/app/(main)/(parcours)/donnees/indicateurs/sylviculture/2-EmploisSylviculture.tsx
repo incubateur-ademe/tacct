@@ -1,10 +1,10 @@
 'use client';
 
-import { MicroPieChart } from '@/components/charts/MicroDataviz';
-import { PieChartEmploisSylviculture } from '@/components/charts/sylviculture/pieChartEmploisSylviculture';
+import { MicroNumberCircle } from '@/components/charts/MicroDataviz';
 import { ExportButton } from '@/components/exports/ExportButton';
 import { ReadMoreFade } from '@/components/utils/ReadMoreFade';
 import { CustomTooltipNouveauParcours } from '@/components/utils/Tooltips';
+import { Body } from '@/design-system/base/Textes';
 import { EmploisSylvicultureModel } from '@/lib/postgres/models';
 import { EmploisSylvicultureText } from '@/lib/staticTexts';
 import { sansDoublonArrondissements } from '@/lib/territoireData/arrondissements';
@@ -14,7 +14,8 @@ import { IndicatorExportTransformations } from '@/lib/utils/export/environmental
 import { useSearchParams } from 'next/navigation';
 import styles from '../../explorerDonnees.module.scss';
 import { sumProperty } from '../fonctions';
-import { SourceExport } from '../SourceExport';
+
+const SOURCE = 'Source : INSEE, Flores 2024 (consultée en novembre 2026)';
 
 export const EmploisSylviculture = ({
   emploisSylviculture
@@ -41,42 +42,19 @@ export const EmploisSylviculture = ({
   const postes = donneesReferencees ? postesSylviculture + postesTravailBois : null;
   const part =
     postes !== null && postesTotal > 0 ? (100 * postes) / postesTotal : null;
-
-  const partDe = (valeur: number) =>
-    postesTotal > 0 ? (100 * valeur) / postesTotal : 0;
-  const postesAutres = Math.max(0, postesTotal - postesSylviculture - postesTravailBois);
-  const graphData = [
-    {
-      id: 'Sylviculture et exploitation forestière',
-      label: 'Sylviculture et exploitation forestière',
-      value: partDe(postesSylviculture),
-      count: postesSylviculture
-    },
-    {
-      id: 'Travail du bois',
-      label: 'Travail du bois',
-      value: partDe(postesTravailBois),
-      count: postesTravailBois
-    },
-    {
-      id: 'Autres secteurs',
-      label: 'Autres secteurs',
-      value: partDe(postesAutres),
-      count: postesAutres
-    }
-  ];
   const exportData =
     IndicatorExportTransformations.sylviculture.EmploisSylviculture(territoire);
 
   return (
-    <div className={styles.datavizContainer}>
-      <div className={styles.dataTextWrapper}>
+    <>
+      <div className={styles.datavizMapContainer}>
         <div className={styles.chiffreDynamiqueWrapper}>
-          {part !== null && (
-            <MicroPieChart
-              pourcentage={part}
-              arrondi={1}
-              ariaLabel="Part de la sylviculture, de l’exploitation forestière et du travail du bois dans les postes salariés"
+          {postes !== null && part !== null && (
+            <MicroNumberCircle
+              valeur={postes}
+              arrondi={0}
+              unite={postes <= 1 ? 'poste' : 'postes'}
+              ariaLabel="Postes salariés de la sylviculture, de l’exploitation forestière et du travail du bois"
             />
           )}
           <div className={styles.text}>
@@ -92,33 +70,46 @@ export const EmploisSylviculture = ({
             />
           </div>
         </div>
-        <div className="mt-4">
-          <ReadMoreFade maxHeight={500}>
+        <div className="mt-4 pr-5" style={{ paddingBottom: '2rem' }}>
+          <ReadMoreFade maxHeight={150}>
             <EmploisSylvicultureText />
           </ReadMoreFade>
         </div>
       </div>
-      <div className={styles.datavizWrapper}>
-        <PieChartEmploisSylviculture
-          graphData={graphData}
-          donneesReferencees={donneesReferencees}
-        />
-        <SourceExport
-          source="INSEE, Flores 2024 (consultée en novembre 2026)"
-          anchor="Emplois-de-la-sylviculture"
-          condition={exportData.length > 0 && donneesReferencees}
-          exportComponent={
-            <ExportButton
-              data={exportData}
-              baseName="emplois_sylviculture"
-              type={type}
-              libelle={libelle}
-              code={code}
-              sheetName="Emplois de la sylviculture"
-            />
-          }
-        />
-      </div>
-    </div>
+      {exportData.length > 0 && donneesReferencees ? (
+        <div className={styles.sourcesExportMapWrapper}>
+          <Body size="sm" style={{ color: 'var(--gris-dark)' }}>
+            {SOURCE}
+          </Body>
+          <ExportButton
+            data={exportData}
+            baseName="emplois_sylviculture"
+            type={type}
+            libelle={libelle}
+            code={code}
+            sheetName="Emplois de la sylviculture"
+            anchor="Emplois-de-la-sylviculture"
+          />
+        </div>
+      ) : (
+        <div
+          className={styles.sourcesExportWrapper}
+          style={{
+            marginLeft: '-2rem',
+            borderTop: '1px solid var(--gris-medium)',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 0
+          }}
+        >
+          <Body size="sm" style={{ color: 'var(--gris-dark)' }}>
+            {SOURCE}.
+          </Body>
+          <Body size="sm" style={{ color: 'var(--gris-dark)' }}>
+            Export indisponible : données non référencées ou nulles.
+          </Body>
+        </div>
+      )}
+    </>
   );
 };
