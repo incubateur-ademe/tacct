@@ -266,6 +266,21 @@ export const MoustiqueTigreTooltip = (nomDepartement: string, valeur: string, co
   `;
 };
 
+export const DeficitFoliaireTooltip = (nomGreco: string, mediane: number, evolution: 'hausse' | 'stable', couleur: string) => {
+  return `
+    <div style="display: flex; flex-direction: column; padding: 0; width: max-content;">
+      <p style="font-size: 1rem; font-family: Marianne; font-weight: 600; margin: 0">${nomGreco}</p>
+      <div style="display: flex; flex-direction: row; padding: 0.25rem 0; gap: 0.5rem; align-items: center; width: max-content;">
+        <div
+          style="background-color: ${couleur}; width: 1rem; height: 1rem; border-radius: 2px; border: 0.5px solid #161616"
+        ></div>
+        <p style="font-size: 0.875rem; font-family: Marianne; font-weight: 400; margin: 0">Médiane 2020-2025 : ${mediane}&nbsp;%</p>
+      </div>
+      <p style="font-size: 0.875rem; font-family: Marianne; font-weight: 400; margin: 0">${evolution === 'hausse' ? 'En hausse' : 'Stable'} par rapport à la période 2015-2020</p>
+    </div>
+  `;
+};
+
 export const CanopeeTooltip = (heightM: number, color: string) => {
   return `
     <div style="display:flex;align-items:center;gap:0.5rem;padding:0.5rem;font-family:Marianne,sans-serif;font-size:0.875rem;white-space:nowrap;">

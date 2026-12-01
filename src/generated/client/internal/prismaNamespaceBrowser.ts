@@ -700,7 +700,9 @@ export const Databases_v2_table_communeScalarFieldEnum = {
   surface_commune_ha: 'surface_commune_ha',
   surface_foret_ha: 'surface_foret_ha',
   code_polem: 'code_polem',
-  libelle_polem: 'libelle_polem'
+  libelle_polem: 'libelle_polem',
+  codes_greco: 'codes_greco',
+  surfaces_greco_ha: 'surfaces_greco_ha'
 } as const
 
 export type Databases_v2_table_communeScalarFieldEnum = (typeof Databases_v2_table_communeScalarFieldEnum)[keyof typeof Databases_v2_table_communeScalarFieldEnum]

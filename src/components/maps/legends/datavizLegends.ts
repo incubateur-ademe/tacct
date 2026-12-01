@@ -932,6 +932,18 @@ export const surfaceForetLegend = surfaceForetClasses.map(
   ({ value, color }) => ({ value, color })
 );
 
+export const deficitFoliaireClasses = [
+  { min: 0, value: 'Moins de 20 %', color: couleurs.graphiques.orange[4] },
+  { min: 20, value: '20 à 25 %', color: couleurs.graphiques.orange[3] },
+  { min: 30, value: '30 à 35 %', color: couleurs.graphiques.orange[2] },
+  { min: 40, value: '40 à 45 %', color: couleurs.graphiques.orange[1] },
+  { min: 50, value: '50 % et plus', color: couleurs.graphiques.orange[5] }
+];
+
+export const deficitFoliaireLegend = deficitFoliaireClasses.map(
+  ({ value, color }) => ({ value, color })
+);
+
 export const grandAgeClasses = [
   { min: 0, value: 'Moins de 5 %', color: '#F2E4FF' },
   { min: 5, value: '5 à 10 %', color: '#D2A1FF' },

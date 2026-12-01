@@ -667,6 +667,8 @@ model databases_v2_table_commune {
   surface_foret_ha                    Float?
   code_polem                          String[]
   libelle_polem                       String[]
+  codes_greco                         String[]
+  surfaces_greco_ha                   Float[]
 
   @@index([index], map: "ix_table_commune_index")
   @@index([code_geographique], map: "table_commune_communes_index")

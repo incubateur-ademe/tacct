@@ -14,6 +14,7 @@ import styles from '../../explorerDonnees.module.scss';
 import { HauteurCanopee } from '../../indicateurs/foret/1-HauteurCanopee';
 import { SurfaceForet } from '../../indicateurs/foret/3-SurfaceForet';
 import { FeuxDeForet } from '../../indicateurs/foret/4-FeuxDeForet';
+import { DeficitFoliaire } from '../../indicateurs/foret/5-DeficitFoliaire';
 
 interface Props {
   coordonneesCommunes: {
@@ -114,6 +115,7 @@ export const DonneesForet = (
         <div
           id="Taux-de-boisement"
           className={styles.indicateurMapWrapper}
+          style={{ borderBottom: '1px solid var(--gris-medium)' }}
         >
           <div className={styles.h3Titles}>
             <H3 style={{ color: 'var(--principales-vert)', fontSize: '1.25rem' }}>
@@ -124,6 +126,21 @@ export const DonneesForet = (
             tableCommune={data.tableCommune}
             coordonneesCommunes={data.coordonneesCommunes}
           />
+        </div>
+
+        {/* Déficit foliaire */}
+        <div
+          id="Déficit-foliaire"
+          className={styles.indicateurMultipleMapsWrapper}
+        >
+          <div className={styles.h3Titles}>
+            <H3
+              style={{ color: 'var(--principales-vert)', fontSize: '1.25rem', padding: '0 2rem' }}
+            >
+              Déficit foliaire
+            </H3>
+          </div>
+          <DeficitFoliaire />
         </div>
       </section>
 
