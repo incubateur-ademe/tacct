@@ -413,7 +413,7 @@ const pageTacctoscope: TableauDeBord = {
       titre: '(TACCToscope) Liste de toutes les questions/réponses avec le nombre d’occurrences',
       visualisation: { type: 'tableau' },
       periode: 'past6months',
-      position: { ligne: 0, colonne: 12, largeur: 12, hauteur: 20 }
+      position: { ligne: 0, colonne: 12, largeur: 12, hauteur: 26 }
     },
     {
       type: 'carte',
@@ -442,6 +442,13 @@ const pageTacctoscope: TableauDeBord = {
     },
     {
       type: 'carte',
+      carte: 102,
+      titre: 'Répartition des réponses, toutes questions confondues',
+      visualisation: { type: 'tableau' },
+      position: { ligne: 20, colonne: 0, largeur: 12, hauteur: 6 }
+    },
+    {
+      type: 'carte',
       carte: 94,
       titre: '(TACCToscope) Consultations de la feuille de route',
       description:
@@ -453,7 +460,7 @@ const pageTacctoscope: TableauDeBord = {
         suffixeCategorie: ' %'
       },
       periode: 'past6months~',
-      position: { ligne: 20, colonne: 0, largeur: 24, hauteur: 9 }
+      position: { ligne: 26, colonne: 0, largeur: 24, hauteur: 9 }
     },
     {
       type: 'carte',
@@ -461,11 +468,11 @@ const pageTacctoscope: TableauDeBord = {
       titre: '(TACCToscope) Nombre de clics sur les ressources de la feuille de route',
       visualisation: { type: 'tableau' },
       periode: 'past6months~',
-      position: { ligne: 29, colonne: 0, largeur: 24, hauteur: 7 }
+      position: { ligne: 35, colonne: 0, largeur: 24, hauteur: 7 }
     },
     {
       ...tableauUsages,
-      position: { ligne: 36, colonne: 0, largeur: 24, hauteur: 10 }
+      position: { ligne: 42, colonne: 0, largeur: 24, hauteur: 10 }
     }
   ]
 };

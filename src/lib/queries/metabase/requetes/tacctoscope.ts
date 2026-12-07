@@ -213,5 +213,30 @@ export const requetesTacctoscope: Requetes = {
              COALESCE(c.titre, split_part(a.question_key, '.', 1)),
              split_part(a.question_key, '.', 2)
     ORDER BY COALESCE(c.ordre, 99), split_part(a.question_key, '.', 2)
+  `,
+
+  102: () => Prisma.sql`
+    WITH reponses AS (
+        SELECT a.value
+        FROM tacct.tacctoscope_answer a
+        JOIN tacct."user" u ON u.id = a.user_id
+        WHERE u.roles NOT LIKE '%ROLE_ADMIN%'
+    ),
+    valeurs (ordre, valeur, libelle) AS (
+        VALUES
+            (1, '1',           'Pas du tout'),
+            (2, '2',           'Plutôt pas'),
+            (3, '3',           'Plutôt'),
+            (4, '4',           'Tout à fait'),
+            (5, 'ne_sais_pas', 'Je ne sais pas')
+    )
+    SELECT
+        v.libelle                                                            AS "Réponse",
+        COUNT(r.value)                                                       AS "Nombre de réponses",
+        ROUND(100.0 * COUNT(r.value) / NULLIF(SUM(COUNT(r.value)) OVER (), 0), 1) AS "Part des réponses (%)"
+    FROM valeurs v
+    LEFT JOIN reponses r ON r.value = v.valeur
+    GROUP BY v.ordre, v.libelle
+    ORDER BY v.ordre
   `
 };
