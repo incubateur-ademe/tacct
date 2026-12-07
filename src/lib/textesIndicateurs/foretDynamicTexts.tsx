@@ -205,3 +205,121 @@ export const DeficitFoliaireDynamicText = ({
     </Body>
   );
 };
+
+export type ValeursMortaliteArbres = {
+  mortalite_2005_2013: number | null;
+  ic_2005_2013: number | null;
+  mortalite_2016_2024: number | null;
+  ic_2016_2024: number | null;
+};
+
+const MORTALITE_FRANCE = 1.1;
+const ILE_DE_FRANCE_OUEST = ['75', '78', '91', '92', '93', '94', '95'];
+const LIBELLE_ILE_DE_FRANCE_OUEST = 'Île-de-France hors Seine-et-Marne';
+
+const m3 = (valeur: number) => valeur.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+
+// Sources du texte :
+// « Chaque année, le volume des arbres qui meurent dans les forêts de {lieu} représente en moyenne {valeur} m³ par hectare » : src/lib/data/mortalite_arbres.json, champ mortalite_2016_2024 (m³/ha/an) du département ; départements du territoire déduits des codes Insee des communes (deux premiers caractères, outre-mer exclu), calcul dans src/app/(main)/(parcours)/donnees/indicateurs/foret/6-MortaliteArbres.tsx ; la période 2016-2024 n’est pas dans la phrase, elle figure dans l’infobulle
+// « contre 1,1 m³ en France métropolitaine » : IGN, Le mémento – inventaire forestier, édition 2026, p. 34, https://www.calameo.com/read/001188582b5922c10bba7 — « Cela représente en moyenne 1,1 m³/ha/an. »
+// « L’IGN ne publie qu’une valeur pour l’ensemble de l’Île-de-France hors Seine-et-Marne » : IGN, Résultats d’inventaire forestier, méthodologie 2025, p. 20, https://inventaire-forestier.ign.fr/IMG/pdf/methodologie-2025.pdf — « Seine-et-Marne d’une part et tous les autres départements de la région d’autre part (75, 78, 91 à 95), sous l’appelation « Île-de-France Ouest » » ; valeur recopiée sur ces sept départements dans mortalite_arbres.json, regroupée ici en une seule ligne
+// « l’estimation de l’IGN est trop imprécise pour être publiée » : méthodologie 2025, p. 5 — « Les résultats non significatifs ne sont pas publiés » ; un résultat autre qu’une surface est significatif si son « intervalle de confiance [est] inférieur à 80 % » ; valeur null dans mortalite_arbres.json (13, 53, 84, 85 et 2B)
+// Microdataviz (MicroNumberCircle, 6-MortaliteArbres.tsx) : valeur du département le plus touché parmi ceux du territoire, comme pour AmbroisieDynamicText
+// « Cette donnée n’est disponible que pour la France métropolitaine. » : méthodologie 2025, p. 4 — « un sondage systématique du territoire de l’Hexagone et de la Corse » ; mémento 2026, p. 10 — l’outre-mer « ne dispose pas encore d’un inventaire forestier permanent » ; formule de HauteurCanopeeDynamicText
+// « Il n’y a pas de données référencées […] » : formule standard du site
+// Points de vigilance :
+// « France métropolitaine » (Hexagone et Corse) comme dans les autres indicateurs forêts ; l’IGN écrit « En France ».
+// L’intervalle de confiance n’est pas affiché ; il atteint parfois la moitié de la valeur (Ardennes : 1,7 ± 0,9).
+export const MortaliteArbresDynamicText = ({
+  departements,
+  isOutreMer,
+  type
+}: {
+  departements: { code: string; nom: string; mortalite: number | null }[];
+  isOutreMer: boolean;
+  type: string;
+}) => {
+  const style = { color: 'var(--gris-dark)' };
+  if (isOutreMer) {
+    return (
+      <Body weight="bold" style={style}>
+        Cette donnée n’est disponible que pour la France métropolitaine.
+      </Body>
+    );
+  }
+  const zones = [
+    ...new Map(
+      departements.map((dep): [string, typeof dep] =>
+        ILE_DE_FRANCE_OUEST.includes(dep.code)
+          ? ['idf', { ...dep, nom: LIBELLE_ILE_DE_FRANCE_OUEST }]
+          : [dep.code, dep]
+      )
+    ).values()
+  ].sort(
+    (a, b) =>
+      (b.mortalite ?? -1) - (a.mortalite ?? -1) || a.nom.localeCompare(b.nom)
+  );
+  if (zones.length === 0) {
+    return (
+      <Body weight="bold" style={style}>
+        Il n’y a pas de données référencées sur le territoire que vous avez
+        sélectionné
+      </Body>
+    );
+  }
+  const lieu =
+    type === 'commune' ? 'votre commune' : type === 'epci' ? 'votre EPCI' : 'votre territoire';
+  const france = <>contre {m3(MORTALITE_FRANCE)}&nbsp;m³ en France métropolitaine</>;
+
+  if (zones.length > 1) {
+    return (
+      <Body weight="bold" style={style} htmlTag="div">
+        Votre territoire s’étend sur {departements.length} départements. Chaque
+        année, le volume des arbres qui meurent dans leurs forêts représente en
+        moyenne, par hectare :
+        <ul style={{ margin: '0.5rem 0 0.5rem 1.5rem' }}>
+          {zones.map(({ code, nom, mortalite }) => (
+            <li key={code}>
+              {nom} :{' '}
+              {mortalite === null
+                ? 'estimation trop imprécise pour être publiée'
+                : <>{m3(mortalite)}&nbsp;m³</>}
+            </li>
+          ))}
+        </ul>
+        En France métropolitaine, il est de {m3(MORTALITE_FRANCE)}&nbsp;m³.
+      </Body>
+    );
+  }
+
+  const { nom, mortalite } = zones[0];
+  if (mortalite === null) {
+    return (
+      <Body weight="bold" style={style}>
+        {type === 'departement'
+          ? 'Pour votre département'
+          : `Pour le département où se situe ${lieu} (${nom})`}
+        , l’estimation de l’IGN est trop imprécise pour être publiée.
+      </Body>
+    );
+  }
+  if (nom === LIBELLE_ILE_DE_FRANCE_OUEST) {
+    return (
+      <Body weight="bold" style={style}>
+        L’IGN ne publie qu’une valeur pour l’ensemble de l’Île-de-France hors
+        Seine-et-Marne. Chaque année, le volume des arbres qui meurent dans ses
+        forêts représente en moyenne {m3(mortalite)}&nbsp;m³ par hectare,{' '}
+        {france}.
+      </Body>
+    );
+  }
+  return (
+    <Body weight="bold" style={style}>
+      Chaque année, le volume des arbres qui meurent dans les forêts{' '}
+      {type === 'departement'
+        ? 'de votre département'
+        : `du département où se situe ${lieu} (${nom})`}{' '}
+      représente en moyenne {m3(mortalite)}&nbsp;m³ par hectare, {france}.
+    </Body>
+  );
+};

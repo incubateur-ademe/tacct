@@ -741,6 +741,31 @@ export const deficitFoliaireTooltipText = (
 );
 
 // Sources du texte :
+// « estimé par l’Inventaire forestier national de l’IGN » : IGN, Résultats d’inventaire forestier, méthodologie 2025, p. 4, https://inventaire-forestier.ign.fr/IMG/pdf/methodologie-2025.pdf — « basée sur un sondage systématique du territoire de l’Hexagone et de la Corse »
+// « qui visite deux fois les mêmes placettes de forêt, à cinq ans d’intervalle » ; « Un arbre vu vivant à la première visite et revu mort à la seconde compte dans la mortalité » : IGN, Le mémento – inventaire forestier, édition 2026, p. 35, https://www.calameo.com/read/001188582b5922c10bba7 — « des arbres recensables initialement vus vivants et revus morts lors de la seconde observation des placettes d’inventaire (cinq ans après) »
+// « le volume de leur tronc » : mémento 2026, p. 22 — « Le volume estimé englobe la tige principale depuis le niveau du sol jusqu’à une section de 7 cm de diamètre (dit volume « bois fort tige »). Le volume bois fort tige ne prend donc pas en compte le volume des branches. »
+// « ramené à l’hectare de forêt et à l’année » : mémento 2026, p. 35 — « Le résultat est annualisé. » ; src/lib/data/mortalite_arbres.json, champ mortalite_2016_2024 (m³/ha/an)
+// « en moyenne sur 2016-2024 » : mémento 2026, p. 34 — « la mortalité annuelle s’élève en moyenne à 18,1 millions de mètres cubes (Mm³/an) sur la période 2016-2024 »
+// « Un arbre mort puis coupé entre les deux visites n’y figure pas » : mémento 2026, p. 35 — « S’ils sont revus coupés, ils sont comptabilisés dans les prélèvements (page suivante) et non dans la mortalité. C’est donc une mortalité apparente qui est mesurée. »
+// « lors des crises sanitaires, où les arbres atteints sont vite abattus, la mortalité est donc sous-estimée » : IGN, Observatoire des forêts françaises, Les forêts de mon territoire, bloc « Comment évoluent les flux de bois ? », https://observatoire.foret.gouv.fr/mon-territoire — « notamment lors de crises sanitaires où les gestionnaires coupent rapidement les arbres mourants ou morts. Dans ce cas, la mortalité peut donc être sous-estimée » ; Une hausse récente des arbres morts sur pied, https://observatoire.foret.gouv.fr/themes/une-hausse-recente-des-arbres-morts-sur-pied — « il faut considérer que ces chiffres sont sous-estimés »
+// « Ce chiffre décrit tout un département, et non les forêts de votre territoire » : une seule valeur par département dans src/lib/data/mortalite_arbres.json
+// Points de vigilance :
+// « le volume de leur tronc » simplifie le volume « bois fort tige » : seuls comptent les arbres d’au moins 7,5 cm de diamètre à 1,30 m (« recensables », mémento 2026, p. 22), et le tronc est mesuré jusqu’à 7 cm de diamètre.
+// « l’hectare de forêt » est l’hectare de forêt de production, soit 95 % de la forêt (mémento 2026, p. 12 ; méthodologie 2025, p. 17 — « Il se rapporte donc à la forêt de production dont la surface est prise en compte pour les calculs de valeurs à l’hectare »).
+export const mortaliteArbresTooltipText = (
+  <Body weight="bold" size="sm">
+    Ce chiffre est estimé par l’Inventaire forestier national de l’IGN, qui
+    visite deux fois les mêmes placettes de forêt, à cinq ans d’intervalle. Un
+    arbre vu vivant à la première visite et revu mort à la seconde compte dans
+    la mortalité. Le chiffre est le volume de leur tronc, ramené à l’hectare
+    de forêt et à l’année, en moyenne sur 2016-2024. Un arbre mort puis coupé
+    entre les deux visites n’y figure pas : lors des crises sanitaires, où les
+    arbres atteints sont vite abattus, la mortalité est donc sous-estimée. Ce
+    chiffre décrit tout un département, et non les forêts de votre territoire.
+  </Body>
+);
+
+// Sources du texte :
 // « publié chaque année par la DGFiP à partir du cadastre », « au 1er janvier 2025 » : DGFiP, Fichiers des locaux et des parcelles des personnes morales, https://www.data.gouv.fr/datasets/fichiers-des-locaux-et-des-parcelles-des-personnes-morales
 // « surface de forêt dont la commune, ou l’une de ses sections, est propriétaire », « forêts situées sur d’autres communes » : description de la table databases_v2.forets_communales
 // « une commune peut en avoir acquis ailleurs, parfois il y a plusieurs siècles » : Ville de Strasbourg, Les forêts de production, https://www.strasbourg.eu/forets-production — forêts du Hohwald et de l’Oedenwald acquises au XVIe siècle, du Herrenwald (Brumath) en 1967

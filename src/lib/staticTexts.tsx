@@ -1204,6 +1204,61 @@ export const DeficitFoliaireText = () => (
   </>
 );
 
+// Sources du texte :
+// « des arbres meurent chaque année, de vieillesse, de maladie ou sous la concurrence de leurs voisins » ; « Cette mortalité naturelle reste normalement assez stable : une hausse marquée et continue signale au contraire que l’équilibre sanitaire de la forêt est perturbé » : IGN, Observatoire des forêts françaises, Une hausse récente des arbres morts sur pied, mis à jour le 06/10/2026, introduction, https://observatoire.foret.gouv.fr/themes/une-hausse-recente-des-arbres-morts-sur-pied — « Une forêt en bonne santé présente des arbres morts - de vieillesse, de maladie, de compétition - qui font partie de la dynamique du milieu. Il existe ainsi en forêt une mortalité naturelle, qui est normalement assez stable. Mais une hausse significative et continue de cet indicateur est le signe de perturbations de l’équilibre sanitaire. »
+// « a été multiplié par 2,5 entre 2005-2013 et 2016-2024 » : même page, section « Une hausse importante de la mortalité » — « entre les périodes 2005-2013 et 2016-2024, la mortalité des arbres a été multipliée par 2,5 à l’échelle nationale et toutes essences confondues » ; le lien [9] renvoie à la source n° 9 de la thématique forêts dans src/lib/sources.ts
+// « La succession des sécheresses et des fortes chaleurs affaiblit les arbres et les rend plus vulnérables. Ces conditions favorisent aussi certains insectes, comme les scolytes. » : IGN, Inventaire forestier national, résultats 2026 : la forêt à l’épreuve du changement climatique, communiqué du 7 octobre 2026, § 2, https://www.ign.fr/files/default/2026-10/CPIGN-IFN2026-071026-FR.pdf — « Les arbres sont affaiblis par la succession des sécheresses et des températures élevées, ce qui les rend plus vulnérables. Les conditions climatiques peuvent également être propices à certains insectes xylophages, notamment les scolytes. »
+// « Des maladies importées, dues à des champignons, touchent en outre fortement le frêne et le châtaignier » : communiqué IGN du 7 octobre 2026, § 2 — « des maladies fongiques importées impactent fortement le frêne et le châtaignier »
+// « Les dépérissements transforment durablement les paysages forestiers et augmentent les risques d’accident, comme les chutes de branches, au point de justifier la fermeture de certains massifs au public » : Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020, p. 6, https://agriculture.gouv.fr/telecharger/123421 — « les dépérissements transforment durablement les paysages forestiers et augmentent les risques d’accident (chutes de branches…) ou sanitaires (chenilles processionnaires du chêne ou du pin, …), justifiant la fermeture de certains massifs au public » ; le lien [10] renvoie à la source n° 10 de la thématique forêts
+// « Dans certains massifs, notamment dans le Nord-Est, la mortalité et les coupes d’arbres mourants ou morts dépassent même ce que la croissance des arbres produit de bois » ; « Les stocks de bois et de carbone constitués pendant des décennies y baissent alors brutalement » : communiqué IGN du 7 octobre 2026, § 5 — « Dans certains massifs, dans le Nord-Est notamment, la mortalité et les prélèvements (dont coupes sanitaires) dépassent la production biologique, entraînant une baisse brutale de stocks de bois et carbone constitués sur plusieurs décennies. »
+// « coupes d’arbres mourants ou morts » : IGN, Observatoire des forêts françaises, Les forêts de mon territoire, bloc « Comment évoluent les flux de bois ? », https://observatoire.foret.gouv.fr/mon-territoire — « notamment lors de crises sanitaires où les gestionnaires coupent rapidement les arbres mourants ou morts »
+// « Anticiper les risques de mortalité pour planifier le renouvellement des forêts concerne ainsi les collectivités autant que les propriétaires et les gestionnaires forestiers » : PNACC-3, mesure 38, action 3, p. 291, https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf — « Cette donnée sera utile autant aux propriétaires et gestionnaires forestiers qu’aux collectivités territoriales pour anticiper les risques de mortalité et planifier les actions de renouvellement, de récolte et d’adaptation. » ; le lien [1] renvoie à la source n° 1 de la thématique forêts
+// « le volume d’arbres morts par hectare de forêt et par an » ; « les forêts de son département » : src/lib/data/mortalite_arbres.json, champ mortalite_2016_2024 (m³/ha/an), une valeur par département
+// Points de vigilance :
+// L’action 3 du PNACC-3 porte sur des cartes de vulnérabilité des forêts, jugées utiles aux collectivités pour anticiper la mortalité ; elle ne cite pas l’indicateur de l’IGN.
+// Le communiqué parle de « prélèvements (dont coupes sanitaires) » : « coupes d’arbres mourants ou morts » n’en reprend que la part liée aux crises sanitaires.
+// Écarté : les pertes pour la filière bois et les propriétaires (Feuille de route, p. 6), qui relèvent de la thématique Sylviculture ; le puits de carbone chiffré (HCC, rapport annuel 2026) et la mortalité par essence (mémento 2026, p. 35), pour ne pas accumuler les statistiques ; le décalage d’un à quatre ans entre une sécheresse et la mort des arbres (DSF, note sur l’été 2026) ; les risques sanitaires liés aux chenilles processionnaires.
+export const MortaliteArbresText = () => (
+  <>
+    <Body size="sm">
+      Dans une forêt en bonne santé, des arbres meurent chaque année, de
+      vieillesse, de maladie ou sous la concurrence de leurs voisins. Cette
+      mortalité naturelle reste normalement assez stable : une hausse marquée
+      et continue signale au contraire que l’équilibre sanitaire de la forêt
+      est perturbé. C’est le cas en France, où le volume des arbres qui
+      meurent chaque année{' '}
+      <ScrollToSourceTag sourceNumero={9}>
+        a été multiplié par 2,5 entre 2005-2013 et 2016-2024
+      </ScrollToSourceTag>
+      . La succession des sécheresses et des fortes chaleurs affaiblit les
+      arbres et les rend plus vulnérables. Ces conditions favorisent aussi
+      certains insectes, comme les scolytes. Des maladies importées, dues à des
+      champignons, touchent en outre fortement le frêne et le châtaignier.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Cette mortalité a des conséquences directes pour le territoire. Les
+      dépérissements transforment durablement les paysages forestiers et
+      augmentent les risques d’accident, comme les chutes de branches, au point
+      de{' '}
+      <ScrollToSourceTag sourceNumero={10}>
+        justifier la fermeture de certains massifs au public
+      </ScrollToSourceTag>
+      . Dans certains massifs, notamment dans le Nord-Est, la mortalité et les
+      coupes d’arbres mourants ou morts dépassent même ce que la croissance des
+      arbres produit de bois. Les stocks de bois et de carbone constitués
+      pendant des décennies y baissent alors brutalement. Anticiper les risques
+      de mortalité pour planifier le renouvellement des forêts{' '}
+      <ScrollToSourceTag sourceNumero={1}>
+        concerne ainsi les collectivités autant que les propriétaires et les
+        gestionnaires forestiers
+      </ScrollToSourceTag>
+      . Pour situer le territoire, le volume d’arbres morts par hectare de
+      forêt et par an indique à quel point les forêts de son département sont
+      touchées.
+    </Body>
+  </>
+);
+
 {
   /* Sylviculture */
 }

@@ -231,6 +231,18 @@ export const sourcesEtudes = {
       url: 'https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf',
       texte:
         'IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, juillet 2026'
+    },
+    {
+      numero: 9,
+      url: 'https://observatoire.foret.gouv.fr/themes/une-hausse-recente-des-arbres-morts-sur-pied',
+      texte:
+        'IGN, Observatoire des forêts françaises, Une hausse récente des arbres morts sur pied, octobre 2026'
+    },
+    {
+      numero: 10,
+      url: 'https://agriculture.gouv.fr/telecharger/123421',
+      texte:
+        'Ministère de l’Agriculture, Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020'
     }
   ]
 };

@@ -15,6 +15,7 @@ import { HauteurCanopee } from '../../indicateurs/foret/1-HauteurCanopee';
 import { SurfaceForet } from '../../indicateurs/foret/3-SurfaceForet';
 import { FeuxDeForet } from '../../indicateurs/foret/4-FeuxDeForet';
 import { DeficitFoliaire } from '../../indicateurs/foret/5-DeficitFoliaire';
+import { MortaliteArbres } from '../../indicateurs/foret/6-MortaliteArbres';
 
 interface Props {
   coordonneesCommunes: {
@@ -132,6 +133,7 @@ export const DonneesForet = (
         <div
           id="Déficit-foliaire"
           className={styles.indicateurMultipleMapsWrapper}
+          style={{ borderBottom: '1px solid var(--gris-medium)' }}
         >
           <div className={styles.h3Titles}>
             <H3
@@ -144,6 +146,21 @@ export const DonneesForet = (
             tableCommune={data.tableCommune}
             contourTerritoire={data.contourTerritoire}
           />
+        </div>
+
+        {/* Mortalité des arbres */}
+        <div
+          id="Mortalité-des-arbres"
+          className={styles.indicateurMultipleMapsWrapper}
+        >
+          <div className={styles.h3Titles}>
+            <H3
+              style={{ color: 'var(--principales-vert)', fontSize: '1.25rem', padding: '0 2rem' }}
+            >
+              Mortalité des arbres
+            </H3>
+          </div>
+          <MortaliteArbres coordonneesCommunes={data.coordonneesCommunes} />
         </div>
       </section>
 

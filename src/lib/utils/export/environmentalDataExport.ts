@@ -26,7 +26,7 @@ import {
   SurfacesAgricolesModel,
   TableCommuneModel
 } from '@/lib/postgres/models';
-import type { ValeursGreco } from '@/lib/textesIndicateurs/foretDynamicTexts';
+import type { ValeursGreco, ValeursMortaliteArbres } from '@/lib/textesIndicateurs/foretDynamicTexts';
 import { parsePostgresArray } from '../reusableFunctions/parsePostgresArray';
 import { Round } from '../reusableFunctions/round';
 
@@ -929,7 +929,16 @@ export const IndicatorExportTransformations = {
           }
         ];
       });
-    }
+    },
+    MortaliteArbres: (valeurs: Record<string, ValeursMortaliteArbres>) =>
+      Object.entries(valeurs).map(([code, el]) => ({
+        'Code département': code,
+        Département: (departementsNoms as Record<string, string>)[code],
+        'Mortalité des arbres, 2016-2024 (m³/ha/an)': el.mortalite_2016_2024 ?? 'estimation trop imprécise',
+        'Intervalle de confiance à 95 %, 2016-2024 (± m³/ha/an)': el.ic_2016_2024 ?? 'estimation trop imprécise',
+        'Mortalité des arbres, 2005-2013 (m³/ha/an)': el.mortalite_2005_2013 ?? 'estimation trop imprécise',
+        'Intervalle de confiance à 95 %, 2005-2013 (± m³/ha/an)': el.ic_2005_2013 ?? 'estimation trop imprécise'
+      }))
   }
 };
 

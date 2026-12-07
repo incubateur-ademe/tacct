@@ -944,6 +944,24 @@ export const deficitFoliaireLegend = deficitFoliaireClasses.map(
   ({ value, color }) => ({ value, color })
 );
 
+export const mortaliteArbresClasses = [
+  { min: 0, value: '0,5 ou moins', color: couleurs.graphiques.rouge[4] },
+  { min: 0.6, value: '0,6 à 1', color: couleurs.graphiques.rouge[3] },
+  { min: 1.1, value: '1,1 à 1,5', color: couleurs.graphiques.rouge[2] },
+  { min: 1.6, value: '1,6 à 2', color: couleurs.graphiques.rouge[1] },
+  { min: 2.1, value: 'Plus de 2', color: couleurs.graphiques.rouge[5] }
+];
+
+export const mortaliteArbresNonSignificatif = {
+  value: 'Estimation trop imprécise',
+  color: couleurs.gris.medium
+};
+
+export const mortaliteArbresLegend = [
+  ...mortaliteArbresClasses.map(({ value, color }) => ({ value, color })),
+  mortaliteArbresNonSignificatif
+];
+
 export const grandAgeClasses = [
   { min: 0, value: 'Moins de 5 %', color: '#F2E4FF' },
   { min: 5, value: '5 à 10 %', color: '#D2A1FF' },

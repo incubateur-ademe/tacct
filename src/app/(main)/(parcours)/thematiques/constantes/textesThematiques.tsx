@@ -158,7 +158,7 @@ export const sommaireThematiques = {
         id: 'section1',
         thematique: 'Forêts',
         icone: '🌳',
-        sousCategories: ['Taux de boisement', 'Déficit foliaire']
+        sousCategories: ['Taux de boisement', 'Déficit foliaire', 'Mortalité des arbres']
       },
       {
         id: 'section2',
