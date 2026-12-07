@@ -1052,7 +1052,7 @@ export const SurfaceForetText = () => (
 // « Lors des fortes chaleurs, l’air reste plus frais sous un couvert forestier haut et dense qu’à découvert » : Zellweger et al. 2019, résumé, https://hal.science/hal-02357312 ; Gril et al. 2023, § 3.2, https://hal.science/hal-04556088/document
 // « qui atténue les extrêmes de température » : Zellweger et al. 2019, résumé ; Gril et al. 2023, résumé
 // « et fait de la forêt un lieu de fraîcheur pour les habitants pendant les canicules » : Gril et al. 2023, résumé
-// « un peuplement bas et clairsemé, comme une coupe rase ou une jeune régénération, protège peu et peut même les accentuer » : Gril et al. 2023, discussion et résumé ; le lien [3] renvoie à la source n° 3 de la thématique forêts
+// « un peuplement bas et clairsemé, comme une coupe rase ou une jeune régénération, protège peu et peut même les accentuer » : Gril et al. 2023, discussion et résumé ; le lien [6] renvoie à la source n° 6 de la thématique forêts
 // « Ce qui fait la valeur d’une forêt haute la rend aussi plus vulnérable » : transition, sans source propre
 // « face aux tempêtes, un peuplement devient d’autant plus instable que ses arbres sont hauts » : Académie d’agriculture de France, fiche 5.02, point v, https://www.academie-agriculture.fr/system/files_force/publications/notes-synthese/fiche502tempetesfinal.pdf?download=1 ; Bonnesoeur et al. 2013, résumé, https://hal.archives-ouvertes.fr/hal-01001037
 // « et lors des sécheresses, la mortalité des grands arbres augmente souvent davantage que celle des petits » : Bennett et al. 2015, résumé, https://pubs.usgs.gov/publication/70160726 ; Stovall et al. 2019, résumé, https://pmc.ncbi.nlm.nih.gov/articles/PMC6763443/
@@ -1068,7 +1068,7 @@ export const HauteurCanopeeText = () => (
       température et fait de la forêt un lieu de fraîcheur pour les habitants
       pendant les canicules. À l’inverse, un peuplement bas et clairsemé, comme
       une coupe rase ou une jeune régénération,{' '}
-      <ScrollToSourceTag sourceNumero={3}>
+      <ScrollToSourceTag sourceNumero={6}>
         protège peu et peut même les accentuer
       </ScrollToSourceTag>
       .
@@ -1094,9 +1094,9 @@ export const HauteurCanopeeText = () => (
 // « là où les arbres n’ont pas survécu, il faut parfois plusieurs décennies pour que la forêt se reconstitue » : CGAAER-CGEDD, Changement climatique et extension des zones sensibles aux feux de forêts, juillet 2010, p. 18, https://agriculture.gouv.fr/sites/minagri/files/documents//rapport1796_changements_climatiques_et_feux_de_foret.pdf — « Actuellement 34 ans après, peuplement presque monospécifique de bouleau » ; « progressivement recolonisé après plusieurs décennies par des semis de sapin et épicéa »
 // « Le danger vient surtout de feux trop rapprochés » : CRPF PACA, SRGS, fiche 315001, p. 1, https://www.ofme.org/documents/ForetPrivee/srgs/315001.pdf — « C’est donc la fréquence des feux, qui met en danger la pérennité des peuplements forestiers. » ; Sénat, rapport n° 856 (2021-2022), p. 52, https://www.senat.fr/rap/r21-856/r21-8561.pdf — « la nouveauté et la menace résident dans l’accélération de la fréquence des événements »
 // « s’ils reviennent aux mêmes endroits avant qu’elle ait pu se régénérer » : INRAE 2013 — « trop fréquents aux mêmes endroits, les feux empêchent les pins de parvenir à maturité sexuelle » ; Sénat n° 856, p. 53 — « une fréquence de feu trop élevée pour permettre aux arbres d’atteindre la maturité sexuelle et se régénérer après un feu »
-// « laisser durablement place à une garrigue ou à un maquis » : INRAE 2013 — « Les arbres disparaissent et laissent place durablement à une garrigue ou un maquis. » ; Sénat n° 856, p. 53 — « le stade forestier peut basculer durablement vers des formations ligneuses basses » ; le lien [4] renvoie à la source n° 4 de la thématique forêts dans src/lib/sources.ts
+// « laisser durablement place à une garrigue ou à un maquis » : INRAE 2013 — « Les arbres disparaissent et laissent place durablement à une garrigue ou un maquis. » ; Sénat n° 856, p. 53 — « le stade forestier peut basculer durablement vers des formations ligneuses basses » ; le lien [7] renvoie à la source n° 7 de la thématique forêts dans src/lib/sources.ts
 // « et le territoire perd alors pour longtemps les services qu’elle lui rendait » : Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020, p. 6, https://agriculture.gouv.fr/telecharger/123421 — « Dans les cas extrêmes de perturbations plus intenses ou plus fréquentes (ex. incendies), c’est l’écosystème forestier dans son ensemble qui disparaîtrait brutalement dans certains territoires » ; « la régression du couvert forestier […] pourrait diminuer la fonction épuratrice de la forêt »
-// « Ce risque reste concentré en région méditerranéenne, qui totalise 75 % des surfaces incendiées entre 2000 et 2024 » : IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, livret, juillet 2026, p. 4 du PDF, https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf — « 15 000 ha incendiés par an » (2000-2024) ; « Dont 75 % en région méditerranéenne » ; le lien [5] renvoie à la source n° 5 de la thématique forêts
+// « Ce risque reste concentré en région méditerranéenne, qui totalise 75 % des surfaces incendiées entre 2000 et 2024 » : IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, livret, juillet 2026, p. 4 du PDF, https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf — « 15 000 ha incendiés par an » (2000-2024) ; « Dont 75 % en région méditerranéenne » ; le lien [8] renvoie à la source n° 8 de la thématique forêts
 // « mais il s’étend vers l’Ouest et le Nord, à des massifs jusqu’ici peu confrontés au feu » : PNACC-3, mesure 7, p. 80 et p. 84 — « extension vers l’Ouest et le Nord » ; « préparer les acteurs des territoires historiquement peu confrontés aux feux de forêts »
 // « L’anticiper fait donc partie de l’adaptation de la forêt » : Feuille de route pour l’adaptation des forêts, p. 13, priorité 6 — « Conforter le dispositif DFCI dans les régions actuellement exposées et le développer dans celles qui pourraient le devenir »
 // « la gestion forestière peut limiter l’intensité des feux en réduisant la végétation combustible » : CNPF (eforOwn), p. 4 — « seul le combustible peut être modifié afin de réduire le risque de grands incendies de forêt » ; CRFB Nouvelle-Aquitaine, 21/11/2023, p. 5, https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/3-itineraires_sylvicoles_cnpf-onf.pdf — « La réduction de la masse de combustible a un effet sur l’intensité du feu (PNUE 2022) »
@@ -1119,7 +1119,7 @@ export const FeuxForetForetText = () => (
       reconstitue. Le principal danger vient surtout des feux trop
       rapprochés : une forêt qui brûle à nouveau avant d’avoir pu se
       régénérer peut{' '}
-      <ScrollToSourceTag sourceNumero={4}>
+      <ScrollToSourceTag sourceNumero={7}>
         laisser durablement place à une garrigue ou à un maquis
       </ScrollToSourceTag>
       , et le territoire perd alors pour longtemps les services qu’elle lui
@@ -1127,7 +1127,7 @@ export const FeuxForetForetText = () => (
     </Body>
     <Body size="sm" style={{ marginTop: '1rem' }}>
       Ce risque reste concentré en région méditerranéenne, où se trouvent{' '}
-      <ScrollToSourceTag sourceNumero={5}>
+      <ScrollToSourceTag sourceNumero={8}>
         75&nbsp;% des surfaces incendiées entre 2000 et 2024
       </ScrollToSourceTag>
       , mais il s’étend vers l’ouest et le nord, à des massifs jusqu’ici peu
@@ -1142,6 +1142,64 @@ export const FeuxForetForetText = () => (
       . Pour situer le territoire, le nombre de départs de feux et les
       surfaces parcourues depuis 2006 indiquent à quelle fréquence et sur
       quelle étendue le feu l’a déjà touché.
+    </Body>
+  </>
+);
+
+// Sources du texte :
+// « L’état du feuillage est l’un des principaux indicateurs de la santé d’un arbre » : Hunziker et Gessler (WSL), EGU 2025, résumé, https://meetingorganizer.copernicus.org/EGU25/EGU25-8453.html — « Crown condition is considered as one of the most important indicators of a tree’s vitality » ; IGN, Observatoire des forêts françaises, indicateur 2.3, intertitre, https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/2-3-deficit-foliaire-et-mortalite-des-principales-essences-forestieres — « Le déficit foliaire : un indicateur de l’état de santé des arbres »
+// « un arbre affaibli perd une partie de ses feuilles ou de ses aiguilles » : Observatoire des forêts françaises, Des indicateurs pour suivre la santé des forêts, section « Le déficit foliaire », https://observatoire.foret.gouv.fr/themes/des-indicateurs-pour-suivre-la-sante-des-forets — « Un arbre qui se dégrade verra son déficit foliaire augmenter avec le temps »
+// « Depuis le début des années 2000 […] chez les feuillus comme chez les résineux » : indicateur 2.3, section « Près de 60 % des arbres dominants montrent un déficit foliaire modéré ou sévère » — « Le déficit foliaire connaît une hausse continue depuis le début des années 2000, tant pour les résineux que pour les feuillus » ; « France métropolitaine » : fichier IGD_2.3_Donnees_Deficit_foliaire_mort.xlsx, onglet « Infos » — « Elles concernent la France métropolitaine »
+// « ce phénomène s’est accentué après les sécheresses et les canicules de 2018, 2019 et 2020 » : indicateur 2.3, même section — « Cette hausse a eu tendance à s’accentuer au tournant de 2020, à la suite des sécheresses et des canicules de 2018, 2019 et 2020 » ; le lien [3] renvoie à la source n° 3 de la thématique forêts dans src/lib/sources.ts
+// « Des maladies et des insectes qui mangent les feuilles y contribuent aussi » : indicateur 2.3, section « Hausse générale du déficit foliaire, mais variable selon les essences » — « la série de stress accumulés depuis quelques années (sécheresses, oïdium, défoliateurs) »
+// « souvent en se combinant à la sécheresse » : Des indicateurs pour suivre la santé des forêts, section « Des causes multiples et combinées » — « il s’agit parfois de processus complexes, qui font intervenir de nombreux facteurs qui interagissent entre eux »
+// « Une forte perte de feuillage est un signal d’alerte » ; « son risque de mourir augmente » : Hunziker et Gessler (WSL), EGU 2025, titre et résumé — « Tree crown defoliation as an early warning signal of increased mortality risk » ; « The probability that individual trees die within a few years starts to increase when the crown defoliation exceeds about 30% » ; le lien [4] renvoie à la source n° 4 de la thématique forêts
+// « l’arbre affaibli pousse moins » : DSF, Bilan de l’état sanitaire du hêtre en France fin 2023, juillet 2024, § 1, https://agriculture.gouv.fr/telecharger/144318 — « Les trois classes de déficit foliaire précédemment définies se traduisent par une croissance corrélée négativement au déficit foliaire depuis 2010 environ »
+// « La forêt, refuge de fraîcheur pendant les canicules » : Gril et al. 2023, résumé, https://hal.science/hal-04556088/document (voir HauteurCanopeeText)
+// « protège aussi moins bien de la chaleur quand son feuillage est moins dense » : Sallé et al. (INRAE), Frontiers in Forests and Global Change, 2021, p. 4, https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2021.710854/pdf — « the amplitude of the buffering effect in the understory is lower when the forest canopy foliage is less dense (Zellweger et al., 2020) » ; le lien [5] renvoie à la source n° 5 de la thématique forêts
+// « les feuillus peuvent se défaire d’une partie de leurs feuilles pour limiter l’eau qu’ils perdent par transpiration » ; « Les résineux n’ont pas cette capacité » : indicateur 2.3, section « Près de 0,8 % des arbres dominants sont morts » — « les résineux ne bénéficiant pas comme les feuillus de la faculté de perdre leurs feuilles pour diminuer leur évapo-transpiration »
+// « certains se remettent moins bien des sécheresses et des fortes chaleurs » : indicateur 2.3, même section — « Cette différence de comportement trahit le manque de résilience de certaines espèces résineuses face aux stress climatiques »
+// « moins dégarnis, ce sont pourtant eux qui meurent le plus souvent » : indicateur 2.3, même section — « Alors que les classes de déficit foliaire les plus élevées sont occupées par les feuillus, ce sont les résineux qui présentent le taux de mortalité le plus haut »
+// « Chez les résineux, une perte d’aiguilles, même plus faible que chez les feuillus, est donc déjà un signal d’alerte » : conclusion tirée des deux extraits précédents, non formulée telle quelle par la source
+// Points de vigilance :
+// « pousse moins » : relation mesurée par le DSF sur le hêtre uniquement.
+// Fraîcheur : Sallé et al. 2021, p. 4 — « declines and diebacks would attenuate and even annihilate this buffer effect in the understory but we currently lack surveys to establish this link directly ».
+// « se remettent moins bien » traduit « manque de résilience » ; « résistent » écarté (sens différent). « même plus faible » plutôt que « modérée », qui désigne dans le fichier du DSF la classe de déficit de 25 à 60 %.
+// Écarté : la chalarose du frêne (trop technique) ; les effets sur l’eau (aucune source trouvée reliant la perte de feuillage aux services de la forêt pour l’eau).
+export const DeficitFoliaireText = () => (
+  <>
+    <Body size="sm">
+      L’état du feuillage est l’un des principaux indicateurs de la santé d’un
+      arbre : un arbre affaibli perd une partie de ses feuilles ou de ses
+      aiguilles. Depuis le début des années 2000, le feuillage des arbres de
+      France métropolitaine est de plus en plus clairsemé, chez les feuillus
+      comme chez les résineux, et{' '}
+      <ScrollToSourceTag sourceNumero={3}>
+        ce phénomène s’est accentué après les sécheresses et les canicules de
+        2018, 2019 et 2020
+      </ScrollToSourceTag>
+      . Des maladies et des insectes qui mangent les feuilles y contribuent
+      aussi, souvent en se combinant à la sécheresse.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Une forte perte de feuillage est un signal d’alerte : l’arbre affaibli
+      pousse moins et{' '}
+      <ScrollToSourceTag sourceNumero={4}>
+        son risque de mourir augmente
+      </ScrollToSourceTag>
+      . La forêt, refuge de fraîcheur pendant les canicules,{' '}
+      <ScrollToSourceTag sourceNumero={5}>
+        protège aussi moins bien de la chaleur quand son feuillage est moins
+        dense
+      </ScrollToSourceTag>
+      . Ce signal ne se lit toutefois pas de la même façon chez les feuillus et
+      chez les résineux. Face à la sécheresse, les feuillus peuvent se défaire
+      d’une partie de leurs feuilles pour limiter l’eau qu’ils perdent par
+      transpiration : ils paraissent alors très dégarnis. Les résineux n’ont
+      pas cette capacité, et certains se remettent moins bien des sécheresses
+      et des fortes chaleurs : moins dégarnis, ce sont pourtant eux qui meurent
+      le plus souvent. Chez les résineux, une perte d’aiguilles, même plus
+      faible que chez les feuillus, est donc déjà un signal d’alerte.
     </Body>
   </>
 );

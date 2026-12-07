@@ -26,6 +26,7 @@ import {
   SurfacesAgricolesModel,
   TableCommuneModel
 } from '@/lib/postgres/models';
+import type { ValeursGreco } from '@/lib/textesIndicateurs/foretDynamicTexts';
 import { parsePostgresArray } from '../reusableFunctions/parsePostgresArray';
 import { Round } from '../reusableFunctions/round';
 
@@ -889,6 +890,45 @@ export const IndicatorExportTransformations = {
           'Âge du parc de remontées mécaniques (ans)': arrondi(station.ageParc)
         }))
       );
+    }
+  },
+  foret: {
+    SurfaceForet: (communes: TableCommuneModel[]) =>
+      communes.map((el) => ({
+        'Code commune': el.code_geographique,
+        Commune: el.libelle_geographique,
+        'Code EPCI': el.epci,
+        EPCI: el.libelle_epci,
+        'Surface de la commune (ha)': arrondi(el.surface_commune_ha),
+        'Surface de forêt (ha)': arrondi(el.surface_foret_ha),
+        'Taux de boisement (%)':
+          el.surface_foret_ha === null || el.surface_commune_ha === null || el.surface_commune_ha <= 0
+            ? null
+            : arrondi(Math.min(1, el.surface_foret_ha / el.surface_commune_ha) * 100)
+      })),
+    DeficitFoliaire: (communes: TableCommuneModel[], valeursGreco: ValeursGreco) => {
+      const evolution = (valeur: string) =>
+        valeur === 'hausse' ? 'Perte de feuillage aggravée' : 'Stable';
+      return communes.flatMap((el) => {
+        const surfaces = el.surfaces_greco_ha ?? [];
+        const total = surfaces.reduce((acc, surface) => acc + surface, 0);
+        const greco = el.codes_greco?.[0] ? valeursGreco[el.codes_greco[0]] : undefined;
+        if (!greco || !total) return [];
+        return [
+          {
+            'Code commune': el.code_geographique,
+            Commune: el.libelle_geographique,
+            'Code EPCI': el.epci,
+            EPCI: el.libelle_epci,
+            'Grande région écologique principale': greco.libelle,
+            'Part de la commune dans cette région (%)': Math.round((surfaces[0] / total) * 100),
+            'Déficit foliaire médian des feuillus, 2020-2025 (%)': greco.feuillus,
+            'Feuillus : évolution par rapport à 2015-2020': evolution(greco.evolutionFeuillus),
+            'Déficit foliaire médian des résineux, 2020-2025 (%)': greco.resineux,
+            'Résineux : évolution par rapport à 2015-2020': evolution(greco.evolutionResineux)
+          }
+        ];
+      });
     }
   }
 };

@@ -199,17 +199,35 @@ export const sourcesEtudes = {
     },
     {
       numero: 3,
+      url: 'https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/2-3-deficit-foliaire-et-mortalite-des-principales-essences-forestieres',
+      texte:
+        'IGN, Observatoire des forêts françaises, indicateur 2.3 « Déficit foliaire et mortalité des principales essences forestières »'
+    },
+    {
+      numero: 4,
+      url: 'https://meetingorganizer.copernicus.org/EGU25/EGU25-8453.html',
+      texte:
+        'Hunziker et Gessler (WSL), Tree crown defoliation as an early warning signal of increased mortality risk, EGU 2025'
+    },
+    {
+      numero: 5,
+      url: 'https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2021.710854/pdf',
+      texte:
+        'Sallé et al. 2021 (Frontiers in Forests and Global Change)'
+    },
+    {
+      numero: 6,
       url: 'https://hal.science/hal-04556088/document',
       texte: 'Gril et al. 2023 (Remote Sensing of Environment)'
     },
     {
-      numero: 4,
+      numero: 7,
       url: 'https://www.inrae.fr/actualites/passer-travers-flammes-arbres-ont-leur-strategie',
       texte:
         'INRAE, Pour passer à travers les flammes, les arbres ont leur stratégie, juillet 2013'
     },
     {
-      numero: 5,
+      numero: 8,
       url: 'https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf',
       texte:
         'IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, juillet 2026'

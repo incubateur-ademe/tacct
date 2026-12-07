@@ -1,7 +1,7 @@
 import type { HauteurMoyenneCanopee } from '@/components/maps/mapCanopee';
 import { DefinitionTooltip } from '@/components/utils/Tooltips';
 import { Body } from '@/design-system/base/Textes';
-import { canopee } from '@/lib/definitions';
+import { canopee, deficitFoliaire, grandeRegionEcologique } from '@/lib/definitions';
 import { numberWithSpacesRegex } from '@/lib/utils/regex';
 
 {
@@ -121,6 +121,87 @@ export const HauteurCanopeeDynamicText = ({
       <DefinitionTooltip title={canopee}>canopée</DefinitionTooltip> mesure en
       moyenne{' '}
       {Math.round(hauteurMoyenne)}&nbsp;m de haut.
+    </Body>
+  );
+};
+
+export type GrecoPrincipale = {
+  libelle: string;
+  feuillus: number;
+  resineux: number;
+  part: number;
+};
+
+export type ValeursGreco = Record<
+  string,
+  {
+    libelle: string;
+    feuillus: number;
+    resineux: number;
+    evolutionFeuillus: string;
+    evolutionResineux: string;
+  }
+>;
+
+// Sources du texte :
+// « La plus grande partie de {lieu} ({part} %) se situe dans la grande région écologique « {libelle} » » : GRECO dont la somme de surfaces_greco_ha (databases_v2.table_commune) est la plus grande parmi les communes du territoire (arrondissements exclus au-dessus de la commune), rapportée à la somme de toutes leurs surfaces_greco_ha ; calcul dans src/app/(main)/(parcours)/donnees/indicateurs/foret/5-DeficitFoliaire.tsx ; surfaces issues du croisement des communes (postgis_v2.communes_drom) avec les contours IGN des GRECO (deficit_foliaire.ipynb)
+// « {Lieu} se situe dans la grande région écologique » : part arrondie à 100 %
+// « La moitié des feuillus de cette région ont un déficit foliaire de plus de {feuillus} %, et la moitié des résineux, de plus de {resineux} % » (médianes 2020-2025 ; la période n’est pas donnée dans le texte, car elle se lirait comme la durée du déficit, elle figure dans l’infobulle) : propriétés feuillus et resineux de src/lib/data/deficit_foliaire_greco.json, issues du fichier IGD_2.3_Donnees_Deficit_foliaire_mort.xlsx, tableau 2.3.c — « Répartition par GRECO de la médiane du déficit foliaire pour les essences feuillues et résineuses, période 2020-2025 » ; « la moitié de l’effectif des feuillus a plus de 25% de déficit foliaire (et la moitié a moins de 25% de déficit foliaire) »
+// « Cette donnée n’est disponible que pour la France métropolitaine » : fichier IGD_2.3, onglet « Infos » — « Elles concernent la France métropolitaine » ; formule de HauteurCanopeeDynamicText
+// « Il n’y a pas de données référencées […] » : formule standard du site
+// Point de vigilance : seule la GRECO principale est affichée (solution A retenue le 07/12/2026) ; un territoire peut s’étendre sur plusieurs GRECO, et la plus grande part peut être inférieure à 50 % quand il en compte trois ou plus.
+export const DeficitFoliaireDynamicText = ({
+  greco,
+  isOutreMer,
+  type
+}: {
+  greco: GrecoPrincipale | null;
+  isOutreMer: boolean;
+  type: string;
+}) => {
+  const style = { color: 'var(--gris-dark)' };
+  if (isOutreMer) {
+    return (
+      <Body weight="bold" style={style}>
+        Cette donnée n’est disponible que pour la France métropolitaine.
+      </Body>
+    );
+  }
+  if (greco === null) {
+    return (
+      <Body weight="bold" style={style}>
+        Il n’y a pas de données référencées sur le territoire que vous avez
+        sélectionné
+      </Body>
+    );
+  }
+  const lieu =
+    type === 'commune' ? 'votre commune' : type === 'epci' ? 'votre EPCI' : 'votre territoire';
+  const part = Math.round(greco.part * 100);
+  const region = (
+    <>
+      la{' '}
+      <DefinitionTooltip title={grandeRegionEcologique}>
+        grande région écologique
+      </DefinitionTooltip>{' '}
+      « {greco.libelle} »
+    </>
+  );
+  return (
+    <Body weight="bold" style={style}>
+      {part >= 100 ? (
+        <>
+          {lieu.charAt(0).toUpperCase() + lieu.slice(1)} se situe dans {region}.
+        </>
+      ) : (
+        <>
+          La plus grande partie de {lieu} ({part}&nbsp;%) se situe dans {region}.
+        </>
+      )}{' '}
+      La moitié des feuillus de cette région ont un{' '}
+      <DefinitionTooltip title={deficitFoliaire}>déficit foliaire</DefinitionTooltip>{' '}
+      de plus de {greco.feuillus}&nbsp;%, et la moitié des résineux, de plus
+      de {greco.resineux}&nbsp;%.
     </Body>
   );
 };

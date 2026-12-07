@@ -963,6 +963,8 @@ export type TableCommuneModel = {
   projets_alimentaires_territoriaux: string[] | null;
   surface_commune_ha: number | null;
   surface_foret_ha: number | null;
+  codes_greco: string[] | null;
+  surfaces_greco_ha: number[] | null;
 };
 
 export type DebroussaillementModel = {

@@ -2,6 +2,7 @@
 
 import DataNotFound from '@/assets/images/no_data_on_territory.svg';
 import { MicroPieChart } from '@/components/charts/MicroDataviz';
+import { ExportButton } from '@/components/exports/ExportButton';
 import DataNotFoundForGraph from '@/components/graphDataNotFound';
 import { surfaceForetLegend } from '@/components/maps/legends/datavizLegends';
 import { LegendCompColor } from '@/components/maps/legends/legendComp';
@@ -14,6 +15,7 @@ import { SurfaceForetText } from '@/lib/staticTexts';
 import { listeArrondissements } from '@/lib/territoireData/arrondissements';
 import { SurfaceForetDynamicText } from '@/lib/textesIndicateurs/foretDynamicTexts';
 import { SurfaceForetTooltipText } from '@/lib/tooltipTexts';
+import { IndicatorExportTransformations } from '@/lib/utils/export/environmentalDataExport';
 import { useSearchParams } from 'next/navigation';
 import { lazy, Suspense } from 'react';
 import styles from '../../explorerDonnees.module.scss';
@@ -47,6 +49,7 @@ export const SurfaceForet = ({
   const searchParams = useSearchParams();
   const code = searchParams.get('code')!;
   const type = searchParams.get('type')!;
+  const libelle = searchParams.get('libelle')!;
 
   const renseignees = tableCommune.filter(
     (c) => c.surface_foret_ha !== null && c.surface_commune_ha !== null
@@ -70,6 +73,8 @@ export const SurfaceForet = ({
   const codesTerritoire = type === 'commune' ? [code] : tableCommune.map((c) => c.code_geographique);
   const isOutreMer =
     codesTerritoire.length > 0 && codesTerritoire.every((c) => c.startsWith('97'));
+
+  const exportData = isOutreMer ? [] : IndicatorExportTransformations.foret.SurfaceForet(territoire);
 
   const donneesCarte = tableCommune.map((c) => ({
     code: c.code_geographique,
@@ -145,6 +150,17 @@ export const SurfaceForet = ({
         <Body size="sm" style={{ color: 'var(--gris-dark)' }}>
           {SOURCE}
         </Body>
+        {exportData.length > 0 && (
+          <ExportButton
+            data={exportData}
+            baseName="taux_boisement"
+            type={type}
+            libelle={libelle}
+            code={code}
+            sheetName="Taux de boisement"
+            anchor="Taux-de-boisement"
+          />
+        )}
       </div>
     </>
   );

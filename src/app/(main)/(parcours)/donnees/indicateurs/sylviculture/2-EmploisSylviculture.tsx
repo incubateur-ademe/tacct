@@ -53,7 +53,7 @@ export const EmploisSylviculture = ({
             <MicroNumberCircle
               valeur={postes}
               arrondi={0}
-              unite={postes <= 1 ? 'poste' : 'postes'}
+              unite={postes <= 1 ? 'salarié' : 'salariés'}
               ariaLabel="Postes salariés de la sylviculture, de l’exploitation forestière et du travail du bois"
             />
           )}

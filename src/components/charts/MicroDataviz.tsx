@@ -226,6 +226,47 @@ export const MicroCircleGrid = ({
   );
 }
 
+export const MicroCircleLignes = ({
+  lignes,
+  ariaLabel
+}: {
+  lignes: { libelle: string; pourcentage: number }[];
+  ariaLabel: string;
+}) => (
+  <div className={styles.microCircleLignesWrapper} role="img" aria-label={ariaLabel}>
+    {lignes.map(({ libelle, pourcentage }) => {
+      const cerclesComplets = Math.floor(pourcentage / 5);
+      const aDemiCercle = pourcentage % 5 >= 2.5;
+      return (
+        <div key={libelle}>
+          <Body weight="bold" size="sm">{libelle}</Body>
+          <div className={styles.microCircleLigne}>
+            <Body weight="bold" size="sm" style={{ minWidth: '2.75rem' }}>
+              {Round(pourcentage, 0)}&nbsp;%
+            </Body>
+            <div className={styles.circleLigne}>
+              {Array.from({ length: 20 }, (_, index) => (
+                <div
+                  key={index}
+                  className={styles.cercleIndividuel}
+                  style={{
+                    background:
+                      index < cerclesComplets
+                        ? couleurs.gris.dark
+                        : index === cerclesComplets && aDemiCercle
+                          ? `linear-gradient(90deg, ${couleurs.gris.dark} 50%, ${couleurs.gris.light} 50%)`
+                          : couleurs.gris.light
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+);
+
 export const MicroCircleGridMois = ({
   nombreJours,
   arrondi = 0,

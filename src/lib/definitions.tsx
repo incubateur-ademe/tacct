@@ -136,6 +136,29 @@ export const canopee = (
   </span>
 );
 
+// Sources :
+// « Part du feuillage qui manque à un arbre par rapport à un arbre en bonne santé » : IGN, Observatoire des forêts françaises, indicateur 2.3, introduction, https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/2-3-deficit-foliaire-et-mortalite-des-principales-essences-forestieres — « du manque de feuilles dans les arbres en comparaison avec un arbre en bonne santé »
+// « branches mortes, rameaux manquants, feuilles mangées par des insectes ou restées anormalement petites » : Observatoire des forêts françaises, Des indicateurs pour suivre la santé des forêts, légende « Le déficit foliaire », https://observatoire.foret.gouv.fr/themes/des-indicateurs-pour-suivre-la-sante-des-forets — « Le déficit foliaire intègre les branches mortes, les manques de ramifications, les feuilles anormalement petites, les défoliations par les insectes. »
+export const deficitFoliaire = (
+  <span>
+    Part du feuillage qui manque à un arbre par rapport à un arbre en bonne
+    santé. Elle tient compte des branches mortes, des rameaux manquants et des
+    feuilles mangées par des insectes ou restées anormalement petites.
+  </span>
+);
+
+// Sources :
+// « Zone délimitée par l’IGN qui regroupe des territoires au climat et à la géologie proches » : IGN, Grande région écologique G Massif central, 2012, p. 1, https://www.cantal.gouv.fr/index.php/contenu/telechargement/6567/72167/file/GRECO_Foret_InventaireForestier_2011_cle1315df.pdf — « Par leur ressemblance climatique et géologique avec la Châtaigneraie limousine, les hauteurs de Gâtine (Deux-Sèvres) y ont été rattachées, si bien que la GRECO regroupe 14 sylvoécorégions (SER). »
+// « des conditions qui déterminent la croissance des forêts et les types de forêts qu’on y trouve » ; « onze » : IGN, Mémento de l’inventaire forestier, édition 2020, p. 7, https://www.ign.fr/files/default/2021-03/memento_2020.pdf — sylvoécorégion : « la combinaison des valeurs prises par les facteurs (climatiques, topographiques, écologiques, etc.) déterminant la production forestière ou la répartition des habitats forestiers est originale » ; « Elles sont regroupées en onze grandes régions écologiques (GRECO). »
+export const grandeRegionEcologique = (
+  <span>
+    Zone délimitée par l’IGN qui regroupe des territoires au climat et à la
+    géologie proches, des conditions qui déterminent la croissance des forêts
+    et les types de forêts qu’on y trouve. La France métropolitaine en compte
+    onze.
+  </span>
+);
+
 export const maladieVectorielle = (
   <span>
     Maladie véhiculée et inoculée par un vecteur (moustique, tique, punaise...),

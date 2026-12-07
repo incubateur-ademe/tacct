@@ -713,6 +713,34 @@ export const SurfaceForetTooltipText = (
 );
 
 // Sources du texte :
+// « Chaque été » : IGN, Observatoire des forêts françaises, indicateur 2.3, section « Limites », https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/2-3-deficit-foliaire-et-mortalite-des-principales-essences-forestieres — « Cette mesure de déficit foliaire est observée au cours de chaque été depuis 1989 »
+// « des forestiers » : indicateur 2.3, section « Limites » — « La notation est effectuée par des techniciens forestiers spécialisés dans le diagnostic sylvosanitaire, pour la plupart correspondant-observateurs du DSF (des forestiers de terrain de l’ONF, des CRPF et des services de l’État) »
+// « 550 placettes » ; « quelque 12 000 arbres » : Observatoire des forêts françaises, Une hausse récente des arbres morts sur pied — « environ 12 000 arbres répartis sur 550 placettes »
+// « réparties en France métropolitaine » : fichier IGD_2.3_Donnees_Deficit_foliaire_mort.xlsx, onglet « Infos » — « Elles concernent la France métropolitaine »
+// « Ils estiment sur le terrain la part de feuillage qu’a perdue chacun […] en le comparant à un arbre de la même essence en bonne santé » : DSF, Manuel de notation des dommages forestiers, juin 2011 (note de service DGAL/SDQPV/N2011-8145), définitions, https://info.agriculture.gouv.fr/boagri/instruction-N2011-8145/telechargement — « Il est évalué par rapport au houppier d’un arbre de référence » ; « l’arbre de référence est un arbre réel ou hypothétique, de même essence, au même stade de développement et placé dans les mêmes conditions de milieu et de concurrence que l’arbre qui doit être observé et qui n’enregistre aucun dégât ou dommage » ; § 2.2 — « l’utilisation de jumelles est nécessaire pour effectuer des observations dans les houppiers »
+// « regroupés par grande région écologique, sur la période 2020-2025 » ; « la moitié des feuillus de la région ont perdu plus de 40 % […] l’autre moitié moins » : fichier IGD_2.3, tableau 2.3.c, titre et notes — « Répartition par GRECO de la médiane du déficit foliaire pour les essences feuillues et résineuses, période 2020-2025 » ; « pour les feuillus de la GRECO A (1ère case), la moitié de l’effectif des feuillus a plus de 25% de déficit foliaire (et la moitié a moins de 25% de déficit foliaire) » ; 40 % : feuillus des GRECO C, E, F, G, H, I et K
+// « si la perte s’est aggravée par rapport à la période 2015-2020 » : fichier IGD_2.3, tableau 2.3.c, lignes « Evolution par rapport à la période 2015-2020 » (« + » ou « = »)
+// « Ce chiffre décrit toute une région » : une seule valeur par GRECO dans la donnée
+// Points de vigilance :
+// Le déficit foliaire est noté sur les seuls arbres dominants (indicateur 2.3, « Protocole de collecte des données »), aux nœuds forestiers d’une grille de 16 km sur 16 km.
+// Les placettes ajoutées en 2011-2013, surtout en zone méditerranéenne et dans les piémonts alpins et pyrénéens, relèvent légèrement le déficit global ; la série n’est comparable que depuis 1997 (indicateur 2.3, « Limites »).
+// « perdue » simplifie la définition (comparaison à un arbre de référence) ; la définition exacte est au survol de « déficit foliaire » (deficitFoliaire, src/lib/definitions.tsx).
+export const deficitFoliaireTooltipText = (
+  <Body weight="bold" size="sm">
+    Chaque été, des forestiers se rendent sur 550 placettes réparties en
+    France métropolitaine. Ils estiment sur le terrain la part de feuillage
+    qu’a perdue chacun des quelque 12&nbsp;000 arbres suivis, en le comparant
+    à un arbre de la même essence en bonne santé. Les résultats sont regroupés
+    par grande région écologique, sur la période 2020-2025. Par exemple, une
+    valeur de 40&nbsp;% pour les feuillus signifie que la moitié des feuillus
+    de la région ont perdu plus de 40&nbsp;% de leur feuillage, et l’autre
+    moitié moins : c’est ce qu’on appelle la médiane. La carte indique aussi
+    si la perte s’est aggravée par rapport à la période 2015-2020. Ce chiffre
+    décrit toute une région, et non les forêts de votre territoire.
+  </Body>
+);
+
+// Sources du texte :
 // « publié chaque année par la DGFiP à partir du cadastre », « au 1er janvier 2025 » : DGFiP, Fichiers des locaux et des parcelles des personnes morales, https://www.data.gouv.fr/datasets/fichiers-des-locaux-et-des-parcelles-des-personnes-morales
 // « surface de forêt dont la commune, ou l’une de ses sections, est propriétaire », « forêts situées sur d’autres communes » : description de la table databases_v2.forets_communales
 // « une commune peut en avoir acquis ailleurs, parfois il y a plusieurs siècles » : Ville de Strasbourg, Les forêts de production, https://www.strasbourg.eu/forets-production — forêts du Hohwald et de l’Oedenwald acquises au XVIe siècle, du Herrenwald (Brumath) en 1967

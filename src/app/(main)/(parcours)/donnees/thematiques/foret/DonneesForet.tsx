@@ -140,7 +140,7 @@ export const DonneesForet = (
               Déficit foliaire
             </H3>
           </div>
-          <DeficitFoliaire />
+          <DeficitFoliaire tableCommune={data.tableCommune} />
         </div>
       </section>
 

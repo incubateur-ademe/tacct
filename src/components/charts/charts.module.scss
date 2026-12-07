@@ -237,6 +237,26 @@
     }
 }
 
+.microCircleLignesWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.microCircleLigne {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.circleLigne {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+}
+
 .circleGrid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
