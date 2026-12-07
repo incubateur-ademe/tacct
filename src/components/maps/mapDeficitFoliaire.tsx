@@ -46,12 +46,14 @@ export const MapDeficitFoliaire = ({
   essence,
   mapRef,
   mapContainer,
-  ariaLabel
+  ariaLabel,
+  localisation
 }: {
   essence: Essence;
   mapRef: RefObject<maplibregl.Map | null>;
   mapContainer: RefObject<HTMLDivElement | null>;
   ariaLabel: string;
+  localisation: [number, number] | null;
 }) => {
   const popupRef = useRef<maplibregl.Popup | null>(null);
   const hoveredRef = useRef<string | null>(null);
@@ -65,6 +67,7 @@ export const MapDeficitFoliaire = ({
       cooperativeGestures: typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches,
       locale: {
         'CooperativeGesturesHandler.MobileHelpText': 'Utilisez deux doigts pour déplacer la carte',
+        'Marker.Title': 'Localisation de votre territoire'
       },
       interactive: true,
       scrollZoom: false,
@@ -137,6 +140,18 @@ export const MapDeficitFoliaire = ({
       mapRef.current = null;
     };
   }, [essence]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !localisation) return;
+    const marker = new maplibregl.Marker({ color: '#161616', scale: 0.8 })
+      .setLngLat(localisation)
+      .addTo(map);
+    marker.getElement().style.pointerEvents = 'none';
+    return () => {
+      marker.remove();
+    };
+  }, [essence, localisation]);
 
   return (
     <>

@@ -14,10 +14,12 @@ import { listeArrondissements } from '@/lib/territoireData/arrondissements';
 import { DeficitFoliaireDynamicText, GrecoPrincipale, ValeursGreco } from '@/lib/textesIndicateurs/foretDynamicTexts';
 import { deficitFoliaireTooltipText } from '@/lib/tooltipTexts';
 import { IndicatorExportTransformations } from '@/lib/utils/export/environmentalDataExport';
+import * as turf from '@turf/turf';
 import { Skeleton } from 'antd';
+import type { Geometry } from 'geojson';
 import type * as maplibregl from 'maplibre-gl';
 import { useSearchParams } from 'next/navigation';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import styles from '../../explorerDonnees.module.scss';
 
 const MapDeficitFoliaire = lazy(() =>
@@ -46,7 +48,13 @@ const grecoPrincipale = (communes: TableCommuneModel[], valeurs: ValeursGreco): 
   return { libelle, feuillus, resineux, part: surfacePrincipale / total };
 };
 
-export const DeficitFoliaire = ({ tableCommune }: { tableCommune: TableCommuneModel[] }) => {
+export const DeficitFoliaire = ({
+  tableCommune,
+  contourTerritoire
+}: {
+  tableCommune: TableCommuneModel[];
+  contourTerritoire: { geometry: string } | null;
+}) => {
   const searchParams = useSearchParams();
   const code = searchParams.get('code')!;
   const type = searchParams.get('type')!;
@@ -82,6 +90,11 @@ export const DeficitFoliaire = ({ tableCommune }: { tableCommune: TableCommuneMo
       : tableCommune.filter((c) => !listeArrondissements.includes(c.code_geographique));
   const codesTerritoire = type === 'commune' ? [code] : tableCommune.map((c) => c.code_geographique);
   const isOutreMer = codesTerritoire.length > 0 && codesTerritoire.every((c) => c.startsWith('97'));
+  const localisation = useMemo<[number, number] | null>(() => {
+    if (!contourTerritoire || isOutreMer) return null;
+    const [lng, lat] = turf.pointOnFeature(JSON.parse(contourTerritoire.geometry) as Geometry).geometry.coordinates;
+    return [lng, lat];
+  }, [contourTerritoire, isOutreMer]);
   const greco = valeursGreco ? grecoPrincipale(communes, valeursGreco) : undefined;
   const exportData = valeursGreco
     ? IndicatorExportTransformations.foret.DeficitFoliaire(communes, valeursGreco)
@@ -125,30 +138,44 @@ export const DeficitFoliaire = ({ tableCommune }: { tableCommune: TableCommuneMo
           <Suspense fallback={<Loader />}>
             <div className={styles.doubleMaps}>
               <div className={styles.singleMaps}>
-                <Body size="sm" style={{ textAlign: 'center' }}>
+                <Body weight="bold" style={{ textAlign: 'center' }}>
                   Feuillus
                 </Body>
                 <MapDeficitFoliaire
                   essence="feuillus"
                   mapRef={mapRefFeuillus}
                   mapContainer={mapContainerFeuillus}
+                  localisation={localisation}
                   ariaLabel="Carte de France représentant la médiane du déficit foliaire des feuillus, par grande région écologique"
                 />
               </div>
               <div className={styles.singleMaps}>
-                <Body size="sm" style={{ textAlign: 'center' }}>
+                <Body weight="bold" style={{ textAlign: 'center' }}>
                   Résineux
                 </Body>
                 <MapDeficitFoliaire
                   essence="resineux"
                   mapRef={mapRefResineux}
                   mapContainer={mapContainerResineux}
+                  localisation={localisation}
                   ariaLabel="Carte de France représentant la médiane du déficit foliaire des résineux, par grande région écologique"
                 />
               </div>
             </div>
           </Suspense>
-          <div className={styles.legend} style={{ width: 'auto', justifyContent: 'center' }}>
+          <div
+            className={styles.legend}
+            style={{
+              width: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              justifyContent: 'center',
+              alignItems: 'center',
+              textAlign: 'center'
+            }}
+          >
+            <Body weight="bold">- Déficit foliaire médian, 2020-2025 -</Body>
             <LegendCompColor legends={deficitFoliaireLegend} style={{ gap: '0.5rem 1rem' }} />
           </div>
         </div>
