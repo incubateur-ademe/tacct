@@ -32,6 +32,7 @@ export type Databases_v2_table_communeAvgAggregateOutputType = {
   surface_commune_ha: number | null
   surface_foret_ha: number | null
   surfaces_greco_ha: number | null
+  nombre_campings: number | null
 }
 
 export type Databases_v2_table_communeSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type Databases_v2_table_communeSumAggregateOutputType = {
   surface_commune_ha: number | null
   surface_foret_ha: number | null
   surfaces_greco_ha: number[]
+  nombre_campings: number | null
 }
 
 export type Databases_v2_table_communeMinAggregateOutputType = {
@@ -65,6 +67,7 @@ export type Databases_v2_table_communeMinAggregateOutputType = {
   couverture_lcz: string | null
   surface_commune_ha: number | null
   surface_foret_ha: number | null
+  nombre_campings: number | null
 }
 
 export type Databases_v2_table_communeMaxAggregateOutputType = {
@@ -90,6 +93,7 @@ export type Databases_v2_table_communeMaxAggregateOutputType = {
   couverture_lcz: string | null
   surface_commune_ha: number | null
   surface_foret_ha: number | null
+  nombre_campings: number | null
 }
 
 export type Databases_v2_table_communeCountAggregateOutputType = {
@@ -122,6 +126,7 @@ export type Databases_v2_table_communeCountAggregateOutputType = {
   libelle_polem: number
   codes_greco: number
   surfaces_greco_ha: number
+  nombre_campings: number
   _all: number
 }
 
@@ -132,6 +137,7 @@ export type Databases_v2_table_communeAvgAggregateInputType = {
   surface_commune_ha?: true
   surface_foret_ha?: true
   surfaces_greco_ha?: true
+  nombre_campings?: true
 }
 
 export type Databases_v2_table_communeSumAggregateInputType = {
@@ -140,6 +146,7 @@ export type Databases_v2_table_communeSumAggregateInputType = {
   surface_commune_ha?: true
   surface_foret_ha?: true
   surfaces_greco_ha?: true
+  nombre_campings?: true
 }
 
 export type Databases_v2_table_communeMinAggregateInputType = {
@@ -165,6 +172,7 @@ export type Databases_v2_table_communeMinAggregateInputType = {
   couverture_lcz?: true
   surface_commune_ha?: true
   surface_foret_ha?: true
+  nombre_campings?: true
 }
 
 export type Databases_v2_table_communeMaxAggregateInputType = {
@@ -190,6 +198,7 @@ export type Databases_v2_table_communeMaxAggregateInputType = {
   couverture_lcz?: true
   surface_commune_ha?: true
   surface_foret_ha?: true
+  nombre_campings?: true
 }
 
 export type Databases_v2_table_communeCountAggregateInputType = {
@@ -222,6 +231,7 @@ export type Databases_v2_table_communeCountAggregateInputType = {
   libelle_polem?: true
   codes_greco?: true
   surfaces_greco_ha?: true
+  nombre_campings?: true
   _all?: true
 }
 
@@ -341,6 +351,7 @@ export type Databases_v2_table_communeGroupByOutputType = {
   libelle_polem: string[]
   codes_greco: string[]
   surfaces_greco_ha: number[]
+  nombre_campings: number | null
   _count: Databases_v2_table_communeCountAggregateOutputType | null
   _avg: Databases_v2_table_communeAvgAggregateOutputType | null
   _sum: Databases_v2_table_communeSumAggregateOutputType | null
@@ -396,6 +407,7 @@ export type databases_v2_table_communeWhereInput = {
   libelle_polem?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
+  nombre_campings?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
 }
 
 export type databases_v2_table_communeOrderByWithRelationInput = {
@@ -428,6 +440,7 @@ export type databases_v2_table_communeOrderByWithRelationInput = {
   libelle_polem?: Prisma.SortOrder
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type databases_v2_table_communeWhereUniqueInput = Prisma.AtLeast<{
@@ -463,6 +476,7 @@ export type databases_v2_table_communeWhereUniqueInput = Prisma.AtLeast<{
   libelle_polem?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
+  nombre_campings?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
 }, "index">
 
 export type databases_v2_table_communeOrderByWithAggregationInput = {
@@ -495,6 +509,7 @@ export type databases_v2_table_communeOrderByWithAggregationInput = {
   libelle_polem?: Prisma.SortOrder
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.databases_v2_table_communeCountOrderByAggregateInput
   _avg?: Prisma.databases_v2_table_communeAvgOrderByAggregateInput
   _max?: Prisma.databases_v2_table_communeMaxOrderByAggregateInput
@@ -535,6 +550,7 @@ export type databases_v2_table_communeScalarWhereWithAggregatesInput = {
   libelle_polem?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
+  nombre_campings?: Prisma.IntNullableWithAggregatesFilter<"databases_v2_table_commune"> | number | null
 }
 
 export type databases_v2_table_communeCreateInput = {
@@ -567,6 +583,7 @@ export type databases_v2_table_communeCreateInput = {
   libelle_polem?: Prisma.databases_v2_table_communeCreatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
+  nombre_campings?: number | null
 }
 
 export type databases_v2_table_communeUncheckedCreateInput = {
@@ -599,6 +616,7 @@ export type databases_v2_table_communeUncheckedCreateInput = {
   libelle_polem?: Prisma.databases_v2_table_communeCreatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
+  nombre_campings?: number | null
 }
 
 export type databases_v2_table_communeUpdateInput = {
@@ -631,6 +649,7 @@ export type databases_v2_table_communeUpdateInput = {
   libelle_polem?: Prisma.databases_v2_table_communeUpdatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
+  nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeUncheckedUpdateInput = {
@@ -663,6 +682,7 @@ export type databases_v2_table_communeUncheckedUpdateInput = {
   libelle_polem?: Prisma.databases_v2_table_communeUpdatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
+  nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeCreateManyInput = {
@@ -695,6 +715,7 @@ export type databases_v2_table_communeCreateManyInput = {
   libelle_polem?: Prisma.databases_v2_table_communeCreatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
+  nombre_campings?: number | null
 }
 
 export type databases_v2_table_communeUpdateManyMutationInput = {
@@ -727,6 +748,7 @@ export type databases_v2_table_communeUpdateManyMutationInput = {
   libelle_polem?: Prisma.databases_v2_table_communeUpdatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
+  nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeUncheckedUpdateManyInput = {
@@ -759,6 +781,7 @@ export type databases_v2_table_communeUncheckedUpdateManyInput = {
   libelle_polem?: Prisma.databases_v2_table_communeUpdatelibelle_polemInput | string[]
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
+  nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type FloatNullableListFilter<$PrismaModel = never> = {
@@ -799,6 +822,7 @@ export type databases_v2_table_communeCountOrderByAggregateInput = {
   libelle_polem?: Prisma.SortOrder
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeAvgOrderByAggregateInput = {
@@ -807,6 +831,7 @@ export type databases_v2_table_communeAvgOrderByAggregateInput = {
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeMaxOrderByAggregateInput = {
@@ -832,6 +857,7 @@ export type databases_v2_table_communeMaxOrderByAggregateInput = {
   couverture_lcz?: Prisma.SortOrder
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeMinOrderByAggregateInput = {
@@ -857,6 +883,7 @@ export type databases_v2_table_communeMinOrderByAggregateInput = {
   couverture_lcz?: Prisma.SortOrder
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeSumOrderByAggregateInput = {
@@ -865,6 +892,7 @@ export type databases_v2_table_communeSumOrderByAggregateInput = {
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
+  nombre_campings?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeCreateaires_appellations_controlees_nomInput = {
@@ -930,6 +958,14 @@ export type databases_v2_table_communeUpdatesurfaces_greco_haInput = {
   push?: number | number[]
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 
 
 export type databases_v2_table_communeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -962,6 +998,7 @@ export type databases_v2_table_communeSelect<ExtArgs extends runtime.Types.Exten
   libelle_polem?: boolean
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
+  nombre_campings?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -994,6 +1031,7 @@ export type databases_v2_table_communeSelectCreateManyAndReturn<ExtArgs extends 
   libelle_polem?: boolean
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
+  nombre_campings?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1026,6 +1064,7 @@ export type databases_v2_table_communeSelectUpdateManyAndReturn<ExtArgs extends 
   libelle_polem?: boolean
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
+  nombre_campings?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectScalar = {
@@ -1058,9 +1097,10 @@ export type databases_v2_table_communeSelectScalar = {
   libelle_polem?: boolean
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
+  nombre_campings?: boolean
 }
 
-export type databases_v2_table_communeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"index" | "code_geographique" | "libelle_geographique" | "epci" | "libelle_epci" | "departement" | "libelle_departement" | "region" | "ept" | "libelle_petr" | "code_pnr" | "libelle_pnr" | "atlas_biodiversite_nom" | "atlas_biodiversite_annee_debut" | "atlas_biodiversite_avancement" | "type_touristique" | "otex_12_postes" | "part_irr_sau_2020" | "agriculture_part_over_55" | "couverture_lcz" | "aires_appellations_controlees_nom" | "aires_appellations_controlees_signe" | "projets_alimentaires_territoriaux" | "surface_commune_ha" | "surface_foret_ha" | "code_polem" | "libelle_polem" | "codes_greco" | "surfaces_greco_ha", ExtArgs["result"]["databases_v2_table_commune"]>
+export type databases_v2_table_communeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"index" | "code_geographique" | "libelle_geographique" | "epci" | "libelle_epci" | "departement" | "libelle_departement" | "region" | "ept" | "libelle_petr" | "code_pnr" | "libelle_pnr" | "atlas_biodiversite_nom" | "atlas_biodiversite_annee_debut" | "atlas_biodiversite_avancement" | "type_touristique" | "otex_12_postes" | "part_irr_sau_2020" | "agriculture_part_over_55" | "couverture_lcz" | "aires_appellations_controlees_nom" | "aires_appellations_controlees_signe" | "projets_alimentaires_territoriaux" | "surface_commune_ha" | "surface_foret_ha" | "code_polem" | "libelle_polem" | "codes_greco" | "surfaces_greco_ha" | "nombre_campings", ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type $databases_v2_table_communePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "databases_v2_table_commune"
@@ -1095,6 +1135,7 @@ export type $databases_v2_table_communePayload<ExtArgs extends runtime.Types.Ext
     libelle_polem: string[]
     codes_greco: string[]
     surfaces_greco_ha: number[]
+    nombre_campings: number | null
   }, ExtArgs["result"]["databases_v2_table_commune"]>
   composites: {}
 }
@@ -1547,6 +1588,7 @@ export interface databases_v2_table_communeFieldRefs {
   readonly libelle_polem: Prisma.FieldRef<"databases_v2_table_commune", 'String[]'>
   readonly codes_greco: Prisma.FieldRef<"databases_v2_table_commune", 'String[]'>
   readonly surfaces_greco_ha: Prisma.FieldRef<"databases_v2_table_commune", 'Float[]'>
+  readonly nombre_campings: Prisma.FieldRef<"databases_v2_table_commune", 'Int'>
 }
     
 

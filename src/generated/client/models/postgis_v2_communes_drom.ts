@@ -624,14 +624,6 @@ export type postgis_v2_communes_dromCreatelibelle_polemInput = {
   set: string[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type postgis_v2_communes_dromUpdatecode_polemInput = {
   set?: string[]
   push?: string | string[]

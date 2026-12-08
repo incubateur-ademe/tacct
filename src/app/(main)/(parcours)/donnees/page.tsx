@@ -64,7 +64,7 @@ const ExplorerTerritoirePage = async (props: { searchParams: SearchParams }) => 
           ) : thematique === "Sylviculture" ? (
             <SylvicultureServerPage searchParams={props.searchParams} />
           ) : thematique === "Tourisme" ? (
-            <TourismeServerPage searchParams={props.searchParams} />
+            <TourismeServerPage searchParams={props.searchParams} tableCommune={dbTableCommune} />
           ) : ""}
         </>
       }

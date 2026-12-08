@@ -890,7 +890,15 @@ export const IndicatorExportTransformations = {
           'Âge du parc de remontées mécaniques (ans)': arrondi(station.ageParc)
         }))
       );
-    }
+    },
+    NombreCampings: (communes: TableCommuneModel[]) =>
+      communes.map((el) => ({
+        'Code commune': el.code_geographique,
+        Commune: el.libelle_geographique,
+        'Code EPCI': el.epci,
+        EPCI: el.libelle_epci,
+        'Nombre de campings': el.nombre_campings
+      }))
   },
   foret: {
     SurfaceForet: (communes: TableCommuneModel[]) =>

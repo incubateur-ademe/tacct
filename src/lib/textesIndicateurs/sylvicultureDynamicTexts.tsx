@@ -1,4 +1,6 @@
+import { DefinitionTooltip } from '@/components/utils/Tooltips';
 import { Body } from '@/design-system/base/Textes';
+import { fiabiliteFlores } from '@/lib/definitions';
 import { numberWithSpacesRegex } from '@/lib/utils/regex';
 import { Round } from '@/lib/utils/reusableFunctions/round';
 
@@ -137,9 +139,15 @@ export const EmploisSylvicultureDynamicText = ({
     );
   }
   const avertissementCommune =
-    type === 'commune'
-      ? 'Cette donnée n’est fiable que pour des territoires de plusieurs milliers de salariés. '
-      : '';
+    type === 'commune' ? (
+      <>
+        Cette donnée n’est fiable que pour{' '}
+        <DefinitionTooltip title={fiabiliteFlores}>
+          des territoires de plusieurs milliers de salariés
+        </DefinitionTooltip>
+        .{' '}
+      </>
+    ) : null;
   if (postes === 0) {
     return (
       <Body weight="bold" style={style}>

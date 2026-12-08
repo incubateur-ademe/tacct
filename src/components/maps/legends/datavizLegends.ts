@@ -1024,3 +1024,15 @@ export const stationsSkiTailleLegend = [
   { value: 'Aucune station', color: 'white' },
   ...stationsSkiTailleClasses
 ];
+
+export const nombreCampingsClasses = [
+  { min: 0, value: 'Aucun camping', color: '#E4FFE6' },
+  { min: 1, value: '1', color: '#AEEABA' },
+  { min: 2, value: '2 à 3', color: '#FFA4D8' },
+  { min: 4, value: '4 à 9', color: '#BA5799' },
+  { min: 10, value: '10 et plus', color: '#6A1D55' }
+];
+
+export const nombreCampingsLegend = nombreCampingsClasses.map(
+  ({ value, color }) => ({ value, color })
+);

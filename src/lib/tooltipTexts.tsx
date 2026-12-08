@@ -832,3 +832,10 @@ export const stationsSkiTooltipText = (
     modernisation ne rajeunit pas forcément le parc.
   </Body>
 );
+
+export const nombreCampingsTooltipText = (
+  <Body weight="bold" size="sm">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  </Body>
+);

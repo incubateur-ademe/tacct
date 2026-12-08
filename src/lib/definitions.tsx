@@ -159,6 +159,24 @@ export const grandeRegionEcologique = (
   </span>
 );
 
+// Source : Insee, Flores, https://www.insee.fr/fr/statistiques/8266010 (texte repris tel quel)
+export const fiabiliteFlores = (
+  <span>
+    « L’Insee met à disposition des données localisées issues de Flores
+    jusqu’au niveau communal. Cependant, à cette échelle géographique, les
+    données n’ont pas fait l’objet d’une validation par des experts. Chaque
+    utilisateur est donc appelé à faire preuve de discernement concernant la
+    vraisemblance et la pertinence des résultats, en particulier sur des
+    champs géographiques ou sectoriels restreints. Dans la mesure du possible,
+    les analyses doivent porter sur des territoires “de taille suffisante”
+    (plusieurs milliers de salariés), afin de limiter les erreurs qui
+    pourraient être dues à des déclarations ponctuellement erronées de la part
+    de certains établissements. »
+    <br />
+    Source : Insee
+  </span>
+);
+
 export const maladieVectorielle = (
   <span>
     Maladie véhiculée et inoculée par un vecteur (moustique, tique, punaise...),

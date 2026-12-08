@@ -45,3 +45,10 @@ export const StationsSkiDynamicText = ({
     </Body>
   );
 };
+
+export const NombreCampingsDynamicText = () => (
+  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.
+  </Body>
+);

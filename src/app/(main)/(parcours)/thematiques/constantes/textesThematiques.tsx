@@ -212,7 +212,7 @@ export const sommaireThematiques = {
         id: 'section1',
         thematique: 'Tourisme',
         icone: '🏖️',
-        sousCategories: ['Stations de ski']
+        sousCategories: ['Stations de ski', 'Nombre de campings']
       }
     ]
   }
