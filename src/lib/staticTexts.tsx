@@ -1,3 +1,4 @@
+import { ScrollToIndicateurTag } from '@/components/interactions/ScrollToIndicateurTag';
 import { ScrollToSourceTag } from '@/components/interactions/scrollToSource';
 import { DefinitionTooltip } from '@/components/utils/Tooltips';
 import { Body } from '@/design-system/base/Textes';
@@ -567,6 +568,8 @@ export const ErosionCotiereText = () => (
   </div>
 );
 
+// « Un territoire peut aussi être touché sans que ses propres forêts brûlent […] ce qui pèse sur l’activité des communes voisines » : Sénat, rapport n° 856 (2021-2022), p. 50-51, https://www.senat.fr/rap/r21-856/r21-8561.pdf — « la circulation de certains axes routiers est coupée préventivement, des riverains et des touristes sont évacués […] (au total, 36 750 personnes en Gironde, dont plus de 6 000 campeurs et l’intégralité de certaines communes, pendant plus de 10 jours) » ; « les pertes économiques se traduisent par des activités économiques empêchées » ; « L’incendie de La Teste-de-Buch a détruit des infrastructures touristiques »
+// Point de vigilance : l’effet sur les communes voisines n’est pas écrit tel quel, il découle des exemples du rapport.
 export const FeuxForetText = () => (
   <div className="pt-10">
     <Body size="sm">
@@ -582,7 +585,10 @@ export const FeuxForetText = () => (
       catastrophes : destruction de biodiversité, pollution atmosphérique et
       aquatique, aggravation d'autres aléas (érosion, glissements, inondations)
       et émissions massives de CO₂ qui alimentent le cercle vicieux du
-      dérèglement climatique.
+      dérèglement climatique. Un territoire peut aussi être touché sans que
+      ses propres forêts brûlent : un incendie proche coupe des routes,
+      détruit des équipements et oblige à évacuer des habitants, ce qui pèse
+      sur l’activité des communes voisines.
     </Body>
   </div>
 );
@@ -1050,9 +1056,12 @@ export const SurfaceForetText = () => (
 
 // Sources du texte :
 // « Lors des fortes chaleurs, l’air reste plus frais sous un couvert forestier haut et dense qu’à découvert » : Zellweger et al. 2019, résumé, https://hal.science/hal-02357312 ; Gril et al. 2023, § 3.2, https://hal.science/hal-04556088/document
-// « qui atténue les extrêmes de température » : Zellweger et al. 2019, résumé ; Gril et al. 2023, résumé
+// « C’est surtout son feuillage […] qui agit comme un isolant » : Sallé et al. 2021, p. 4, https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2021.710854/pdf — « this biophysical effect relies almost entirely upon the canopy surface that absorbs or reflects incoming solar radiation »
+// « il atténue les extrêmes de température » : Zellweger et al. 2019, résumé ; Gril et al. 2023, résumé
 // « et fait de la forêt un lieu de fraîcheur pour les habitants pendant les canicules » : Gril et al. 2023, résumé
 // « un peuplement bas et clairsemé, comme une coupe rase ou une jeune régénération, protège peu et peut même les accentuer » : Gril et al. 2023, discussion et résumé ; le lien [6] renvoie à la source n° 6 de la thématique forêts
+// « une forêt haute protège moins bien de la chaleur quand ses arbres perdent leurs feuilles » : Sallé et al. 2021, p. 4 — « the amplitude of the buffering effect in the understory is lower when the forest canopy foliage is less dense (Zellweger et al., 2020) » ; pas de renvoi [5] : le lien « déficit foliaire » mène à l’indicateur, dont le texte cite cette source
+// Point de vigilance : « protège moins bien » et non « ne protège plus » — Sallé et al. 2021, p. 4 : « we currently lack surveys to establish this link directly ».
 // « Ce qui fait la valeur d’une forêt haute la rend aussi plus vulnérable » : transition, sans source propre
 // « face aux tempêtes, un peuplement devient d’autant plus instable que ses arbres sont hauts » : Académie d’agriculture de France, fiche 5.02, point v, https://www.academie-agriculture.fr/system/files_force/publications/notes-synthese/fiche502tempetesfinal.pdf?download=1 ; Bonnesoeur et al. 2013, résumé, https://hal.archives-ouvertes.fr/hal-01001037
 // « et lors des sécheresses, la mortalité des grands arbres augmente souvent davantage que celle des petits » : Bennett et al. 2015, résumé, https://pubs.usgs.gov/publication/70160726 ; Stovall et al. 2019, résumé, https://pmc.ncbi.nlm.nih.gov/articles/PMC6763443/
@@ -1063,14 +1072,21 @@ export const HauteurCanopeeText = () => (
   <>
     <Body size="sm">
       Lors des fortes chaleurs, l’air reste plus frais sous un couvert
-      forestier haut et dense qu’à découvert. Son feuillage abondant et étagé
-      agit comme un isolant multicouche épais, qui atténue les extrêmes de
-      température et fait de la forêt un lieu de fraîcheur pour les habitants
-      pendant les canicules. À l’inverse, un peuplement bas et clairsemé, comme
-      une coupe rase ou une jeune régénération,{' '}
+      forestier haut et dense qu’à découvert. C’est surtout son feuillage,
+      abondant et étagé, qui agit comme un isolant multicouche épais : il
+      atténue les extrêmes de température et fait de la forêt un lieu de
+      fraîcheur pour les habitants pendant les canicules. À l’inverse, un
+      peuplement bas et clairsemé, comme une coupe rase ou une jeune
+      régénération,{' '}
       <ScrollToSourceTag sourceNumero={6}>
         protège peu et peut même les accentuer
       </ScrollToSourceTag>
+      . La hauteur ne suffit donc pas : une forêt haute protège moins bien de
+      la chaleur quand ses arbres perdent leurs feuilles, une perte que mesure
+      le{' '}
+      <ScrollToIndicateurTag ancre="Déficit-foliaire">
+        déficit foliaire
+      </ScrollToIndicateurTag>
       .
     </Body>
     <Body size="sm" style={{ marginTop: '1rem' }}>

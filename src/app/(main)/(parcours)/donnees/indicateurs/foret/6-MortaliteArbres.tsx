@@ -98,7 +98,7 @@ export const MortaliteArbres = ({
         </div>
         <div className={styles.graphiquesWrapper}>
           <div className={styles.carteUnique}>
-            <Body size='sm' style={{ textAlign: "center" }}>
+            <Body size='sm' weight='bold' style={{ textAlign: "center" }}>
               Mortalité des arbres, en m³ par hectare de forêt et par an, par département (2016-2024)
             </Body>
             <MapJson
