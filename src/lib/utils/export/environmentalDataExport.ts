@@ -898,7 +898,27 @@ export const IndicatorExportTransformations = {
         'Code EPCI': el.epci,
         EPCI: el.libelle_epci,
         'Nombre de campings': el.nombre_campings
-      }))
+      })),
+    EauPreleveeTourisme: (
+      prelevements: {
+        categorie: string;
+        volume: number;
+        detail?: { categorie: string; volume: number }[];
+      }[],
+      total: number
+    ) =>
+      [...prelevements]
+        .sort((a, b) =>
+          a.categorie === 'Non détaillé' ? 1 : b.categorie === 'Non détaillé' ? -1 : b.volume - a.volume
+        )
+        .flatMap(({ categorie, volume, detail }) =>
+          (detail ?? [{ categorie: null, volume }]).map((ligne) => ({
+            Activité: categorie,
+            Détail: ligne.categorie,
+            "Prélèvements d'eau (millions de m³ par an)": ligne.volume,
+            'Part du total (%)': Math.round((1000 * ligne.volume) / total) / 10
+          }))
+        )
   },
   foret: {
     SurfaceForet: (communes: TableCommuneModel[]) =>

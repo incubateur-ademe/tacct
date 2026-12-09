@@ -13,6 +13,7 @@ import { sommaireThematiques } from '../../../thematiques/constantes/textesThema
 import styles from '../../explorerDonnees.module.scss';
 import { StationsSki } from '../../indicateurs/tourisme/1-StationsSki';
 import { NombreCampings } from '../../indicateurs/tourisme/2-NombreCampings';
+import { EauPreleveeTourisme } from '../../indicateurs/tourisme/3-EauPreleveeTourisme';
 
 interface Props {
   coordonneesCommunes: {
@@ -120,6 +121,33 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
             tableCommune={data.tableCommune}
             coordonneesCommunes={data.coordonneesCommunes}
           />
+        </div>
+      </section>
+
+      {/* Section Eau */}
+      <section className={styles.sectionType}>
+        <H2
+          style={{
+            color: 'var(--principales-rouge)',
+            textTransform: 'uppercase',
+            fontSize: '1.75rem',
+            margin: '0 0 -1rem 0',
+            padding: '2rem 2rem 0',
+            fontWeight: 400
+          }}
+        >
+          {ongletsMenu.thematiquesLiees[1].icone}{' '}
+          {ongletsMenu.thematiquesLiees[1].thematique}
+        </H2>
+
+        {/* Eau prélevée pour le tourisme */}
+        <div id="Eau-prélevée-pour-le-tourisme" className={styles.indicateurWrapper}>
+          <div className={styles.h3Titles}>
+            <H3 style={{ color: 'var(--principales-vert)', fontSize: '1.25rem' }}>
+              Eau prélevée pour le tourisme
+            </H3>
+          </div>
+          <EauPreleveeTourisme />
         </div>
       </section>
 

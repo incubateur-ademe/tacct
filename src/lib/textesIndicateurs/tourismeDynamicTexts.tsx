@@ -52,3 +52,16 @@ export const NombreCampingsDynamicText = () => (
     tempor incididunt ut labore et dolore magna aliqua.
   </Body>
 );
+
+// Sources du texte : DGE, Gestion de l'eau dans le secteur du tourisme, 2024, https://www.entreprises.gouv.fr/files/files/Publications/2024/Etudes/synthese-etude-gestion-eau.pdf
+// « 335 millions de m³ » : p. 6 du PDF — « Prélèvement total du secteur touristique : 335 millions de m3 par an »
+// « 59 % pour l'hébergement » : p. 7 — « Si 59 % du prélèvement en eau total est associé au secteur de l'hébergement »
+// « 27 % pour la restauration » : p. 6 — « Restauration 89,8 millions de m³, 27 % du prélèvement incluant la part touristique »
+export const EauPreleveeTourismeDynamicText = () => (
+  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+    En France métropolitaine, le tourisme prélève chaque année environ 335
+    millions de m³ d’eau, dont 59 % pour l’hébergement et 27 % pour la
+    restauration. Cette estimation n’existe qu’à l’échelle nationale, pas
+    pour votre territoire.
+  </Body>
+);

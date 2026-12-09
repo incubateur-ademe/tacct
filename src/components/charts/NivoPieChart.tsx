@@ -30,6 +30,8 @@ type NivoPieChartProps = {
   }>> | undefined;
   unit?: string;
   arrondi?: number;
+  arcLinkLabelsSkipAngle?: number;
+  libelleSurUneLigne?: boolean;
 };
 
 const NivoPieChart = ({
@@ -38,7 +40,9 @@ const NivoPieChart = ({
   colors,
   tooltip,
   unit,
-  arrondi = 0
+  arrondi = 0,
+  arcLinkLabelsSkipAngle = 20,
+  libelleSurUneLigne = false
 }: NivoPieChartProps) => {
   // filtrer les null ou undefined values
   const filteredGraphData = graphData.filter(item => item.value !== null && item.value !== undefined);
@@ -61,7 +65,7 @@ const NivoPieChart = ({
           }}
         >
           <animated.tspan>
-            {(() => {
+            {libelleSurUneLigne ? `${datum.label} : ` : (() => {
               if (datum.label.length <= 15) {
                 return datum.label + ' :';
               }
@@ -89,7 +93,11 @@ const NivoPieChart = ({
               );
             })()}
           </animated.tspan>
-          <animated.tspan style={{ fontWeight: 600 }} x="0" dy="1.2em">
+          <animated.tspan
+            style={{ fontWeight: 600 }}
+            x={libelleSurUneLigne ? undefined : '0'}
+            dy={libelleSurUneLigne ? undefined : '1.2em'}
+          >
             {Round(datum.data.count ? datum.data.count : datum.data.value, arrondi)} {unit}{' '}
           </animated.tspan>
           <animated.tspan>
@@ -120,7 +128,7 @@ const NivoPieChart = ({
         enableArcLinkLabels={windowDimensions.width && windowDimensions.width > 1248 ? true : false}
         arcLinkLabelComponent={arcLabelsComponent}
         arcLinkLabel={({ id }) => `${id}`}
-        arcLinkLabelsSkipAngle={20}
+        arcLinkLabelsSkipAngle={arcLinkLabelsSkipAngle}
         sortByValue={false}
         layers={CenteredMetric ? [
           'arcs',

@@ -1036,3 +1036,14 @@ export const nombreCampingsClasses = [
 export const nombreCampingsLegend = nombreCampingsClasses.map(
   ({ value, color }) => ({ value, color })
 );
+
+export const eauPreleveeTourismePieChartLegend = [
+  { value: 'Hébergement', color: couleurs.graphiques.bleu[1] },
+  { value: 'Restauration', color: couleurs.graphiques.orange[2] },
+  { value: 'Production de neige', color: couleurs.graphiques.violet[2] },
+  { value: 'Golf', color: couleurs.graphiques.vert[2] },
+  { value: 'Sites de loisirs', color: couleurs.graphiques.jaune[3] },
+  { value: 'Sites culturels', color: couleurs.graphiques.rouge[2] },
+  { value: 'Transport fluvial', color: couleurs.graphiques.turquoise[1] },
+  { value: 'Non détaillé', color: couleurs.gris.mediumDark }
+];

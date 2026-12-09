@@ -839,3 +839,31 @@ export const nombreCampingsTooltipText = (
     tempor incididunt ut labore et dolore magna aliqua.
   </Body>
 );
+
+// Sources du texte : DGE, Gestion de l'eau dans le secteur du tourisme, 2024, https://www.entreprises.gouv.fr/files/files/Publications/2024/Etudes/synthese-etude-gestion-eau.pdf
+// « ratios moyens […] multipliés par le volume d'activité » : p. 3 du PDF — « Les échanges réalisés ont permis d'estimer des ratios de prélèvement en eau qui, combinés avec des données sectorielles […], ont permis une évaluation des prélèvements en eau par secteur »
+// « en France métropolitaine » : p. 2 — « cette étude porte sur les filières reliées en totalité ou en partie au secteur du tourisme en France métropolitaine »
+// « les repas servis aux touristes » : p. 6 — restauration, « La part touristique a été calculée en croisant les données des établissements ouverts toute l'année, pour lesquels 23 % des repas sont servis aux touristes d'après l'Insee »
+// « résidences secondaires […] famille ou des amis » : p. 5 — autres hébergements, « hébergements non marchands (résidences secondaires, hébergement chez de la famille ou des amis) »
+export const eauPreleveeTourismeTooltipText = (
+  <Body weight="bold" size="sm">
+    Ce chiffre est une estimation de la Direction générale des Entreprises
+    (DGE). Pour chaque activité touristique, elle a multiplié un volume
+    moyen d’eau prélevée (par nuitée, par repas servi, par golf…) par le
+    volume d’activité en France métropolitaine. Seule la part touristique de
+    chaque activité est comptée, par exemple les repas servis aux touristes
+    dans la restauration. L’hébergement comprend aussi les résidences
+    secondaires et l’hébergement chez la famille ou des amis.
+    <br></br>
+    <br></br>
+    Pour en savoir plus, consultez la{' '}
+    <a
+      href="https://www.entreprises.gouv.fr/files/files/Publications/2024/Etudes/synthese-etude-gestion-eau.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      synthèse de la DGE (2024)
+    </a>
+    .
+  </Body>
+);
