@@ -449,7 +449,28 @@ export const thematiquesInfo: {
   },
   Tourisme: {
     title: 'Tourisme',
-    description: <div></div>,
+    description: (
+      <div>
+        <Body size="sm" style={{ marginBottom: '1rem' }}>
+          Le tourisme fait vivre de nombreux territoires. Or ce qui attire les
+          visiteurs dépend souvent du climat : la neige, la fraîcheur des
+          forêts, les lacs et rivières, les produits du terroir… Le changement
+          climatique fragilise ces atouts, et les canicules compliquent
+          l'accueil des touristes. Pour en prendre la mesure, plusieurs
+          thématiques se croisent :
+        </Body>
+        <div className="flex flex-col">
+          <Body size="sm">🌳 Forêts</Body>
+          <Body size="sm">💧 Eau</Body>
+          <Body size="sm">🌾 Agriculture</Body>
+          <Body size="sm">🌡️ Confort thermique</Body>
+        </div>
+        <Body size="sm" margin="1rem 0">
+          👉 Explorez les facteurs qui feront la différence pour l'attractivité
+          touristique de votre territoire.
+        </Body>
+      </div>
+    ),
     link: 'Tourisme'
   },
   Agriculture: {

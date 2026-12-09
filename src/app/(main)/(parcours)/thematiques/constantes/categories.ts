@@ -495,6 +495,31 @@ export const liensEntreThematiques = [
     target: 'Santé',
     curve: 1,
     curveRadius: 0.6
+  },
+  // Tourisme
+  {
+    source: 'Tourisme',
+    target: 'Eau',
+    curve: 1,
+    curveRadius: 0.4
+  },
+  {
+    source: 'Tourisme',
+    target: 'Forêts',
+    curve: 1,
+    curveRadius: 0.28
+  },
+  {
+    source: 'Tourisme',
+    target: 'Confort thermique',
+    curve: 1,
+    curveRadius: 0.05
+  },
+  {
+    source: 'Tourisme',
+    target: 'Agriculture',
+    curve: 1,
+    curveRadius: 0.4
   }
 ];
 

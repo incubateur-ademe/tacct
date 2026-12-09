@@ -19,7 +19,7 @@ export const AncienEspaceCard = ({ validated }: { validated: boolean }) => (
           margin: 0
         }}
       >
-        {validated ? 'Votre ancien espace TACCT' : 'Le service TACCT'}
+        {validated ? 'Votre outil de saisie' : 'Le service TACCT'}
       </H3>
       <Body color="#3d3d3d">
         {validated

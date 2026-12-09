@@ -1026,11 +1026,11 @@ export const stationsSkiTailleLegend = [
 ];
 
 export const nombreCampingsClasses = [
-  { min: 0, value: 'Aucun camping', color: '#E4FFE6' },
-  { min: 1, value: '1', color: '#AEEABA' },
-  { min: 2, value: '2 à 3', color: '#FFA4D8' },
-  { min: 4, value: '4 à 9', color: '#BA5799' },
-  { min: 10, value: '10 et plus', color: '#6A1D55' }
+  { min: 0, value: 'Aucun camping', color: '#FFFFFF' },
+  { min: 1, value: '1', color: '#E4FFE6' },
+  { min: 2, value: '2 à 3', color: '#AEEABA' },
+  { min: 4, value: '4 à 9', color: '#FFA4D8' },
+  { min: 10, value: '10 et plus', color: '#BA5799' }
 ];
 
 export const nombreCampingsLegend = nombreCampingsClasses.map(
