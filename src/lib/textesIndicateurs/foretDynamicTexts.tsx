@@ -299,7 +299,8 @@ export const MortaliteArbresDynamicText = ({
         {type === 'departement'
           ? 'Pour votre département'
           : `Pour le département où se situe ${lieu} (${nom})`}
-        , l’estimation de l’IGN est trop imprécise pour être publiée.
+        , l’estimation de l’IGN est trop imprécise pour être publiée. Cela
+        concerne les départements 13, 53, 84, 85, 2B.
       </Body>
     );
   }
