@@ -1,6 +1,4 @@
-import { DefinitionTooltip } from '@/components/utils/Tooltips';
 import { Body } from '@/design-system/base/Textes';
-import { fiabiliteFlores } from '@/lib/definitions';
 import { numberWithSpacesRegex } from '@/lib/utils/regex';
 import { Round } from '@/lib/utils/reusableFunctions/round';
 
@@ -138,28 +136,9 @@ export const EmploisSylvicultureDynamicText = ({
       </Body>
     );
   }
-  const avertissementCommune =
-    type === 'commune' ? (
-      <>
-        Cette donnée n’est fiable que pour{' '}
-        <DefinitionTooltip title={fiabiliteFlores}>
-          des territoires de plusieurs milliers de salariés
-        </DefinitionTooltip>
-        .{' '}
-      </>
-    ) : null;
-  if (postes === 0) {
-    return (
-      <Body weight="bold" style={style}>
-        {avertissementCommune}Aucun poste salarié de la sylviculture, de
-        l’exploitation forestière ou du travail du bois n’est recensé {lieu}. En
-        France, ces secteurs représentent 0,3&nbsp;% des postes salariés.
-      </Body>
-    );
-  }
+
   return (
     <Body weight="bold" style={style}>
-      {avertissementCommune}
       {lieu.charAt(0).toUpperCase() + lieu.slice(1)}, la sylviculture,
       l’exploitation forestière et le travail du bois cumulés représentent{' '}
       {numberWithSpacesRegex(postes)}{' '}

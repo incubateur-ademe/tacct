@@ -795,8 +795,8 @@ export const emploisSylvicultureTooltipText = (
   <Body weight="bold" size="sm">
     La base de données Flores de l’Insee recense les postes salariés de chaque
     secteur d’activité, à partir des déclarations sociales des employeurs.
-    Deux secteurs sont retenus ici : « Sylviculture et exploitation
-    forestière » et « Travail du bois » (hors fabrication de meubles). Chaque
+    Deux secteurs sont retenus ici : « Sylviculture et exploitation
+    forestière » et « Travail du bois » (hors fabrication de meubles). Chaque
     poste est rattaché à l’établissement employeur, et non à la parcelle ou au
     chantier où l’on travaille. Ainsi, près de 3&nbsp;800 postes de la
     sylviculture sont rattachés à un seul établissement de Maisons-Alfort
@@ -806,7 +806,14 @@ export const emploisSylvicultureTooltipText = (
     <br></br>
     Les chefs d’entreprise indépendants ne sont pas comptés. Or, dans la
     sylviculture et l’exploitation forestière, deux sur trois travaillent sans
-    salarié : leur activité n’apparaît donc pas dans la donnée.
+    salarié : leur activité n’apparaît donc pas dans la donnée.
+    <br></br>
+    <br></br>
+    À l’échelle communale, les données n’ont pas fait l’objet d’une validation par
+    des experts. Dans la mesure du possible, les analyses doivent porter sur des
+    territoires “de taille suffisante” (plusieurs milliers de salariés), afin de
+    limiter les erreurs qui pourraient être dues à des déclarations ponctuellement
+    erronées de la part de certains établissements.
   </Body>
 );
 

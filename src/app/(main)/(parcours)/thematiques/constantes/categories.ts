@@ -31,7 +31,18 @@ export const nodeCategoryMapping = {
   Sylviculture: 'Ressources économiques'
 };
 
-export const nomThematiques = [
+type ThematiqueRoue = {
+  label: string;
+  labelRadius?: number;
+  xOffset?: number;
+  yOffset?: number;
+  icon: string;
+  disabled: boolean;
+  nouveaute?: { titre: string; texte?: string };
+  liens?: string[];
+};
+
+export const nomThematiques: ThematiqueRoue[] = [
   {
     label: 'Bâtiment',
     labelRadius: 260,
@@ -56,7 +67,6 @@ export const nomThematiques = [
     yOffset: -15,
     icon: '🏥',
     disabled: false,
-    nouveaute: { titre: 'Nouvel indicateur disponible', texte: "Ambroisie à feuilles d'armoise" },
     liens: ['Confort thermique', 'Eau', "Qualité de l'air", 'Biodiversité']
   },
   {
@@ -89,8 +99,7 @@ export const nomThematiques = [
     labelRadius: 260,
     icon: '🌳',
     disabled: false,
-    nouveaute: { titre: 'Nouvel indicateur disponible', texte: "Hauteur de la canopée" },
-
+    nouveaute: { titre: 'Nouvelle thématique disponible' },
     liens: []
   },
   {
@@ -151,6 +160,7 @@ export const nomThematiques = [
     yOffset: 32,
     icon: '🪵',
     disabled: false,
+    nouveaute: { titre: 'Nouvelle thématique disponible' },
     liens: []
   },
   {
