@@ -44,6 +44,28 @@ const ExempleDiagnosticIcon = () => (
   </svg>
 );
 
+const SupportMethodoIcon = () => (
+  <svg width="9" height="10" viewBox="0 0 9 10" fill="none" aria-hidden="true">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M9 8H1.5C1.22386 8 1 8.22386 1 8.5C1 8.77614 1.22386 9 1.5 9H9V10H1.5C0.671573 10 0 9.32843 0 8.5V1C0 0.447715 0.447715 0 1 0H9V8ZM1 7.025C1.081 7.0085 1.1645 7 1.25 7H8V1H1V7.025ZM6.5 3.5H2.5V2.5H6.5V3.5Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
+const PourInspirationIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M4.98665 9.00048H5.50015V6.50048H6.50015V9.00048H7.01365C7.07965 8.39948 7.38615 7.90348 7.88365 7.36198C7.94015 7.30098 8.29965 6.92848 8.34215 6.87548C9.32395 5.64891 9.19312 3.87261 8.04221 2.80313C6.8913 1.73364 5.1102 1.73326 3.95883 2.80225C2.80747 3.87125 2.67588 5.64749 3.65715 6.87448C3.70015 6.92798 4.06065 7.30098 4.11615 7.36148C4.61415 7.90348 4.92065 8.39948 4.98665 9.00048ZM5.00015 10.0005V10.5005H7.00015V10.0005H5.00015ZM2.87715 7.50048C1.56794 5.86473 1.74277 3.4959 3.27794 2.07009C4.81312 0.644271 7.18839 0.644651 8.7231 2.07096C10.2578 3.49727 10.4319 5.86615 9.12215 7.50148C8.81215 7.88748 8.00015 8.50047 8.00015 9.25047V10.5005C8.00015 11.0528 7.55244 11.5005 7.00015 11.5005H5.00015C4.44787 11.5005 4.00015 11.0528 4.00015 10.5005V9.25047C4.00015 8.50047 3.18765 7.88748 2.87715 7.50048Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
 const TAG_META: Record<
   RoadmapResourceTag,
   { label: string; className: string; icon: ReactNode }
@@ -70,13 +92,13 @@ const TAG_META: Record<
   },
   'support-methodo': {
     label: 'Support méthodo',
-    className: styles.tagReglementation,
-    icon: <ArticleIcon />
+    className: styles.tagSupportMethodo,
+    icon: <SupportMethodoIcon />
   },
   'pour-inspiration': {
     label: 'Pour inspiration',
-    className: styles.tagReglementation,
-    icon: <ReglementationIcon />
+    className: styles.tagPourInspiration,
+    icon: <PourInspirationIcon />
   }
 };
 

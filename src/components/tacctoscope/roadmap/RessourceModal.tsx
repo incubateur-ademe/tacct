@@ -9,6 +9,7 @@ import { usePostHog } from 'posthog-js/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FormattedText } from '../shared/FormattedText';
+import { TelechargerIcon, triggerDownload } from '../shared/telechargement';
 import { useModalFocus } from '../shared/useModalFocus';
 import { RessourceTag } from './RessourceTag';
 
@@ -91,6 +92,8 @@ export const RessourceModal = ({ ressource, isOpen, onClose }: Props) => {
   if (!mounted || !isOpen) return null;
 
   const externe = ressource.url; // On enlève .startsWith('/') pour que ce soit uniforme entre les ressources qui s'ouvrent dans un nouvel onglet
+  const imageATelecharger =
+    ressource.tag === 'pour-inspiration' ? ressource.image : undefined;
 
   // Navigation reprise ici : BoutonPrimaireClassic la court-circuite dès qu'un `onClick` est fourni.
   const handleRessourceClick = () => {
@@ -174,7 +177,7 @@ export const RessourceModal = ({ ressource, isOpen, onClose }: Props) => {
           </div>
         </div>
 
-        {ressource.url && (
+        {ressource.url ? (
           <div className={styles.ressourceModalFooter}>
             <BoutonPrimaireClassic
               size="md"
@@ -185,7 +188,16 @@ export const RessourceModal = ({ ressource, isOpen, onClose }: Props) => {
               iconeFin={externe ? <ExternalLinkIcon /> : <ArrowRightIcon />}
             />
           </div>
-        )}
+        ) : imageATelecharger ? (
+          <div className={styles.ressourceModalFooter}>
+            <BoutonPrimaireClassic
+              size="md"
+              text="Télécharger"
+              onClick={() => triggerDownload(imageATelecharger.src)}
+              iconeFin={<TelechargerIcon />}
+            />
+          </div>
+        ) : null}
       </div>
     </div>,
     document.body
