@@ -161,7 +161,7 @@ describe('feux_foret code/libelle correspondance', () => {
 });
 describe('ressources_eau code/libelle correspondance', () => {
   it('should have correct code_pnr/libelle_pnr pairs in ressources_eau', async () => {
-    await checkPnrCorrespondance('databases_v2.prelevements_eau_new');
+    await checkPnrCorrespondance('databases_v2.prelevements_eau');
   });
 });
 describe('rga code/libelle correspondance', () => {

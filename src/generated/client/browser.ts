@@ -113,10 +113,10 @@ export type postgis_v2_etat_cours_d_eau = Prisma.postgis_v2_etat_cours_d_eauMode
  */
 export type spatial_ref_sys = Prisma.spatial_ref_sysModel
 /**
- * Model prelevements_eau_new
+ * Model prelevements_eau
  * 
  */
-export type prelevements_eau_new = Prisma.prelevements_eau_newModel
+export type prelevements_eau = Prisma.prelevements_eauModel
 /**
  * Model o3_seuils
  * 
@@ -138,15 +138,15 @@ export type inondations_par_debordement = Prisma.inondations_par_debordementMode
  */
 export type arbovirose = Prisma.arboviroseModel
 /**
- * Model feux_foret
+ * Model databases_v2_feux_foret
  * 
  */
-export type feux_foret = Prisma.feux_foretModel
+export type databases_v2_feux_foret = Prisma.databases_v2_feux_foretModel
 /**
- * Model aot_40_new
+ * Model databases_v2_aot_40
  * 
  */
-export type aot_40_new = Prisma.aot_40_newModel
+export type databases_v2_aot_40 = Prisma.databases_v2_aot_40Model
 /**
  * Model climate
  * This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
@@ -452,3 +452,13 @@ export type forets_communales = Prisma.forets_communalesModel
  * 
  */
 export type stations_ski = Prisma.stations_skiModel
+/**
+ * Model metabase_resultats
+ * 
+ */
+export type metabase_resultats = Prisma.metabase_resultatsModel
+/**
+ * Model sandbox_users
+ * 
+ */
+export type sandbox_users = Prisma.sandbox_usersModel

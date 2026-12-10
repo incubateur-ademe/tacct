@@ -157,8 +157,14 @@ export const sommaireThematiques = {
       {
         id: 'section1',
         thematique: 'Forêts',
-        icone: '🌲',
-        sousCategories: ['Hauteur de la canopée']
+        icone: '🌳',
+        sousCategories: ['Taux de boisement']
+      },
+      {
+        id: 'section2',
+        thematique: 'Gestion des risques',
+        icone: '🚧',
+        sousCategories: ['Feux de forêt']
       }
     ]
   },
@@ -169,6 +175,16 @@ export const sommaireThematiques = {
         thematique: 'Santé',
         icone: '🏥',
         sousCategories: ['Pollution à l’ozone']
+      }
+    ]
+  },
+  Sylviculture: {
+    thematiquesLiees: [
+      {
+        id: 'section1',
+        thematique: 'Sylviculture',
+        icone: '🪵',
+        sousCategories: ['Forêts communales', 'Emplois de la sylviculture']
       }
     ]
   }
@@ -303,7 +319,27 @@ export const thematiquesInfo: {
   },
   Forêts: {
     title: 'Forêts',
-    description: <div></div>,
+    description:
+      <div>
+        <Body size="sm" style={{ marginBottom: '1rem' }}>
+          Que perd votre territoire lorsque sa forêt s'affaiblit ? Bien plus que
+          du bois : de la fraîcheur lors des fortes chaleurs, des sols
+          protégés, son attractivité touristique... Ces services reposent
+          tous sur la santé des arbres, désormais fragilisée par un climat
+          qui change. Pour en prendre la mesure, plusieurs thématiques se croisent :
+        </Body>
+        <div className="flex flex-col">
+          <Body size="sm">🪵 Sylviculture</Body>
+          <Body size="sm">🌼 Biodiversité</Body>
+          <Body size="sm">🚧 Gestion des risques</Body>
+          <Body size="sm">🏥 Santé</Body>
+          <Body size="sm">💧 Eau</Body>
+          <Body size="sm">🏖️ Tourisme</Body>
+        </div>
+        <Body size="sm" margin="1rem 0">
+          👉 Explorez ce qui fragilise la forêt de votre territoire.
+        </Body>
+      </div>,
     link: 'Forêts'
   },
   Eau: {
@@ -411,7 +447,22 @@ export const thematiquesInfo: {
   },
   Sylviculture: {
     title: 'Sylviculture',
-    description: <div></div>,
-    link: ''
+    description: <div>
+      <Body size="sm" style={{ marginBottom: '1rem' }}>
+        Les forêts d'aujourd'hui seront-elles encore exploitables demain ? Aléas
+        climatiques et crises sanitaires obligent déjà à reconstituer des
+        peuplements ou à en anticiper le renouvellement, et bousculent les
+        activités liées à la forêt. Plusieurs thématiques entrent en jeu :
+      </Body>
+      <div className="flex flex-col">
+        <Body size="sm">🌳 Forêts</Body>
+        <Body size="sm">🌼 Biodiversité</Body>
+        <Body size="sm">🏢 Entreprises</Body>
+      </div>
+      <Body size="sm" margin="1rem 0">
+        👉 Explorez les facteurs qui feront la différence pour les activités forestières de votre territoire.
+      </Body>
+    </div>,
+    link: 'Sylviculture'
   }
 };

@@ -70,13 +70,13 @@ export const ModelName = {
   postgis_v2_erosion_cotiere: 'postgis_v2_erosion_cotiere',
   postgis_v2_etat_cours_d_eau: 'postgis_v2_etat_cours_d_eau',
   spatial_ref_sys: 'spatial_ref_sys',
-  prelevements_eau_new: 'prelevements_eau_new',
+  prelevements_eau: 'prelevements_eau',
   o3_seuils: 'o3_seuils',
   secheresses: 'secheresses',
   inondations_par_debordement: 'inondations_par_debordement',
   arbovirose: 'arbovirose',
-  feux_foret: 'feux_foret',
-  aot_40_new: 'aot_40_new',
+  databases_v2_feux_foret: 'databases_v2_feux_foret',
+  databases_v2_aot_40: 'databases_v2_aot_40',
   climate: 'climate',
   climate_hazard: 'climate_hazard',
   climate_hazard_category: 'climate_hazard_category',
@@ -137,7 +137,9 @@ export const ModelName = {
   thematique: 'thematique',
   emplois_sylviculture: 'emplois_sylviculture',
   forets_communales: 'forets_communales',
-  stations_ski: 'stations_ski'
+  stations_ski: 'stations_ski',
+  metabase_resultats: 'metabase_resultats',
+  sandbox_users: 'sandbox_users'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -237,7 +239,9 @@ export const Databases_v2_arretes_catnatScalarFieldEnum = {
   lib_risque_jo: 'lib_risque_jo',
   dat_deb: 'dat_deb',
   dat_fin: 'dat_fin',
-  dat_pub_arrete: 'dat_pub_arrete'
+  dat_pub_arrete: 'dat_pub_arrete',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_arretes_catnatScalarFieldEnum = (typeof Databases_v2_arretes_catnatScalarFieldEnum)[keyof typeof Databases_v2_arretes_catnatScalarFieldEnum]
@@ -280,7 +284,9 @@ export const Databases_v2_collectivites_searchbarScalarFieldEnum = {
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
   search_code: 'search_code',
-  search_libelle: 'search_libelle'
+  search_libelle: 'search_libelle',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_collectivites_searchbarScalarFieldEnum = (typeof Databases_v2_collectivites_searchbarScalarFieldEnum)[keyof typeof Databases_v2_collectivites_searchbarScalarFieldEnum]
@@ -346,7 +352,9 @@ export const Databases_v2_confort_thermiqueScalarFieldEnum = {
   nb_rp_46_70: 'nb_rp_46_70',
   nb_rp_71_90: 'nb_rp_71_90',
   nb_rp_91_05: 'nb_rp_91_05',
-  nb_rp_post_06: 'nb_rp_post_06'
+  nb_rp_post_06: 'nb_rp_post_06',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_confort_thermiqueScalarFieldEnum = (typeof Databases_v2_confort_thermiqueScalarFieldEnum)[keyof typeof Databases_v2_confort_thermiqueScalarFieldEnum]
@@ -470,7 +478,9 @@ export const Databases_v2_consommation_espaces_nafScalarFieldEnum = {
   art11mix25: 'art11mix25',
   art11fer25: 'art11fer25',
   art11rou25: 'art11rou25',
-  artcom1125: 'artcom1125'
+  artcom1125: 'artcom1125',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_consommation_espaces_nafScalarFieldEnum = (typeof Databases_v2_consommation_espaces_nafScalarFieldEnum)[keyof typeof Databases_v2_consommation_espaces_nafScalarFieldEnum]
@@ -491,7 +501,9 @@ export const Databases_v2_export_cours_d_eauScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   cours_d_eau: 'cours_d_eau',
   etat_ecologique: 'etat_ecologique',
-  longueur: 'longueur'
+  longueur: 'longueur',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_export_cours_d_eauScalarFieldEnum = (typeof Databases_v2_export_cours_d_eauScalarFieldEnum)[keyof typeof Databases_v2_export_cours_d_eauScalarFieldEnum]
@@ -510,7 +522,9 @@ export const Databases_v2_lcz_couvertureScalarFieldEnum = {
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
-  couverture_lcz: 'couverture_lcz'
+  couverture_lcz: 'couverture_lcz',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_lcz_couvertureScalarFieldEnum = (typeof Databases_v2_lcz_couvertureScalarFieldEnum)[keyof typeof Databases_v2_lcz_couvertureScalarFieldEnum]
@@ -600,7 +614,9 @@ export const Databases_v2_rgaScalarFieldEnum = {
   part_logement_alea_faible_1945_1975: 'part_logement_alea_faible_1945_1975',
   part_logement_alea_faible_apres_1975: 'part_logement_alea_faible_apres_1975',
   part_alea_faible_commune: 'part_alea_faible_commune',
-  part_alea_moyen_fort_commune: 'part_alea_moyen_fort_commune'
+  part_alea_moyen_fort_commune: 'part_alea_moyen_fort_commune',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_rgaScalarFieldEnum = (typeof Databases_v2_rgaScalarFieldEnum)[keyof typeof Databases_v2_rgaScalarFieldEnum]
@@ -677,7 +693,9 @@ export const Databases_v2_table_communeScalarFieldEnum = {
   aires_appellations_controlees_signe: 'aires_appellations_controlees_signe',
   projets_alimentaires_territoriaux: 'projets_alimentaires_territoriaux',
   surface_commune_ha: 'surface_commune_ha',
-  surface_foret_ha: 'surface_foret_ha'
+  surface_foret_ha: 'surface_foret_ha',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_table_communeScalarFieldEnum = (typeof Databases_v2_table_communeScalarFieldEnum)[keyof typeof Databases_v2_table_communeScalarFieldEnum]
@@ -695,7 +713,9 @@ export const Databases_v2_table_territoiresScalarFieldEnum = {
   ept: 'ept',
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
-  libelle_pnr: 'libelle_pnr'
+  libelle_pnr: 'libelle_pnr',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_table_territoiresScalarFieldEnum = (typeof Databases_v2_table_territoiresScalarFieldEnum)[keyof typeof Databases_v2_table_territoiresScalarFieldEnum]
@@ -716,7 +736,9 @@ export const Postgis_v2_communes_dromScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   coordinates: 'coordinates',
   precarite_logement: 'precarite_logement',
-  surface: 'surface'
+  surface: 'surface',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Postgis_v2_communes_dromScalarFieldEnum = (typeof Postgis_v2_communes_dromScalarFieldEnum)[keyof typeof Postgis_v2_communes_dromScalarFieldEnum]
@@ -754,7 +776,7 @@ export const Spatial_ref_sysScalarFieldEnum = {
 export type Spatial_ref_sysScalarFieldEnum = (typeof Spatial_ref_sysScalarFieldEnum)[keyof typeof Spatial_ref_sysScalarFieldEnum]
 
 
-export const Prelevements_eau_newScalarFieldEnum = {
+export const Prelevements_eauScalarFieldEnum = {
   index: 'index',
   code_geographique: 'code_geographique',
   libelle_geographique: 'libelle_geographique',
@@ -871,10 +893,12 @@ export const Prelevements_eau_newScalarFieldEnum = {
   annee_2023_ene: 'annee_2023_ene',
   annee_2023_exo: 'annee_2023_exo',
   annee_2023_ind: 'annee_2023_ind',
-  annee_2023_irr: 'annee_2023_irr'
+  annee_2023_irr: 'annee_2023_irr',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
-export type Prelevements_eau_newScalarFieldEnum = (typeof Prelevements_eau_newScalarFieldEnum)[keyof typeof Prelevements_eau_newScalarFieldEnum]
+export type Prelevements_eauScalarFieldEnum = (typeof Prelevements_eauScalarFieldEnum)[keyof typeof Prelevements_eauScalarFieldEnum]
 
 
 export const O3_seuilsScalarFieldEnum = {
@@ -901,7 +925,9 @@ export const SecheressesScalarFieldEnum = {
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
-  restrictions: 'restrictions'
+  restrictions: 'restrictions',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type SecheressesScalarFieldEnum = (typeof SecheressesScalarFieldEnum)[keyof typeof SecheressesScalarFieldEnum]
@@ -929,7 +955,7 @@ export const ArboviroseScalarFieldEnum = {
 export type ArboviroseScalarFieldEnum = (typeof ArboviroseScalarFieldEnum)[keyof typeof ArboviroseScalarFieldEnum]
 
 
-export const Feux_foretScalarFieldEnum = {
+export const Databases_v2_feux_foretScalarFieldEnum = {
   index: 'index',
   code_geographique: 'code_geographique',
   libelle_geographique: 'libelle_geographique',
@@ -953,13 +979,15 @@ export const Feux_foretScalarFieldEnum = {
   surfaces_non_boisees_artificialisees: 'surfaces_non_boisees_artificialisees',
   surfaces_non_boisees_naturelles: 'surfaces_non_boisees_naturelles',
   surface_autres_terres_boisees: 'surface_autres_terres_boisees',
-  autres_surfaces: 'autres_surfaces'
+  autres_surfaces: 'autres_surfaces',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
-export type Feux_foretScalarFieldEnum = (typeof Feux_foretScalarFieldEnum)[keyof typeof Feux_foretScalarFieldEnum]
+export type Databases_v2_feux_foretScalarFieldEnum = (typeof Databases_v2_feux_foretScalarFieldEnum)[keyof typeof Databases_v2_feux_foretScalarFieldEnum]
 
 
-export const Aot_40_newScalarFieldEnum = {
+export const Databases_v2_aot_40ScalarFieldEnum = {
   index: 'index',
   nom_site: 'nom_site',
   valeur: 'valeur',
@@ -967,7 +995,7 @@ export const Aot_40_newScalarFieldEnum = {
   longitude: 'longitude'
 } as const
 
-export type Aot_40_newScalarFieldEnum = (typeof Aot_40_newScalarFieldEnum)[keyof typeof Aot_40_newScalarFieldEnum]
+export type Databases_v2_aot_40ScalarFieldEnum = (typeof Databases_v2_aot_40ScalarFieldEnum)[keyof typeof Databases_v2_aot_40ScalarFieldEnum]
 
 
 export const ClimateScalarFieldEnum = {
@@ -1601,7 +1629,14 @@ export const All_pageview_rawScalarFieldEnum = {
   session_id: 'session_id',
   current_url: 'current_url',
   person_id: 'person_id',
-  ingested_at: 'ingested_at'
+  ingested_at: 'ingested_at',
+  prev_pageview_pathname: 'prev_pageview_pathname',
+  prev_pathname: 'prev_pathname',
+  prev_url: 'prev_url',
+  referring_domain: 'referring_domain',
+  posthog_user: 'posthog_user',
+  est_connecte: 'est_connecte',
+  user_id: 'user_id'
 } as const
 
 export type All_pageview_rawScalarFieldEnum = (typeof All_pageview_rawScalarFieldEnum)[keyof typeof All_pageview_rawScalarFieldEnum]
@@ -1758,7 +1793,9 @@ export const Emplois_sylvicultureScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   postes_sylviculture: 'postes_sylviculture',
   postes_travail_bois: 'postes_travail_bois',
-  postes_total: 'postes_total'
+  postes_total: 'postes_total',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Emplois_sylvicultureScalarFieldEnum = (typeof Emplois_sylvicultureScalarFieldEnum)[keyof typeof Emplois_sylvicultureScalarFieldEnum]
@@ -1779,7 +1816,9 @@ export const Forets_communalesScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   surface_foret_possedee_ha: 'surface_foret_possedee_ha',
   surface_foret_possedee_sur_territoire_ha: 'surface_foret_possedee_sur_territoire_ha',
-  surface_commune_ha: 'surface_commune_ha'
+  surface_commune_ha: 'surface_commune_ha',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Forets_communalesScalarFieldEnum = (typeof Forets_communalesScalarFieldEnum)[keyof typeof Forets_communalesScalarFieldEnum]
@@ -1809,6 +1848,26 @@ export const Stations_skiScalarFieldEnum = {
 export type Stations_skiScalarFieldEnum = (typeof Stations_skiScalarFieldEnum)[keyof typeof Stations_skiScalarFieldEnum]
 
 
+export const Metabase_resultatsScalarFieldEnum = {
+  cle: 'cle',
+  resultat: 'resultat',
+  marqueur: 'marqueur',
+  calcule_le: 'calcule_le'
+} as const
+
+export type Metabase_resultatsScalarFieldEnum = (typeof Metabase_resultatsScalarFieldEnum)[keyof typeof Metabase_resultatsScalarFieldEnum]
+
+
+export const Sandbox_usersScalarFieldEnum = {
+  username: 'username',
+  pk: 'pk',
+  password: 'password',
+  created_at: 'created_at'
+} as const
+
+export type Sandbox_usersScalarFieldEnum = (typeof Sandbox_usersScalarFieldEnum)[keyof typeof Sandbox_usersScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1823,6 +1882,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

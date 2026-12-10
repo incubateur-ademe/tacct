@@ -1,7 +1,7 @@
 export const allRadioOptions = (
   typeTerritoire: string,
   handleRadioChange: (
-    value: 'epci' | 'commune' | 'petr' | 'pnr' | 'departement'
+    value: 'epci' | 'commune' | 'petr' | 'pnr' | 'polem' | 'departement'
   ) => void
 ) => [
   {

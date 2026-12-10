@@ -306,6 +306,14 @@ $blanc: #ffffff; // background-surface-white-default
   padding-left: 3rem;
 }
 
+.champSaisieMultiligne {
+  display: block;
+  height: auto;
+  padding: 0.5rem 1rem;
+  line-height: 1.5rem;
+  resize: none;
+}
+
 .champSaisieErreur {
   border: 2px solid $rouge-erreur;
 }

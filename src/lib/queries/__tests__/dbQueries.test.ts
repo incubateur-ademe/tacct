@@ -60,8 +60,8 @@ describe('Integration: biodiversite queries', () => {
     expect(uniqueDepartements.size).toBe(6);
   });
 
-  it('aot_40_new returns expected results', async () => {
-    const result = await pool.query(`SELECT * FROM databases_v2.aot_40_new`);
+  it('aot_40 returns expected results', async () => {
+    const result = await pool.query(`SELECT * FROM databases_v2.aot_40`);
     expect(Array.isArray(result.rows)).toBe(true);
     expect(result.rows.length).toBeGreaterThan(0);
     expect(result.rows[0]).toHaveProperty('nom_site');

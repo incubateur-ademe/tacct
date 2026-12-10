@@ -4,15 +4,14 @@ import {
   PrelevementsEauModel,
   QualiteSitesBaignadeModel
 } from '@/lib/postgres/models';
-import { ColumnCodeCheck, ColumnLibelleCheck } from '../columns';
+import { ColumnLibelleCheck, FiltreTerritoire } from '../columns';
 import { prisma } from '../db';
 
-export const GetPrelevementsEauNew = async (
+export const GetPrelevementsEau = async (
   code: string,
   libelle: string,
   type: string
 ): Promise<PrelevementsEauModel[]> => {
-  const column = ColumnCodeCheck(type);
   //race Promise pour éviter un crash de la requête lorsqu'elle est trop longue
   const timeoutPromise = new Promise<PrelevementsEauModel[]>((resolve) =>
     setTimeout(() => {
@@ -23,8 +22,8 @@ export const GetPrelevementsEauNew = async (
     try {
       // Fast existence check
       if (!libelle || !type || (!code && type !== 'petr')) return [];
-      const exists = await prisma.prelevements_eau_new.findFirst({
-        where: { [column]: type === 'petr' || type === 'ept' ? libelle : code },
+      const exists = await prisma.prelevements_eau.findFirst({
+        where: FiltreTerritoire(type, code, libelle),
         select: { departement: true }
       });
       if (!exists) return [];
@@ -33,10 +32,10 @@ export const GetPrelevementsEauNew = async (
           console.time('Query Execution Time PRELEVEMENT EAUX');
           const value = await prisma.$queryRaw`
           SELECT *
-          FROM databases_v2.prelevements_eau_new
+          FROM databases_v2.prelevements_eau
           WHERE departement = (
             SELECT departement
-            FROM databases_v2.prelevements_eau_new
+            FROM databases_v2.prelevements_eau
             WHERE code_geographique = ${code}
           )
         `;
@@ -46,10 +45,10 @@ export const GetPrelevementsEauNew = async (
           console.time('Query Execution Time PRELEVEMENT EAUX');
           const value = await prisma.$queryRaw`
           SELECT *
-          FROM databases_v2.prelevements_eau_new
+          FROM databases_v2.prelevements_eau
           WHERE departement IN (
             SELECT departement
-            FROM databases_v2.prelevements_eau_new
+            FROM databases_v2.prelevements_eau
             WHERE epci = ${code}
           )
         `;
@@ -60,10 +59,10 @@ export const GetPrelevementsEauNew = async (
           // await prisma.$executeRaw`SET statement_timeout = 1000;`;
           const value = await prisma.$queryRaw`
           SELECT *
-          FROM databases_v2.prelevements_eau_new
+          FROM databases_v2.prelevements_eau
           WHERE departement IN (
             SELECT departement
-            FROM databases_v2.prelevements_eau_new
+            FROM databases_v2.prelevements_eau
             WHERE libelle_petr = ${libelle}
           )
         `;
@@ -73,18 +72,31 @@ export const GetPrelevementsEauNew = async (
           console.time('Query Execution Time PRELEVEMENT EAUX');
           const value = await prisma.$queryRaw`
           SELECT *
-          FROM databases_v2.prelevements_eau_new
+          FROM databases_v2.prelevements_eau
           WHERE departement IN (
             SELECT departement
-            FROM databases_v2.prelevements_eau_new
+            FROM databases_v2.prelevements_eau
             WHERE ept = ${libelle}
+          )
+        `;
+          console.timeEnd('Query Execution Time PRELEVEMENT EAUX');
+          return value as PrelevementsEauModel[];
+        } else if (type === 'polem') {
+          console.time('Query Execution Time PRELEVEMENT EAUX');
+          const value = await prisma.$queryRaw`
+          SELECT *
+          FROM databases_v2.prelevements_eau
+          WHERE departement IN (
+            SELECT departement
+            FROM databases_v2.prelevements_eau
+            WHERE code_polem @> ARRAY[${code}]::text[]
           )
         `;
           console.timeEnd('Query Execution Time PRELEVEMENT EAUX');
           return value as PrelevementsEauModel[];
         } else if (type === 'departement') {
           console.time('Query Execution Time RESSOURCES EAUX');
-          const value = await prisma.prelevements_eau_new.findMany({
+          const value = await prisma.prelevements_eau.findMany({
             where: {
               departement: code
             }
@@ -92,7 +104,7 @@ export const GetPrelevementsEauNew = async (
           console.timeEnd('Query Execution Time RESSOURCES EAUX');
           return value as PrelevementsEauModel[];
         } else if (type === 'pnr') {
-          const value = await prisma.prelevements_eau_new.findMany({
+          const value = await prisma.prelevements_eau.findMany({
             where: {
               code_pnr: {
                 contains: code,
@@ -111,77 +123,6 @@ export const GetPrelevementsEauNew = async (
   return Promise.race([dbQuery, timeoutPromise]);
 };
 
-// export const GetQualiteEauxBaignade = async (
-//   code: string,
-//   libelle: string,
-//   type: string
-// ): Promise<QualiteSitesBaignade[]> => {
-//   const column = ColumnLibelleCheck(type);
-//   try {
-//     // Fast existence check
-//     if (!libelle || !type || (!code && type !== 'petr')) return [];
-//     const exists = await prisma.databases_v2_collectivites_searchbar.findFirst({
-//       where: { [column]: libelle }
-//     });
-//     if (!exists) return [];
-//     else {
-//       if (code === 'ZZZZZZZZZ') {
-//         console.time('Query Execution Time QUALITE EAUX BAIGNADE');
-//         const value = await prisma.databases_v2_qualite_sites_baignade.findMany(
-//           {
-//             where: {
-//               OR: [
-//                 { COMMUNE: "ile-d'yeu (l')" },
-//                 { COMMUNE: 'ile-de-brehat' },
-//                 { COMMUNE: 'ouessant' },
-//                 { COMMUNE: 'ile-de-sein' }
-//               ]
-//             }
-//           }
-//         );
-//         console.timeEnd('Query Execution Time QUALITE EAUX BAIGNADE');
-//         return value;
-//       } else {
-//         console.time('Query Execution Time QUALITE EAUX BAIGNADE');
-//         const departement =
-//           await prisma.databases_v2_collectivites_searchbar.findMany({
-//             where: {
-//               AND: [
-//                 {
-//                   departement: { not: null }
-//                 },
-//                 {
-//                   [column]: {
-//                     contains: libelle,
-//                     mode: 'insensitive'
-//                   }
-//                 }
-//               ]
-//             },
-//             distinct: ['departement']
-//           });
-//         const value = await prisma.databases_v2_qualite_sites_baignade.findMany(
-//           {
-//             where: {
-//               DEP_NUM: {
-//                 in: departement
-//                   .map((d) => d.departement)
-//                   .filter((d): d is string => d !== null)
-//               }
-//             }
-//           }
-//         );
-//         console.timeEnd('Query Execution Time QUALITE EAUX BAIGNADE');
-//         return value;
-//       }
-//     }
-//   } catch (error) {
-//     console.error(error);
-//     // prisma.$disconnect();
-//     return [];
-//   }
-// };
-
 export const GetQualiteEauxBaignade = async (
   code: string,
   libelle: string,
@@ -192,7 +133,10 @@ export const GetQualiteEauxBaignade = async (
     // Fast existence check
     if (!libelle || !type || (!code && type !== 'petr')) return [];
     const exists = await prisma.databases_v2_collectivites_searchbar.findFirst({
-      where: { [column]: libelle }
+      where:
+        type === 'polem'
+          ? FiltreTerritoire(type, code, libelle)
+          : { [column]: libelle }
     });
     if (!exists) return [];
     else {
@@ -204,12 +148,14 @@ export const GetQualiteEauxBaignade = async (
               {
                 departement: { not: null }
               },
-              {
-                [column]: {
-                  contains: libelle,
-                  mode: 'insensitive'
-                }
-              }
+              type === 'polem'
+                ? FiltreTerritoire(type, code, libelle)
+                : {
+                    [column]: {
+                      contains: libelle,
+                      mode: 'insensitive'
+                    }
+                  }
             ]
           },
           distinct: ['departement']

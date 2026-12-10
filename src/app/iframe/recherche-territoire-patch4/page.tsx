@@ -13,7 +13,7 @@ const RechercherSonTerritoire = () => {
   const [searchCode, setSearchCode] = useState<string>('');
   const [searchLibelle, setSearchLibelle] = useState<string>('');
   const [typeTerritoire, setTypeTerritoire] = useState<
-    'epci' | 'commune' | 'petr' | 'pnr' | 'departement'
+    'epci' | 'commune' | 'petr' | 'pnr' | 'polem' | 'departement'
   >('epci');
   const [isChecking, setIsChecking] = useState(true);
 
@@ -38,7 +38,7 @@ const RechercherSonTerritoire = () => {
     router,
     page: "patch4c"
   });
-  const handleRadioChange = (territoire: 'epci' | 'commune' | 'petr' | 'pnr' | 'departement') => {
+  const handleRadioChange = (territoire: 'epci' | 'commune' | 'petr' | 'pnr' | 'polem' | 'departement') => {
     setTypeTerritoire(territoire);
     setSearchLibelle('');
   };

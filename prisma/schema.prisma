@@ -86,7 +86,7 @@ model databases_v2_agriculture_bio {
 }
 
 model databases_v2_arretes_catnat {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -102,6 +102,8 @@ model databases_v2_arretes_catnat {
   dat_deb              String
   dat_fin              String
   dat_pub_arrete       String
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([code_geographique], map: "arretes_catnat_communes_index")
   @@index([departement], map: "arretes_catnat_departement_index")
@@ -109,6 +111,7 @@ model databases_v2_arretes_catnat {
   @@index([libelle_petr], map: "arretes_catnat_petr_index")
   @@index([code_pnr], map: "arretes_catnat_pnr_index")
   @@index([index], map: "ix_arretes_catnat_index")
+  @@index([code_polem], map: "arretes_catnat_polem_index", type: Gin)
   @@map("arretes_catnat")
   @@schema("databases_v2")
 }
@@ -144,7 +147,7 @@ model databases_v2_atlas_biodiversite {
 }
 
 model databases_v2_collectivites_searchbar {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String?
   libelle_geographique String?
   epci                 String?
@@ -158,16 +161,19 @@ model databases_v2_collectivites_searchbar {
   libelle_pnr          String?
   search_code          String?
   search_libelle       String
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([search_code], map: "collectivites_searchbar_search_code_index")
   @@index([search_libelle], map: "collectivites_searchbar_search_libelle_index")
   @@index([index], map: "ix_collectivites_searchbar_index")
+  @@index([code_polem], map: "collectivites_searchbar_polem_index", type: Gin)
   @@map("collectivites_searchbar")
   @@schema("databases_v2")
 }
 
 model databases_v2_confort_thermique {
-  index                   Int     @id
+  index                   Int      @id
   code_geographique       String
   libelle_geographique    String
   epci                    String
@@ -180,19 +186,19 @@ model databases_v2_confort_thermique {
   code_pnr                String?
   libelle_pnr             String?
   under_4_sum_1968        Float?
-  to_75_sum_1968          Float?  @map("4_to_75_sum_1968")
+  to_75_sum_1968          Float?   @map("4_to_75_sum_1968")
   over_75_sum_1968        Float?
   under_4_sum_1975        Float?
-  to_75_sum_1975          Float?  @map("4_to_75_sum_1975")
+  to_75_sum_1975          Float?   @map("4_to_75_sum_1975")
   over_75_sum_1975        Float?
   under_4_sum_1982        Float?
-  to_75_sum_1982          Float?  @map("4_to_75_sum_1982")
+  to_75_sum_1982          Float?   @map("4_to_75_sum_1982")
   over_75_sum_1982        Float?
   under_4_sum_1990        Float?
-  to_75_sum_1990          Float?  @map("4_to_75_sum_1990")
+  to_75_sum_1990          Float?   @map("4_to_75_sum_1990")
   over_75_sum_1990        Float?
   under_4_sum_1999        Float?
-  to_75_sum_1999          Float?  @map("4_to_75_sum_1999")
+  to_75_sum_1999          Float?   @map("4_to_75_sum_1999")
   over_75_sum_1999        Float?
   tee_log                 Float?
   tee_mob                 Float?
@@ -209,16 +215,16 @@ model databases_v2_confort_thermique {
   clc_5_eau               Float?
   superf_choro            Float?
   under_4_sum_2006        Float?
-  to_75_sum_2006          Float?  @map("4_to_75_sum_2006")
+  to_75_sum_2006          Float?   @map("4_to_75_sum_2006")
   over_75_sum_2006        Float?
   under_4_sum_2011        Float?
-  to_75_sum_2011          Float?  @map("4_to_75_sum_2011")
+  to_75_sum_2011          Float?   @map("4_to_75_sum_2011")
   over_75_sum_2011        Float?
   under_4_sum_2016        Float?
-  to_75_sum_2016          Float?  @map("4_to_75_sum_2016")
+  to_75_sum_2016          Float?   @map("4_to_75_sum_2016")
   over_75_sum_2016        Float?
   under_4_sum_2022        Float?
-  to_75_sum_2022          Float?  @map("4_to_75_sum_2022")
+  to_75_sum_2022          Float?   @map("4_to_75_sum_2022")
   over_75_sum_2022        Float?
   nb_rp_tot               Float?
   nb_rp_pre_19            Float?
@@ -227,6 +233,8 @@ model databases_v2_confort_thermique {
   nb_rp_71_90             Float?
   nb_rp_91_05             Float?
   nb_rp_post_06           Float?
+  code_polem              String[]
+  libelle_polem           String[]
 
   @@index([code_geographique], map: "confort_thermique_communes_index")
   @@index([departement], map: "confort_thermique_departement_index")
@@ -235,12 +243,13 @@ model databases_v2_confort_thermique {
   @@index([libelle_petr], map: "confort_thermique_petr_index")
   @@index([code_pnr], map: "confort_thermique_pnr_index")
   @@index([index], map: "ix_confort_thermique_index")
+  @@index([code_polem], map: "confort_thermique_polem_index", type: Gin)
   @@map("confort_thermique")
   @@schema("databases_v2")
 }
 
 model databases_v2_consommation_espaces_naf {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -358,6 +367,8 @@ model databases_v2_consommation_espaces_naf {
   art11fer25           Float?
   art11rou25           Float?
   artcom1125           Float?
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([epci], map: "consommation_espaces_naf_epci_index")
   @@index([index], map: "ix_consommation_espaces_naf_index")
@@ -366,12 +377,13 @@ model databases_v2_consommation_espaces_naf {
   @@index([ept], map: "consommation_espaces_naf_ept_index")
   @@index([libelle_petr], map: "consommation_espaces_naf_petr_index")
   @@index([code_pnr], map: "consommation_espaces_naf_pnr_index")
+  @@index([code_polem], map: "consommation_espaces_naf_polem_index", type: Gin)
   @@map("consommation_espaces_naf")
   @@schema("databases_v2")
 }
 
 model databases_v2_export_cours_d_eau {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -386,15 +398,18 @@ model databases_v2_export_cours_d_eau {
   cours_d_eau          String
   etat_ecologique      String?
   longueur             Float
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([code_geographique], map: "export_cours_d_eau_communes_index")
   @@index([index], map: "ix_export_cours_d_eau_index")
+  @@index([code_polem], map: "export_cours_d_eau_polem_index", type: Gin)
   @@map("export_cours_d_eau")
   @@schema("databases_v2")
 }
 
 model databases_v2_lcz_couverture {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String?
   epci                 String?
@@ -407,6 +422,8 @@ model databases_v2_lcz_couverture {
   code_pnr             String?
   libelle_pnr          String?
   couverture_lcz       Float
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([index], map: "ix_lcz_couverture_index")
   @@index([code_geographique], map: "lcz_couverture_communes_index")
@@ -415,6 +432,7 @@ model databases_v2_lcz_couverture {
   @@index([ept], map: "lcz_couverture_ept_index")
   @@index([libelle_petr], map: "lcz_couverture_petr_index")
   @@index([code_pnr], map: "lcz_couverture_pnr_index")
+  @@index([code_polem], map: "lcz_couverture_polem_index", type: Gin)
   @@map("lcz_couverture")
   @@schema("databases_v2")
 }
@@ -472,7 +490,7 @@ model databases_v2_qualite_sites_baignade {
 }
 
 model databases_v2_rga {
-  index                                    Int     @id
+  index                                    Int      @id
   code_geographique                        String
   libelle_geographique                     String
   epci                                     String
@@ -509,6 +527,8 @@ model databases_v2_rga {
   part_logement_alea_faible_apres_1975     Int
   part_alea_faible_commune                 Int
   part_alea_moyen_fort_commune             Int
+  code_polem                               String[]
+  libelle_polem                            String[]
 
   @@index([index], map: "ix_rga_index")
   @@index([code_geographique], map: "rga_communes_index")
@@ -517,6 +537,7 @@ model databases_v2_rga {
   @@index([ept], map: "rga_ept_index")
   @@index([libelle_petr], map: "rga_petr_index")
   @@index([code_pnr], map: "rga_pnr_index")
+  @@index([code_polem], map: "rga_polem_index", type: Gin)
   @@map("rga")
   @@schema("databases_v2")
 }
@@ -595,6 +616,8 @@ model databases_v2_table_commune {
   projets_alimentaires_territoriaux   String[]
   surface_commune_ha                  Float?
   surface_foret_ha                    Float?
+  code_polem                          String[]
+  libelle_polem                       String[]
 
   @@index([index], map: "ix_table_commune_index")
   @@index([code_geographique], map: "table_commune_communes_index")
@@ -603,12 +626,13 @@ model databases_v2_table_commune {
   @@index([ept], map: "table_commune_ept_index")
   @@index([libelle_petr], map: "table_commune_petr_index")
   @@index([code_pnr], map: "table_commune_pnr_index")
+  @@index([code_polem], map: "table_commune_polem_index", type: Gin)
   @@map("table_commune")
   @@schema("databases_v2")
 }
 
 model databases_v2_table_territoires {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -620,8 +644,11 @@ model databases_v2_table_territoires {
   libelle_petr         String?
   code_pnr             String?
   libelle_pnr          String?
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([index], map: "ix_table_territoires_index")
+  @@index([code_polem], map: "table_territoires_polem_index", type: Gin)
   @@map("table_territoires")
   @@schema("databases_v2")
 }
@@ -643,8 +670,11 @@ model postgis_v2_communes_drom {
   geometry             Unsupported("geometry")?
   precarite_logement   Float?
   surface              Float?
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([geometry], map: "communes_drom_geometry_geom_idx", type: Gist)
+  @@index([code_polem], map: "communes_drom_polem_index", type: Gin)
   @@map("communes_drom")
   @@schema("postgis_v2")
 }
@@ -695,8 +725,8 @@ model liste_pnr {
   @@schema("databases_v2")
 }
 
-model prelevements_eau_new {
-  index                Int     @id
+model prelevements_eau {
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -813,13 +843,16 @@ model prelevements_eau_new {
   annee_2023_exo       Float
   annee_2023_ind       Float
   annee_2023_irr       Float
+  code_polem           String[]
+  libelle_polem        String[]
 
-  @@index([index], map: "ix_prelevements_eau_new_index")
-  @@index([code_geographique], map: "prelevements_eau_new_communes_index")
-  @@index([departement], map: "prelevements_eau_new_departement_index")
-  @@index([epci], map: "prelevements_eau_new_epci_index")
-  @@index([libelle_petr], map: "prelevements_eau_new_petr_index")
-  @@index([code_pnr], map: "prelevements_eau_new_pnr_index")
+  @@index([index], map: "ix_prelevements_eau_index")
+  @@index([code_geographique], map: "prelevements_eau_communes_index")
+  @@index([departement], map: "prelevements_eau_departement_index")
+  @@index([epci], map: "prelevements_eau_epci_index")
+  @@index([libelle_petr], map: "prelevements_eau_petr_index")
+  @@index([code_pnr], map: "prelevements_eau_pnr_index")
+  @@index([code_polem], map: "prelevements_eau_polem_index", type: Gin)
   @@schema("databases_v2")
 }
 
@@ -835,7 +868,7 @@ model o3_seuils {
 }
 
 model secheresses {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String?
   epci                 String?
@@ -848,8 +881,11 @@ model secheresses {
   code_pnr             String?
   libelle_pnr          String?
   restrictions         String
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([index], map: "ix_secheresses_index")
+  @@index([code_polem], map: "secheresses_polem_index", type: Gin)
   @@schema("databases_v2")
 }
 
@@ -877,8 +913,8 @@ model arbovirose {
   @@schema("databases_v2")
 }
 
-model feux_foret {
-  index                                 Int     @id
+model databases_v2_feux_foret {
+  index                                 Int      @id
   code_geographique                     String
   libelle_geographique                  String
   epci                                  String
@@ -902,6 +938,8 @@ model feux_foret {
   surfaces_non_boisees_naturelles       Float?
   surface_autres_terres_boisees         Float?
   autres_surfaces                       Float?
+  code_polem                            String[]
+  libelle_polem                         String[]
 
   @@index([code_geographique], map: "feux_foret_communes_index")
   @@index([departement], map: "feux_foret_departement_index")
@@ -910,17 +948,20 @@ model feux_foret {
   @@index([libelle_petr], map: "feux_foret_petr_index")
   @@index([code_pnr], map: "feux_foret_pnr_index")
   @@index([index], map: "ix_feux_foret_index")
+  @@index([code_polem], map: "feux_foret_polem_index", type: Gin)
+  @@map("feux_foret")
   @@schema("databases_v2")
 }
 
-model aot_40_new {
+model databases_v2_aot_40 {
   index     Int    @id
   nom_site  String
   valeur    Float
   latitude  Float
   longitude Float
 
-  @@index([index], map: "ix_aot_40_new_index")
+  @@index([index], map: "ix_aot_40_index")
+  @@map("aot_40")
   @@schema("databases_v2")
 }
 
@@ -1695,14 +1736,21 @@ model all_autocapture_raw {
 }
 
 model all_pageview_raw {
-  id              BigInt   @id @default(autoincrement())
-  event_timestamp DateTime @db.Timestamptz(6)
-  properties      Json?
-  distinct_id     String?
-  session_id      String?
-  current_url     String?
-  person_id       String?
-  ingested_at     DateTime @default(now()) @db.Timestamptz(6)
+  id                     BigInt   @id @default(autoincrement())
+  event_timestamp        DateTime @db.Timestamptz(6)
+  properties             Json?
+  distinct_id            String?
+  session_id             String?
+  current_url            String?
+  person_id              String?
+  ingested_at            DateTime @default(now()) @db.Timestamptz(6)
+  prev_pageview_pathname String?  @default(dbgenerated("(properties ->> '$prev_pageview_pathname'::text)"))
+  prev_pathname          String?  @default(dbgenerated("(properties ->> '$prev_pathname'::text)"))
+  prev_url               String?  @default(dbgenerated("(properties ->> '$prev_url'::text)"))
+  referring_domain       String?  @default(dbgenerated("(properties ->> '$referring_domain'::text)"))
+  posthog_user           String?  @default(dbgenerated("COALESCE((properties ->> 'user'::text), (properties ->> 'User'::text))"))
+  est_connecte           String?  @default(dbgenerated("(properties ->> 'est_connecte'::text)"))
+  user_id                String?  @default(dbgenerated("(properties ->> 'user_id'::text)"))
 
   @@unique([event_timestamp, distinct_id, session_id, current_url, person_id], map: "uq_all_pageview_raw_natural")
   @@schema("analytics")
@@ -1857,7 +1905,7 @@ model thematique {
 }
 
 model emplois_sylviculture {
-  index                Int     @id
+  index                Int      @id
   code_geographique    String
   libelle_geographique String
   epci                 String
@@ -1872,6 +1920,8 @@ model emplois_sylviculture {
   postes_sylviculture  Float?
   postes_travail_bois  Float?
   postes_total         Float?
+  code_polem           String[]
+  libelle_polem        String[]
 
   @@index([code_geographique], map: "emplois_sylviculture_communes_index")
   @@index([departement], map: "emplois_sylviculture_departement_index")
@@ -1880,11 +1930,12 @@ model emplois_sylviculture {
   @@index([libelle_petr], map: "emplois_sylviculture_petr_index")
   @@index([code_pnr], map: "emplois_sylviculture_pnr_index")
   @@index([index], map: "ix_emplois_sylviculture_index")
+  @@index([code_polem], map: "emplois_sylviculture_polem_index", type: Gin)
   @@schema("databases_v2")
 }
 
 model forets_communales {
-  index                                    Int     @id
+  index                                    Int      @id
   code_geographique                        String
   libelle_geographique                     String
   epci                                     String
@@ -1899,8 +1950,11 @@ model forets_communales {
   surface_foret_possedee_ha                Float?
   surface_foret_possedee_sur_territoire_ha Float?
   surface_commune_ha                       Float?
+  code_polem                               String[]
+  libelle_polem                            String[]
 
   @@index([index], map: "ix_forets_communales_index")
+  @@index([code_polem], map: "forets_communales_polem_index", type: Gin)
   @@schema("databases_v2")
 }
 
@@ -1932,4 +1986,22 @@ model stations_ski {
   @@index([libelle_petr], map: "stations_ski_petr_index")
   @@index([code_pnr], map: "stations_ski_pnr_index")
   @@schema("databases_v2")
+}
+
+model metabase_resultats {
+  cle        String   @id
+  resultat   Json
+  marqueur   String
+  calcule_le DateTime @default(now()) @db.Timestamptz(6)
+
+  @@schema("analytics")
+}
+
+model sandbox_users {
+  username   String   @db.VarChar(128)
+  pk         Int      @id @default(autoincrement())
+  password   String   @db.VarChar(512)
+  created_at DateTime @db.Timestamptz(6)
+
+  @@schema("public")
 }

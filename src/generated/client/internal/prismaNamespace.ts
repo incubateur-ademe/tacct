@@ -416,13 +416,13 @@ export const ModelName = {
   postgis_v2_erosion_cotiere: 'postgis_v2_erosion_cotiere',
   postgis_v2_etat_cours_d_eau: 'postgis_v2_etat_cours_d_eau',
   spatial_ref_sys: 'spatial_ref_sys',
-  prelevements_eau_new: 'prelevements_eau_new',
+  prelevements_eau: 'prelevements_eau',
   o3_seuils: 'o3_seuils',
   secheresses: 'secheresses',
   inondations_par_debordement: 'inondations_par_debordement',
   arbovirose: 'arbovirose',
-  feux_foret: 'feux_foret',
-  aot_40_new: 'aot_40_new',
+  databases_v2_feux_foret: 'databases_v2_feux_foret',
+  databases_v2_aot_40: 'databases_v2_aot_40',
   climate: 'climate',
   climate_hazard: 'climate_hazard',
   climate_hazard_category: 'climate_hazard_category',
@@ -483,7 +483,9 @@ export const ModelName = {
   thematique: 'thematique',
   emplois_sylviculture: 'emplois_sylviculture',
   forets_communales: 'forets_communales',
-  stations_ski: 'stations_ski'
+  stations_ski: 'stations_ski',
+  metabase_resultats: 'metabase_resultats',
+  sandbox_users: 'sandbox_users'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -499,7 +501,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "databases_v2_agriculture" | "databases_v2_agriculture_bio" | "databases_v2_arretes_catnat" | "databases_v2_atlas_biodiversite" | "databases_v2_collectivites_searchbar" | "databases_v2_confort_thermique" | "databases_v2_consommation_espaces_naf" | "databases_v2_export_cours_d_eau" | "databases_v2_lcz_couverture" | "databases_v2_patch4c" | "databases_v2_qualite_sites_baignade" | "databases_v2_rga" | "databases_v2_surfaces_agricoles" | "databases_v2_table_commune" | "databases_v2_table_territoires" | "postgis_v2_communes_drom" | "postgis_v2_erosion_cotiere" | "postgis_v2_etat_cours_d_eau" | "spatial_ref_sys" | "prelevements_eau_new" | "o3_seuils" | "secheresses" | "inondations_par_debordement" | "arbovirose" | "feux_foret" | "aot_40_new" | "climate" | "climate_hazard" | "climate_hazard_category" | "climate_hazard_category_department" | "command_migration" | "command_process" | "commune" | "config" | "department" | "doctrine_migration_versions" | "domain" | "file" | "future_climate" | "future_exposure" | "impact" | "impact_action" | "impact_action_review" | "impact_climate_hazard" | "impact_competence" | "impact_level" | "impact_review_criteria" | "impact_strategy" | "impact_theme" | "impact_trajectory" | "impact_trajectory_impact_action" | "messenger_messages" | "natural_disaster" | "natural_disaster_search" | "natural_disaster_search_commune" | "observed_exposure" | "observed_exposure_impact" | "old_region" | "page" | "page_info" | "project_sheet_detail" | "project_sheet_detail_relation" | "project_sheet_question" | "region" | "skill_territory" | "study" | "study_office" | "tacctoscope_answer" | "thematic" | "token" | "user" | "user_study" | "user_besoin" | "all_autocapture_raw" | "all_pageview_raw" | "baserow_evenements" | "baserow_territoires" | "boutons_export_raw" | "boutons_homepage" | "couverture_population" | "north_star_metric" | "ressources_consultees" | "tacctoscope_ressources" | "thematique" | "emplois_sylviculture" | "forets_communales" | "stations_ski"
+    modelProps: "databases_v2_agriculture" | "databases_v2_agriculture_bio" | "databases_v2_arretes_catnat" | "databases_v2_atlas_biodiversite" | "databases_v2_collectivites_searchbar" | "databases_v2_confort_thermique" | "databases_v2_consommation_espaces_naf" | "databases_v2_export_cours_d_eau" | "databases_v2_lcz_couverture" | "databases_v2_patch4c" | "databases_v2_qualite_sites_baignade" | "databases_v2_rga" | "databases_v2_surfaces_agricoles" | "databases_v2_table_commune" | "databases_v2_table_territoires" | "postgis_v2_communes_drom" | "postgis_v2_erosion_cotiere" | "postgis_v2_etat_cours_d_eau" | "spatial_ref_sys" | "prelevements_eau" | "o3_seuils" | "secheresses" | "inondations_par_debordement" | "arbovirose" | "databases_v2_feux_foret" | "databases_v2_aot_40" | "climate" | "climate_hazard" | "climate_hazard_category" | "climate_hazard_category_department" | "command_migration" | "command_process" | "commune" | "config" | "department" | "doctrine_migration_versions" | "domain" | "file" | "future_climate" | "future_exposure" | "impact" | "impact_action" | "impact_action_review" | "impact_climate_hazard" | "impact_competence" | "impact_level" | "impact_review_criteria" | "impact_strategy" | "impact_theme" | "impact_trajectory" | "impact_trajectory_impact_action" | "messenger_messages" | "natural_disaster" | "natural_disaster_search" | "natural_disaster_search_commune" | "observed_exposure" | "observed_exposure_impact" | "old_region" | "page" | "page_info" | "project_sheet_detail" | "project_sheet_detail_relation" | "project_sheet_question" | "region" | "skill_territory" | "study" | "study_office" | "tacctoscope_answer" | "thematic" | "token" | "user" | "user_study" | "user_besoin" | "all_autocapture_raw" | "all_pageview_raw" | "baserow_evenements" | "baserow_territoires" | "boutons_export_raw" | "boutons_homepage" | "couverture_population" | "north_star_metric" | "ressources_consultees" | "tacctoscope_ressources" | "thematique" | "emplois_sylviculture" | "forets_communales" | "stations_ski" | "metabase_resultats" | "sandbox_users"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1877,77 +1879,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    prelevements_eau_new: {
-      payload: Prisma.$prelevements_eau_newPayload<ExtArgs>
-      fields: Prisma.prelevements_eau_newFieldRefs
+    prelevements_eau: {
+      payload: Prisma.$prelevements_eauPayload<ExtArgs>
+      fields: Prisma.prelevements_eauFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.prelevements_eau_newFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload> | null
+          args: Prisma.prelevements_eauFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.prelevements_eau_newFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         findFirst: {
-          args: Prisma.prelevements_eau_newFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload> | null
+          args: Prisma.prelevements_eauFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.prelevements_eau_newFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         findMany: {
-          args: Prisma.prelevements_eau_newFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>[]
+          args: Prisma.prelevements_eauFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>[]
         }
         create: {
-          args: Prisma.prelevements_eau_newCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         createMany: {
-          args: Prisma.prelevements_eau_newCreateManyArgs<ExtArgs>
+          args: Prisma.prelevements_eauCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.prelevements_eau_newCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>[]
+          args: Prisma.prelevements_eauCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>[]
         }
         delete: {
-          args: Prisma.prelevements_eau_newDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         update: {
-          args: Prisma.prelevements_eau_newUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         deleteMany: {
-          args: Prisma.prelevements_eau_newDeleteManyArgs<ExtArgs>
+          args: Prisma.prelevements_eauDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.prelevements_eau_newUpdateManyArgs<ExtArgs>
+          args: Prisma.prelevements_eauUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.prelevements_eau_newUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>[]
+          args: Prisma.prelevements_eauUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>[]
         }
         upsert: {
-          args: Prisma.prelevements_eau_newUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eau_newPayload>
+          args: Prisma.prelevements_eauUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$prelevements_eauPayload>
         }
         aggregate: {
-          args: Prisma.Prelevements_eau_newAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePrelevements_eau_new>
+          args: Prisma.Prelevements_eauAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePrelevements_eau>
         }
         groupBy: {
-          args: Prisma.prelevements_eau_newGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Prelevements_eau_newGroupByOutputType>[]
+          args: Prisma.prelevements_eauGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Prelevements_eauGroupByOutputType>[]
         }
         count: {
-          args: Prisma.prelevements_eau_newCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Prelevements_eau_newCountAggregateOutputType> | number
+          args: Prisma.prelevements_eauCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Prelevements_eauCountAggregateOutputType> | number
         }
       }
     }
@@ -2247,151 +2249,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    feux_foret: {
-      payload: Prisma.$feux_foretPayload<ExtArgs>
-      fields: Prisma.feux_foretFieldRefs
+    databases_v2_feux_foret: {
+      payload: Prisma.$databases_v2_feux_foretPayload<ExtArgs>
+      fields: Prisma.databases_v2_feux_foretFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.feux_foretFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload> | null
+          args: Prisma.databases_v2_feux_foretFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.feux_foretFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         findFirst: {
-          args: Prisma.feux_foretFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload> | null
+          args: Prisma.databases_v2_feux_foretFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.feux_foretFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         findMany: {
-          args: Prisma.feux_foretFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>[]
+          args: Prisma.databases_v2_feux_foretFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>[]
         }
         create: {
-          args: Prisma.feux_foretCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         createMany: {
-          args: Prisma.feux_foretCreateManyArgs<ExtArgs>
+          args: Prisma.databases_v2_feux_foretCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.feux_foretCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>[]
+          args: Prisma.databases_v2_feux_foretCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>[]
         }
         delete: {
-          args: Prisma.feux_foretDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         update: {
-          args: Prisma.feux_foretUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         deleteMany: {
-          args: Prisma.feux_foretDeleteManyArgs<ExtArgs>
+          args: Prisma.databases_v2_feux_foretDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.feux_foretUpdateManyArgs<ExtArgs>
+          args: Prisma.databases_v2_feux_foretUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.feux_foretUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>[]
+          args: Prisma.databases_v2_feux_foretUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>[]
         }
         upsert: {
-          args: Prisma.feux_foretUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$feux_foretPayload>
+          args: Prisma.databases_v2_feux_foretUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_feux_foretPayload>
         }
         aggregate: {
-          args: Prisma.Feux_foretAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFeux_foret>
+          args: Prisma.Databases_v2_feux_foretAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDatabases_v2_feux_foret>
         }
         groupBy: {
-          args: Prisma.feux_foretGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Feux_foretGroupByOutputType>[]
+          args: Prisma.databases_v2_feux_foretGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Databases_v2_feux_foretGroupByOutputType>[]
         }
         count: {
-          args: Prisma.feux_foretCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Feux_foretCountAggregateOutputType> | number
+          args: Prisma.databases_v2_feux_foretCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Databases_v2_feux_foretCountAggregateOutputType> | number
         }
       }
     }
-    aot_40_new: {
-      payload: Prisma.$aot_40_newPayload<ExtArgs>
-      fields: Prisma.aot_40_newFieldRefs
+    databases_v2_aot_40: {
+      payload: Prisma.$databases_v2_aot_40Payload<ExtArgs>
+      fields: Prisma.databases_v2_aot_40FieldRefs
       operations: {
         findUnique: {
-          args: Prisma.aot_40_newFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload> | null
+          args: Prisma.databases_v2_aot_40FindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.aot_40_newFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40FindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         findFirst: {
-          args: Prisma.aot_40_newFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload> | null
+          args: Prisma.databases_v2_aot_40FindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.aot_40_newFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40FindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         findMany: {
-          args: Prisma.aot_40_newFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>[]
+          args: Prisma.databases_v2_aot_40FindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>[]
         }
         create: {
-          args: Prisma.aot_40_newCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40CreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         createMany: {
-          args: Prisma.aot_40_newCreateManyArgs<ExtArgs>
+          args: Prisma.databases_v2_aot_40CreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.aot_40_newCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>[]
+          args: Prisma.databases_v2_aot_40CreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>[]
         }
         delete: {
-          args: Prisma.aot_40_newDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40DeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         update: {
-          args: Prisma.aot_40_newUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40UpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         deleteMany: {
-          args: Prisma.aot_40_newDeleteManyArgs<ExtArgs>
+          args: Prisma.databases_v2_aot_40DeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.aot_40_newUpdateManyArgs<ExtArgs>
+          args: Prisma.databases_v2_aot_40UpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.aot_40_newUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>[]
+          args: Prisma.databases_v2_aot_40UpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>[]
         }
         upsert: {
-          args: Prisma.aot_40_newUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$aot_40_newPayload>
+          args: Prisma.databases_v2_aot_40UpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$databases_v2_aot_40Payload>
         }
         aggregate: {
-          args: Prisma.Aot_40_newAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAot_40_new>
+          args: Prisma.Databases_v2_aot_40AggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDatabases_v2_aot_40>
         }
         groupBy: {
-          args: Prisma.aot_40_newGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Aot_40_newGroupByOutputType>[]
+          args: Prisma.databases_v2_aot_40GroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Databases_v2_aot_40GroupByOutputType>[]
         }
         count: {
-          args: Prisma.aot_40_newCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.Aot_40_newCountAggregateOutputType> | number
+          args: Prisma.databases_v2_aot_40CountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Databases_v2_aot_40CountAggregateOutputType> | number
         }
       }
     }
@@ -6909,6 +6911,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    metabase_resultats: {
+      payload: Prisma.$metabase_resultatsPayload<ExtArgs>
+      fields: Prisma.metabase_resultatsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.metabase_resultatsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.metabase_resultatsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        findFirst: {
+          args: Prisma.metabase_resultatsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.metabase_resultatsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        findMany: {
+          args: Prisma.metabase_resultatsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>[]
+        }
+        create: {
+          args: Prisma.metabase_resultatsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        createMany: {
+          args: Prisma.metabase_resultatsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.metabase_resultatsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>[]
+        }
+        delete: {
+          args: Prisma.metabase_resultatsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        update: {
+          args: Prisma.metabase_resultatsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        deleteMany: {
+          args: Prisma.metabase_resultatsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.metabase_resultatsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.metabase_resultatsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>[]
+        }
+        upsert: {
+          args: Prisma.metabase_resultatsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$metabase_resultatsPayload>
+        }
+        aggregate: {
+          args: Prisma.Metabase_resultatsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMetabase_resultats>
+        }
+        groupBy: {
+          args: Prisma.metabase_resultatsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Metabase_resultatsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.metabase_resultatsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Metabase_resultatsCountAggregateOutputType> | number
+        }
+      }
+    }
+    sandbox_users: {
+      payload: Prisma.$sandbox_usersPayload<ExtArgs>
+      fields: Prisma.sandbox_usersFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.sandbox_usersFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.sandbox_usersFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        findFirst: {
+          args: Prisma.sandbox_usersFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.sandbox_usersFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        findMany: {
+          args: Prisma.sandbox_usersFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>[]
+        }
+        create: {
+          args: Prisma.sandbox_usersCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        createMany: {
+          args: Prisma.sandbox_usersCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.sandbox_usersCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>[]
+        }
+        delete: {
+          args: Prisma.sandbox_usersDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        update: {
+          args: Prisma.sandbox_usersUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        deleteMany: {
+          args: Prisma.sandbox_usersDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.sandbox_usersUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.sandbox_usersUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>[]
+        }
+        upsert: {
+          args: Prisma.sandbox_usersUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$sandbox_usersPayload>
+        }
+        aggregate: {
+          args: Prisma.Sandbox_usersAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSandbox_users>
+        }
+        groupBy: {
+          args: Prisma.sandbox_usersGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Sandbox_usersGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.sandbox_usersCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Sandbox_usersCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -7029,7 +7179,9 @@ export const Databases_v2_arretes_catnatScalarFieldEnum = {
   lib_risque_jo: 'lib_risque_jo',
   dat_deb: 'dat_deb',
   dat_fin: 'dat_fin',
-  dat_pub_arrete: 'dat_pub_arrete'
+  dat_pub_arrete: 'dat_pub_arrete',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_arretes_catnatScalarFieldEnum = (typeof Databases_v2_arretes_catnatScalarFieldEnum)[keyof typeof Databases_v2_arretes_catnatScalarFieldEnum]
@@ -7072,7 +7224,9 @@ export const Databases_v2_collectivites_searchbarScalarFieldEnum = {
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
   search_code: 'search_code',
-  search_libelle: 'search_libelle'
+  search_libelle: 'search_libelle',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_collectivites_searchbarScalarFieldEnum = (typeof Databases_v2_collectivites_searchbarScalarFieldEnum)[keyof typeof Databases_v2_collectivites_searchbarScalarFieldEnum]
@@ -7138,7 +7292,9 @@ export const Databases_v2_confort_thermiqueScalarFieldEnum = {
   nb_rp_46_70: 'nb_rp_46_70',
   nb_rp_71_90: 'nb_rp_71_90',
   nb_rp_91_05: 'nb_rp_91_05',
-  nb_rp_post_06: 'nb_rp_post_06'
+  nb_rp_post_06: 'nb_rp_post_06',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_confort_thermiqueScalarFieldEnum = (typeof Databases_v2_confort_thermiqueScalarFieldEnum)[keyof typeof Databases_v2_confort_thermiqueScalarFieldEnum]
@@ -7262,7 +7418,9 @@ export const Databases_v2_consommation_espaces_nafScalarFieldEnum = {
   art11mix25: 'art11mix25',
   art11fer25: 'art11fer25',
   art11rou25: 'art11rou25',
-  artcom1125: 'artcom1125'
+  artcom1125: 'artcom1125',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_consommation_espaces_nafScalarFieldEnum = (typeof Databases_v2_consommation_espaces_nafScalarFieldEnum)[keyof typeof Databases_v2_consommation_espaces_nafScalarFieldEnum]
@@ -7283,7 +7441,9 @@ export const Databases_v2_export_cours_d_eauScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   cours_d_eau: 'cours_d_eau',
   etat_ecologique: 'etat_ecologique',
-  longueur: 'longueur'
+  longueur: 'longueur',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_export_cours_d_eauScalarFieldEnum = (typeof Databases_v2_export_cours_d_eauScalarFieldEnum)[keyof typeof Databases_v2_export_cours_d_eauScalarFieldEnum]
@@ -7302,7 +7462,9 @@ export const Databases_v2_lcz_couvertureScalarFieldEnum = {
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
-  couverture_lcz: 'couverture_lcz'
+  couverture_lcz: 'couverture_lcz',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_lcz_couvertureScalarFieldEnum = (typeof Databases_v2_lcz_couvertureScalarFieldEnum)[keyof typeof Databases_v2_lcz_couvertureScalarFieldEnum]
@@ -7392,7 +7554,9 @@ export const Databases_v2_rgaScalarFieldEnum = {
   part_logement_alea_faible_1945_1975: 'part_logement_alea_faible_1945_1975',
   part_logement_alea_faible_apres_1975: 'part_logement_alea_faible_apres_1975',
   part_alea_faible_commune: 'part_alea_faible_commune',
-  part_alea_moyen_fort_commune: 'part_alea_moyen_fort_commune'
+  part_alea_moyen_fort_commune: 'part_alea_moyen_fort_commune',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_rgaScalarFieldEnum = (typeof Databases_v2_rgaScalarFieldEnum)[keyof typeof Databases_v2_rgaScalarFieldEnum]
@@ -7469,7 +7633,9 @@ export const Databases_v2_table_communeScalarFieldEnum = {
   aires_appellations_controlees_signe: 'aires_appellations_controlees_signe',
   projets_alimentaires_territoriaux: 'projets_alimentaires_territoriaux',
   surface_commune_ha: 'surface_commune_ha',
-  surface_foret_ha: 'surface_foret_ha'
+  surface_foret_ha: 'surface_foret_ha',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_table_communeScalarFieldEnum = (typeof Databases_v2_table_communeScalarFieldEnum)[keyof typeof Databases_v2_table_communeScalarFieldEnum]
@@ -7487,7 +7653,9 @@ export const Databases_v2_table_territoiresScalarFieldEnum = {
   ept: 'ept',
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
-  libelle_pnr: 'libelle_pnr'
+  libelle_pnr: 'libelle_pnr',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Databases_v2_table_territoiresScalarFieldEnum = (typeof Databases_v2_table_territoiresScalarFieldEnum)[keyof typeof Databases_v2_table_territoiresScalarFieldEnum]
@@ -7508,7 +7676,9 @@ export const Postgis_v2_communes_dromScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   coordinates: 'coordinates',
   precarite_logement: 'precarite_logement',
-  surface: 'surface'
+  surface: 'surface',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Postgis_v2_communes_dromScalarFieldEnum = (typeof Postgis_v2_communes_dromScalarFieldEnum)[keyof typeof Postgis_v2_communes_dromScalarFieldEnum]
@@ -7546,7 +7716,7 @@ export const Spatial_ref_sysScalarFieldEnum = {
 export type Spatial_ref_sysScalarFieldEnum = (typeof Spatial_ref_sysScalarFieldEnum)[keyof typeof Spatial_ref_sysScalarFieldEnum]
 
 
-export const Prelevements_eau_newScalarFieldEnum = {
+export const Prelevements_eauScalarFieldEnum = {
   index: 'index',
   code_geographique: 'code_geographique',
   libelle_geographique: 'libelle_geographique',
@@ -7663,10 +7833,12 @@ export const Prelevements_eau_newScalarFieldEnum = {
   annee_2023_ene: 'annee_2023_ene',
   annee_2023_exo: 'annee_2023_exo',
   annee_2023_ind: 'annee_2023_ind',
-  annee_2023_irr: 'annee_2023_irr'
+  annee_2023_irr: 'annee_2023_irr',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
-export type Prelevements_eau_newScalarFieldEnum = (typeof Prelevements_eau_newScalarFieldEnum)[keyof typeof Prelevements_eau_newScalarFieldEnum]
+export type Prelevements_eauScalarFieldEnum = (typeof Prelevements_eauScalarFieldEnum)[keyof typeof Prelevements_eauScalarFieldEnum]
 
 
 export const O3_seuilsScalarFieldEnum = {
@@ -7693,7 +7865,9 @@ export const SecheressesScalarFieldEnum = {
   libelle_petr: 'libelle_petr',
   code_pnr: 'code_pnr',
   libelle_pnr: 'libelle_pnr',
-  restrictions: 'restrictions'
+  restrictions: 'restrictions',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type SecheressesScalarFieldEnum = (typeof SecheressesScalarFieldEnum)[keyof typeof SecheressesScalarFieldEnum]
@@ -7721,7 +7895,7 @@ export const ArboviroseScalarFieldEnum = {
 export type ArboviroseScalarFieldEnum = (typeof ArboviroseScalarFieldEnum)[keyof typeof ArboviroseScalarFieldEnum]
 
 
-export const Feux_foretScalarFieldEnum = {
+export const Databases_v2_feux_foretScalarFieldEnum = {
   index: 'index',
   code_geographique: 'code_geographique',
   libelle_geographique: 'libelle_geographique',
@@ -7745,13 +7919,15 @@ export const Feux_foretScalarFieldEnum = {
   surfaces_non_boisees_artificialisees: 'surfaces_non_boisees_artificialisees',
   surfaces_non_boisees_naturelles: 'surfaces_non_boisees_naturelles',
   surface_autres_terres_boisees: 'surface_autres_terres_boisees',
-  autres_surfaces: 'autres_surfaces'
+  autres_surfaces: 'autres_surfaces',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
-export type Feux_foretScalarFieldEnum = (typeof Feux_foretScalarFieldEnum)[keyof typeof Feux_foretScalarFieldEnum]
+export type Databases_v2_feux_foretScalarFieldEnum = (typeof Databases_v2_feux_foretScalarFieldEnum)[keyof typeof Databases_v2_feux_foretScalarFieldEnum]
 
 
-export const Aot_40_newScalarFieldEnum = {
+export const Databases_v2_aot_40ScalarFieldEnum = {
   index: 'index',
   nom_site: 'nom_site',
   valeur: 'valeur',
@@ -7759,7 +7935,7 @@ export const Aot_40_newScalarFieldEnum = {
   longitude: 'longitude'
 } as const
 
-export type Aot_40_newScalarFieldEnum = (typeof Aot_40_newScalarFieldEnum)[keyof typeof Aot_40_newScalarFieldEnum]
+export type Databases_v2_aot_40ScalarFieldEnum = (typeof Databases_v2_aot_40ScalarFieldEnum)[keyof typeof Databases_v2_aot_40ScalarFieldEnum]
 
 
 export const ClimateScalarFieldEnum = {
@@ -8393,7 +8569,14 @@ export const All_pageview_rawScalarFieldEnum = {
   session_id: 'session_id',
   current_url: 'current_url',
   person_id: 'person_id',
-  ingested_at: 'ingested_at'
+  ingested_at: 'ingested_at',
+  prev_pageview_pathname: 'prev_pageview_pathname',
+  prev_pathname: 'prev_pathname',
+  prev_url: 'prev_url',
+  referring_domain: 'referring_domain',
+  posthog_user: 'posthog_user',
+  est_connecte: 'est_connecte',
+  user_id: 'user_id'
 } as const
 
 export type All_pageview_rawScalarFieldEnum = (typeof All_pageview_rawScalarFieldEnum)[keyof typeof All_pageview_rawScalarFieldEnum]
@@ -8550,7 +8733,9 @@ export const Emplois_sylvicultureScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   postes_sylviculture: 'postes_sylviculture',
   postes_travail_bois: 'postes_travail_bois',
-  postes_total: 'postes_total'
+  postes_total: 'postes_total',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Emplois_sylvicultureScalarFieldEnum = (typeof Emplois_sylvicultureScalarFieldEnum)[keyof typeof Emplois_sylvicultureScalarFieldEnum]
@@ -8571,7 +8756,9 @@ export const Forets_communalesScalarFieldEnum = {
   libelle_pnr: 'libelle_pnr',
   surface_foret_possedee_ha: 'surface_foret_possedee_ha',
   surface_foret_possedee_sur_territoire_ha: 'surface_foret_possedee_sur_territoire_ha',
-  surface_commune_ha: 'surface_commune_ha'
+  surface_commune_ha: 'surface_commune_ha',
+  code_polem: 'code_polem',
+  libelle_polem: 'libelle_polem'
 } as const
 
 export type Forets_communalesScalarFieldEnum = (typeof Forets_communalesScalarFieldEnum)[keyof typeof Forets_communalesScalarFieldEnum]
@@ -8601,6 +8788,26 @@ export const Stations_skiScalarFieldEnum = {
 export type Stations_skiScalarFieldEnum = (typeof Stations_skiScalarFieldEnum)[keyof typeof Stations_skiScalarFieldEnum]
 
 
+export const Metabase_resultatsScalarFieldEnum = {
+  cle: 'cle',
+  resultat: 'resultat',
+  marqueur: 'marqueur',
+  calcule_le: 'calcule_le'
+} as const
+
+export type Metabase_resultatsScalarFieldEnum = (typeof Metabase_resultatsScalarFieldEnum)[keyof typeof Metabase_resultatsScalarFieldEnum]
+
+
+export const Sandbox_usersScalarFieldEnum = {
+  username: 'username',
+  pk: 'pk',
+  password: 'password',
+  created_at: 'created_at'
+} as const
+
+export type Sandbox_usersScalarFieldEnum = (typeof Sandbox_usersScalarFieldEnum)[keyof typeof Sandbox_usersScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -8615,6 +8822,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -8908,13 +9122,13 @@ export type GlobalOmitConfig = {
   postgis_v2_erosion_cotiere?: Prisma.postgis_v2_erosion_cotiereOmit
   postgis_v2_etat_cours_d_eau?: Prisma.postgis_v2_etat_cours_d_eauOmit
   spatial_ref_sys?: Prisma.spatial_ref_sysOmit
-  prelevements_eau_new?: Prisma.prelevements_eau_newOmit
+  prelevements_eau?: Prisma.prelevements_eauOmit
   o3_seuils?: Prisma.o3_seuilsOmit
   secheresses?: Prisma.secheressesOmit
   inondations_par_debordement?: Prisma.inondations_par_debordementOmit
   arbovirose?: Prisma.arboviroseOmit
-  feux_foret?: Prisma.feux_foretOmit
-  aot_40_new?: Prisma.aot_40_newOmit
+  databases_v2_feux_foret?: Prisma.databases_v2_feux_foretOmit
+  databases_v2_aot_40?: Prisma.databases_v2_aot_40Omit
   climate?: Prisma.climateOmit
   climate_hazard?: Prisma.climate_hazardOmit
   climate_hazard_category?: Prisma.climate_hazard_categoryOmit
@@ -8976,6 +9190,8 @@ export type GlobalOmitConfig = {
   emplois_sylviculture?: Prisma.emplois_sylvicultureOmit
   forets_communales?: Prisma.forets_communalesOmit
   stations_ski?: Prisma.stations_skiOmit
+  metabase_resultats?: Prisma.metabase_resultatsOmit
+  sandbox_users?: Prisma.sandbox_usersOmit
 }
 
 /* Types for Logging */

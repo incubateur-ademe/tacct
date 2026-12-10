@@ -8,7 +8,10 @@ allowBuilds:
   unrs-resolver: false
 
 minimumReleaseAgeExclude:
-  - nodemailer@10.0.12
+  - nodemailer@10.0.12 || 10.6.6
+  - '@posthog/browser-common@0.16.3'
+  - '@posthog/core@1.72.2'
+  - posthog-js@1.458.6
 
 # Correctifs de sécurité sur des dépendances transitives (nivo, maplibre)
 overrides:

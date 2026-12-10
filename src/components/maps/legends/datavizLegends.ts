@@ -323,27 +323,27 @@ export const ressourcesEauBarChartLegend = [
 export const espacesNAFDatavizLegend = [
   {
     value: '0-1',
-    color: '#D8EFFA'
+    color: '#DBFDFE'
   },
   {
     value: '1-2',
-    color: '#FFECEE'
+    color: '#A0E6EA'
   },
   {
     value: '2-5',
-    color: '#FF9699'
+    color: '#CAC97B'
   },
   {
     value: '5-10',
-    color: '#E8323B'
+    color: '#939037'
   },
   {
     value: '10-20',
-    color: '#B5000E'
+    color: '#5A5A17'
   },
   {
     value: '> 20',
-    color: '#680000'
+    color: '#353400'
   }
 ];
 
@@ -904,4 +904,81 @@ export const ambroisieMapLegend = [
     value: '51 ou plus',
     color: '#0C4E67'
   }
+];
+
+// Teintes intermédiaires interpolées entre vert[3] et vert[5] : contraste de 1,63:1 entre classes voisines
+export const foretsCommunalesClasses = [
+  { min: 0, value: 'Aucune forêt', color: 'white' },
+  { min: 0.01, value: 'Moins de 1 ha', color: '#c1e9c3' },
+  { min: 1, value: '1 à 10 ha', color: '#83b985' },
+  { min: 10, value: '10 à 100 ha', color: '#468749' },
+  { min: 100, value: '100 à 1 000 ha', color: '#326334' },
+  { min: 1000, value: '1 000 ha et plus', color: couleurs.graphiques.vert[5] }
+];
+
+export const foretsCommunalesLegend = foretsCommunalesClasses.map(
+  ({ value, color }) => ({ value, color })
+);
+
+export const surfaceForetClasses = [
+  { min: 0, value: 'Moins de 10 %', color: '#d9ecda' },
+  { min: 0.1, value: '10 à 25 %', color: '#8eb98f' },
+  { min: 0.25, value: '25 à 50 %', color: '#4f8852' },
+  { min: 0.5, value: '50 à 75 %', color: '#326334' },
+  { min: 0.75, value: '75 % et plus', color: couleurs.graphiques.vert[5] }
+];
+
+export const surfaceForetLegend = surfaceForetClasses.map(
+  ({ value, color }) => ({ value, color })
+);
+
+export const grandAgeClasses = [
+  { min: 0, value: 'Moins de 5 %', color: '#F2E4FF' },
+  { min: 5, value: '5 à 10 %', color: '#D2A1FF' },
+  { min: 10, value: '10 à 15 %', color: '#A764E3' },
+  { min: 15, value: '15 à 20 %', color: '#6E3F99' },
+  { min: 20, value: '20 % et plus', color: '#42255C' }
+];
+
+export const emploisExterieursClasses = [
+  { min: 0, value: 'Moins de 10 %', color: '#D7EFFE' },
+  { min: 10, value: '10 à 25 %', color: '#9CD5FE' },
+  { min: 25, value: '25 à 50 %', color: '#FEA247' },
+  { min: 50, value: '50 à 75 %', color: '#C95D00' },
+  { min: 75, value: '75 % et plus', color: '#7A330E' }
+];
+
+export const ageBatiClasses = [
+  { min: 0, value: 'Moins de 80 %', color: '#E4FFE6' },
+  { min: 80, value: '80 à 85 %', color: '#AEEABA' },
+  { min: 85, value: '85 à 90 %', color: '#FFA4D8' },
+  { min: 90, value: '90 à 95 %', color: '#BA5799' },
+  { min: 95, value: '95 % et plus', color: '#6A1D55' }
+];
+
+export const feuxForetClasses = [
+  { min: 0, value: 'Aucun départ', color: '#FFFFFF' },
+  { min: 1, value: '1 départ', color: '#FFEBB6' },
+  { min: 2, value: '2 à 5 départs', color: '#FFAF72' },
+  { min: 6, value: '6 à 20 départs', color: '#F66E19' },
+  { min: 21, value: '21 à 50 départs', color: '#BC5765' },
+  { min: 51, value: 'Plus de 50 départs', color: '#873984' }
+];
+
+export const prelevementsEauClasses = [
+  { min: 0, value: 'Aucun prélèvement déclaré', color: '#FFFFFF' },
+  { min: Number.MIN_VALUE, value: 'Moins de 0,05 Mm³', color: '#D8EFFA' },
+  { min: 50000, value: '0,05 à 0,5 Mm³', color: '#70D4FF' },
+  { min: 500000, value: '0,5 à 5 Mm³', color: '#0E93E1' },
+  { min: 5000000, value: '5 à 50 Mm³', color: '#055FA5' },
+  { min: 50000000, value: 'Plus de 50 Mm³', color: '#093454' }
+];
+
+export const secheressesClasses = [
+  { min: 0, value: 'Aucune restriction', color: '#FFFFFF' },
+  { min: Number.MIN_VALUE, value: 'Moins de 5 jours', color: '#FFEBB6' },
+  { min: 5, value: '5 à 10 jours', color: '#F4B030' },
+  { min: 10, value: '10 à 15 jours', color: '#C98103' },
+  { min: 15, value: '15 à 20 jours', color: '#955904' },
+  { min: 20, value: '20 jours et plus', color: '#613701' }
 ];

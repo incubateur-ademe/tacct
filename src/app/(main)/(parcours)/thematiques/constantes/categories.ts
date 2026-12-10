@@ -31,7 +31,18 @@ export const nodeCategoryMapping = {
   Sylviculture: 'Ressources économiques'
 };
 
-export const nomThematiques = [
+type ThematiqueRoue = {
+  label: string;
+  labelRadius?: number;
+  xOffset?: number;
+  yOffset?: number;
+  icon: string;
+  disabled: boolean;
+  nouveaute?: { titre: string; texte?: string };
+  liens?: string[];
+};
+
+export const nomThematiques: ThematiqueRoue[] = [
   {
     label: 'Bâtiment',
     labelRadius: 260,
@@ -87,7 +98,8 @@ export const nomThematiques = [
     label: 'Forêts',
     labelRadius: 260,
     icon: '🌳',
-    disabled: true,
+    disabled: false,
+    nouveaute: { titre: 'Nouvelle thématique disponible' },
     liens: []
   },
   {
@@ -145,8 +157,9 @@ export const nomThematiques = [
     labelRadius: 275,
     xOffset: 12,
     yOffset: 32,
-    icon: '🌲',
-    disabled: true,
+    icon: '🪵',
+    disabled: false,
+    nouveaute: { titre: 'Nouvelle thématique disponible' },
     liens: []
   },
   {
@@ -402,6 +415,62 @@ export const liensEntreThematiques = [
     target: 'Air',
     curve: 1,
     curveRadius: 0.15
+  },
+  // Forêts
+  {
+    source: 'Forêts',
+    target: 'Sylviculture',
+    curve: 1,
+    curveRadius: 0.15
+  },
+  {
+    source: 'Forêts',
+    target: 'Biodiversité',
+    curve: 1,
+    curveRadius: 0.4
+  },
+  {
+    source: 'Forêts',
+    target: 'Gestion des risques',
+    curve: 1,
+    curveRadius: 1
+  },
+  {
+    source: 'Forêts',
+    target: 'Santé',
+    curve: 1,
+    curveRadius: 0.28
+  },
+  {
+    source: 'Forêts',
+    target: 'Eau',
+    curve: 1,
+    curveRadius: 1
+  },
+  {
+    source: 'Forêts',
+    target: 'Tourisme',
+    curve: 1,
+    curveRadius: 0.28
+  },
+  // Sylviculture
+  {
+    source: 'Sylviculture',
+    target: 'Biodiversité',
+    curve: 1,
+    curveRadius: 0.4
+  },
+  {
+    source: 'Sylviculture',
+    target: 'Forêts',
+    curve: 1,
+    curveRadius: 0.15
+  },
+  {
+    source: 'Sylviculture',
+    target: 'Entreprises',
+    curve: 1,
+    curveRadius: 1
   },
 
   // Air

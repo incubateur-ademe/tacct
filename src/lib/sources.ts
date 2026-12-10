@@ -122,18 +122,66 @@ export const sourcesEtudes = {
   sante: [
     {
       numero: 1,
-      url: "https://www.notre-environnement.gouv.fr/actualites/breves/article/qualite-de-l-air-combien-d-agglomerations-ont-depasse-les-seuils-en-2022",
-      texte: "Qualité de l'air : combien d'agglomérations ont dépassé les seuils en 2022 ?"
+      url: 'https://www.notre-environnement.gouv.fr/actualites/breves/article/qualite-de-l-air-combien-d-agglomerations-ont-depasse-les-seuils-en-2022',
+      texte:
+        "Qualité de l'air : combien d'agglomérations ont dépassé les seuils en 2022 ?"
     },
     {
       numero: 2,
-      url: "https://www.auvergne-rhone-alpes.ars.sante.fr/ambroisie-en-auvergne-rhone-alpes-161-des-habitants-allergiques-dans-la-region-la-plus-touchee-de",
-      texte: "ARS Auvergne-Rhône-Alpes, Ambroisie en Auvergne-Rhône-Alpes : 16,1 % des habitants allergiques dans la région la plus touchée de France, 30 juin 2026"
+      url: 'https://www.auvergne-rhone-alpes.ars.sante.fr/ambroisie-en-auvergne-rhone-alpes-161-des-habitants-allergiques-dans-la-region-la-plus-touchee-de',
+      texte:
+        'ARS Auvergne-Rhône-Alpes, Ambroisie en Auvergne-Rhône-Alpes : 16,1 % des habitants allergiques dans la région la plus touchée de France, 30 juin 2026'
     },
     {
       numero: 3,
-      url: "https://www.anses.fr/fr/system/files/AIR2018SA0088Ra.pdf",
-      texte: "Anses, Impacts sanitaires et coûts associés à l’ambroisie à feuilles d’armoise en France, avis et rapport d’expertise collective, octobre 2020"
+      url: 'https://www.anses.fr/fr/system/files/AIR2018SA0088Ra.pdf',
+      texte:
+        'Anses, Impacts sanitaires et coûts associés à l’ambroisie à feuilles d’armoise en France, avis et rapport d’expertise collective, octobre 2020'
+    }
+  ],
+  sylviculture: [
+    {
+      numero: 1,
+      url: 'https://www.ofme.org/documents/actualite/202212/convention-fncofor-onf-web.pdf',
+      texte: 'FNCOFOR et ONF, Convention FNCOFOR-ONF 2022-2025, décembre 2022'
+    },
+    {
+      numero: 2,
+      url: 'https://agriculture.gouv.fr/impact-des-scolytes-sur-le-budget-des-communes-forestieres-de-lest-de-la-france-et-adaptation-au',
+      texte:
+        'CGAAER et IGA, Impact des scolytes sur le budget des communes forestières de l’Est de la France et adaptation au changement climatique, juin 2021'
+    },
+    {
+      numero: 3,
+      url: 'https://www.ccomptes.fr/sites/default/files/2024-09/20240919-ONF-au%20defi-de-la-transition-ecologique.pdf',
+      texte:
+        'Cour des comptes, L’Office national des forêts et le défi de la transition écologique, septembre 2024'
+    }
+  ],
+  foret: [
+    {
+      numero: 1,
+      url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf',
+      texte:
+        'Plan national d’adaptation au changement climatique (PNACC-3), mesure 38, mars 2025'
+    },
+    {
+      numero: 2,
+      url: 'https://ofme.org/documents/Accueil/2014_GIP-Ecofor_biodiv-espace-temps.pdf',
+      texte:
+        'GIP Ecofor, Lisières, connectivité, colonisation : la biodiversité dans l’espace et le temps forestiers, 2014'
+    },
+    {
+      numero: 3,
+      url: 'https://www.inrae.fr/actualites/passer-travers-flammes-arbres-ont-leur-strategie',
+      texte:
+        'INRAE, Pour passer à travers les flammes, les arbres ont leur stratégie, juillet 2013'
+    },
+    {
+      numero: 4,
+      url: 'https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf',
+      texte:
+        'IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, juillet 2026'
     }
   ]
 };

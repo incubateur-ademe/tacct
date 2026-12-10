@@ -7,6 +7,7 @@ import retourIcon from '@/assets/icons/retour_icon_black.svg';
 import { Body, H2, SousTitre2 } from '@/design-system/base/Textes';
 import { handleRedirection, handleRedirectionThematique } from '@/hooks/Redirections';
 import { GetErosionCotiere } from '@/lib/queries/postgis/cartographie';
+import { remplacerAncreSansNavigationNext } from '@/lib/utils/browser';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { usePostHog } from 'posthog-js/react';
@@ -37,7 +38,7 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
   const redirectionRetour = handleRedirection({
     searchCode: code || '',
     searchLibelle: libelle || '',
-    typeTerritoire: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'departement',
+    typeTerritoire: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
     page: 'thematiques'
   });
 
@@ -151,7 +152,7 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
       window.location.href = handleRedirectionThematique({
         code: code || '',
         libelle: libelle || '',
-        type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'departement',
+        type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'donnees',
         thematique: thematique,
         anchor: item ? toAnchorId(item) : ""
@@ -161,6 +162,7 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
     setUrlAnchor(item);
     setActiveAnchorEtape2('');
     scrollToAnchor(toAnchorId(item));
+    remplacerAncreSansNavigationNext(toAnchorId(item));
   };
   const handleItemClickEtape2 = (item: { id: string; titre: string }) => {
     if (params !== "/impacts") {
@@ -171,7 +173,7 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
       window.location.href = handleRedirectionThematique({
         code: code || '',
         libelle: libelle || '',
-        type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'departement',
+        type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'impacts',
         thematique: thematique,
         anchor: item ? item.id : ""
@@ -181,6 +183,7 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
     setUrlAnchor(item.id);
     setActiveAnchorEtape1('');
     scrollToAnchor(item.id);
+    remplacerAncreSansNavigationNext(item.id);
   };
   const handleEtape1Toggle = () => {
     setOpenEtape1(!openEtape1);

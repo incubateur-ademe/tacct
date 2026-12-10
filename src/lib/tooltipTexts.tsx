@@ -211,7 +211,7 @@ export const etatCoursDeauTooltipTextBiodiv = (
     global de chaque rivière est évalué tous les 6 ans par les agences de l’eau,
     à partir de relevés sur 3 ans (N-1, N-2, N-3) issus des stations de mesure
     de la qualité de l’eau (par modélisation en leur absence). Plusieurs
-    critères concourent à cette évaluation :
+    critères concourent à cette évaluation :
     <ul>
       <li>
         <Body weight="bold" size="sm">
@@ -613,9 +613,9 @@ export const moustiqueTigreTooltipText = (
       target="_blank"
       rel="noopener noreferrer">ministère de la Santé
     </a>. Les données débutent en 2004 et sont mises à jour annuellement.
-    Les indicateurs de la surveillance de la dengue, du chikungunya et du zika (cas 
-    importés et autochtones) sont construits à partir des informations de la déclaration 
-    obligatoire, transmises aux agences régionales de santé, puis centralisées par Santé 
+    Les indicateurs de la surveillance de la dengue, du chikungunya et du zika (cas
+    importés et autochtones) sont construits à partir des informations de la déclaration
+    obligatoire, transmises aux agences régionales de santé, puis centralisées par Santé
     publique France. Ils sont fournis depuis 2012 et mis à jour annuellement.
   </Body>
 );
@@ -659,4 +659,76 @@ export const HauteurCanopeeTooltipText = (
       TOOLTIP
     </Body>
   </>
+);
+
+// Sources du texte :
+// « la part de la surface du territoire couverte de forêt » : surface_foret_ha / surface_commune_ha (databases_v2.table_commune), calculé dans src/app/(main)/(parcours)/donnees/indicateurs/foret/3-SurfaceForet.tsx ; IGN, Masque Forêt v1 – Descriptif de contenu et de livraison, septembre 2025, § 1.1.2, p. 3, https://data.geopf.fr/annexes/ressources/documentation/DC_DL_Masque_Foret_v1.pdf — « estimer un taux de couvert forestier à la commune, à l’intercommunalité, ou au département »
+// « dès 0,5 ha et 20 m de large, avec des arbres de plus de 5 m couvrant plus de 10 % du sol, ou qui atteindront ces seuils une fois adultes » : IGN, Descriptif de contenu, § 1.1.1, p. 3 — « terres occupant une superficie de plus de 0,5 hectare (5 000 m²) et de plus de 20 m de large avec des arbres atteignant une hauteur supérieure à 5 m et un couvert forestier de plus de 10 %, ou avec des arbres capables de remplir ces critères à maturité in situ »
+// « Les coupes rases, les jeunes peuplements […] en font partie » : IGN, notice du Masque Forêt (catalogue CSW, généalogie), https://data.geopf.fr/csw?service=CSW&version=2.0.2&request=GetRecordById&id=IGNF_MASQUE-FORET&outputSchema=http://www.isotc211.org/2005/gmd&elementSetName=full — « Les peupleraies, les coupes rases, les jeunes peuplements et les zones de forêts incendiées ou dévastées par la tempête ou les bioagresseurs sont normalement intégrées au masque forêt »
+// « les bois pâturés et les forêts urbaines » : IGN, Descriptif de contenu, § 1.1.1, p. 3 — « les espaces arborés ayant un usage agricole déclaré (zone d’agroforesterie) et les espaces arborés pouvant être qualifiés de forêts urbaines » ; § 1.2.6, p. 5 — code RPG « BOP (Bois pâturé) » ; inclus dans le calcul : canopee.ipynb, cellules 18 et 29 (CLASSES_GARDEES = {1, 2, 3})
+// « mais pas les vergers ni les pépinières » : IGN, Descriptif de contenu, § 1.1.1, p. 3 — « à l’exception de celles dont l’usage est strictement agricole tels que les vergers, les taillis à rotation courte, les pépinières et les truffières »
+// Points de vigilance :
+// La définition de la FAO n’est pas citée : elle exclut les terres à usage agricole ou urbain (IGN, Qu’est-ce qu’une forêt ?, https://www.ign.fr/mag/quest-ce-quune-foret — « une utilisation qui n’est ni agricole, ni urbaine »), alors que le chiffre inclut les bois pâturés et les forêts urbaines ; la notice IGN écrit que le masque « respecte en partie la définition internationale de la Forêt de la FAO ».
+// Producteur et millésimes (IGN, photos aériennes BD ORTHO® 2021, 2022 ou 2023 selon le département) : portés par la ligne source. Méthode : « produit principalement par IA […] Une étape de reprises manuelles par photo-interprétation est réalisée dans un second temps afin de corriger les principales erreurs constatées » (Descriptif de contenu, § 1.2.2, p. 4). Outre-mer non couvert (§ 1.2.4, p. 4).
+export const SurfaceForetTooltipText = (
+  <Body weight="bold" size="sm">
+    Le taux de boisement est la part de la surface du territoire couverte de
+    forêt. Une surface compte comme forêt dès 0,5&nbsp;ha et 20&nbsp;m de
+    large, avec des arbres de plus de 5&nbsp;m couvrant plus de 10&nbsp;% du
+    sol, ou qui atteindront ces seuils une fois adultes. Les coupes rases, les
+    jeunes peuplements, les bois pâturés et les forêts urbaines en font
+    partie, mais pas les vergers ni les pépinières.
+  </Body>
+);
+
+// Sources du texte :
+// « publié chaque année par la DGFiP à partir du cadastre », « au 1er janvier 2025 » : DGFiP, Fichiers des locaux et des parcelles des personnes morales, https://www.data.gouv.fr/datasets/fichiers-des-locaux-et-des-parcelles-des-personnes-morales
+// « surface de forêt dont la commune, ou l’une de ses sections, est propriétaire », « forêts situées sur d’autres communes » : description de la table databases_v2.forets_communales
+// « une commune peut en avoir acquis ailleurs, parfois il y a plusieurs siècles » : Ville de Strasbourg, Les forêts de production, https://www.strasbourg.eu/forets-production — forêts du Hohwald et de l’Oedenwald acquises au XVIe siècle, du Herrenwald (Brumath) en 1967
+// « ou en posséder en commun avec d’autres communes » : Code général des collectivités territoriales, art. L5222-1, https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006393271 — biens ou droits indivis entre plusieurs communes
+export const foretsCommunalesTooltipText = (
+  <Body weight="bold" size="sm">
+    Ce chiffre, publié chaque année par la Direction générale des Finances
+    publiques (DGFiP) à partir du cadastre, correspond à la surface de forêt
+    dont la commune, ou l’une de ses sections, est propriétaire au 1er janvier
+    2025. Il comprend les forêts situées sur d’autres communes : une commune
+    peut en avoir acquis ailleurs, parfois il y a plusieurs siècles, ou en
+    posséder en commun avec d’autres communes.
+  </Body>
+);
+
+// Sources du texte :
+// « La base de données Flores de l’Insee recense les postes salariés de chaque secteur d’activité » : Insee, Flores 2024, présentation, https://www.insee.fr/fr/metadonnees/source/operation/s2289/presentation — « Flores permet de décrire les emplois salariés et leurs établissements, par localisation géographique, secteur d’activité et type d’employeur »
+// « à partir des déclarations sociales des employeurs » : Insee, Flores 2024, processus statistique, https://www.insee.fr/fr/metadonnees/source/operation/s2289/processus-statistique — « issue d’une synthèse de sources administratives : déclarations sociales nominatives (DSN) »
+// « Sylviculture et exploitation forestière » ; « Travail du bois » (hors fabrication de meubles) : divisions 02 et 16 de la NAF dans DS_FLORES_A88_2024 — « Travail du bois et fabrication d’articles en bois et en liège, à l’exception des meubles ; fabrication d’articles en vannerie et sparterie »
+// « Chaque poste est rattaché à l’établissement employeur, et non à la parcelle ou au chantier où l’on travaille » : Insee, Flores 2024, présentation, « Concepts et définitions statistiques » — « Un poste de travail est défini comme le croisement entre une personne salariée et un établissement lieu de travail »
+// « près de 3 800 postes de la sylviculture sont rattachés à un seul établissement de Maisons-Alfort » : DS_FLORES_A88_2024, commune 94046, division 02 — EMPL3112 = 3 759, UNIT_LOC = 1
+// « où se trouve le siège de l’Office national des forêts (ONF) » : Plan national d’actions scolytes & bois de crise, avril 2024, p. 4 (p. 5 du PDF), https://agriculture.gouv.fr/telecharger/142886 — « Le siège de l’ONF à Maisons-Alfort »
+// « Les chefs d’entreprise indépendants ne sont pas comptés » : Insee, Flores 2024, présentation — Flores décrit « les emplois salariés »
+// « deux sur trois travaillent sans salarié » : ministère de l’Agriculture, Entreprises de travaux forestiers : quels profils à l’avenir ?, décembre 2021, p. 45 (données MSA 2019), https://agriculture.gouv.fr/telecharger/129139 — « Ils sont seulement 33 % dans le secteur de l’exploitation de bois à disposer de main d’œuvre, et 32 % dans le secteur de la sylviculture »
+// Point de vigilance : la donnée ne nomme pas l’employeur de Maisons-Alfort ; le texte juxtapose les deux faits sans affirmer qu’il s’agit de l’ONF.
+export const emploisSylvicultureTooltipText = (
+  <Body weight="bold" size="sm">
+    La base de données Flores de l’Insee recense les postes salariés de chaque
+    secteur d’activité, à partir des déclarations sociales des employeurs.
+    Deux secteurs sont retenus ici : « Sylviculture et exploitation
+    forestière » et « Travail du bois » (hors fabrication de meubles). Chaque
+    poste est rattaché à l’établissement employeur, et non à la parcelle ou au
+    chantier où l’on travaille. Ainsi, près de 3&nbsp;800 postes de la
+    sylviculture sont rattachés à un seul établissement de Maisons-Alfort
+    (Val-de-Marne), où se trouve le siège de l’Office national des forêts
+    (ONF).
+    <br></br>
+    <br></br>
+    Les chefs d’entreprise indépendants ne sont pas comptés. Or, dans la
+    sylviculture et l’exploitation forestière, deux sur trois travaillent sans
+    salarié : leur activité n’apparaît donc pas dans la donnée.
+    <br></br>
+    <br></br>
+    À l’échelle communale, les données n’ont pas fait l’objet d’une validation par
+    des experts. Dans la mesure du possible, les analyses doivent porter sur des
+    territoires “de taille suffisante” (plusieurs milliers de salariés), afin de
+    limiter les erreurs qui pourraient être dues à des déclarations ponctuellement
+    erronées de la part de certains établissements.
+  </Body>
 );

@@ -11,6 +11,7 @@ import {
   maladieVectorielle,
   OMS,
   ozone,
+  regimeForestier,
   valeursGuidesO3
 } from '@/lib/definitions';
 
@@ -566,6 +567,8 @@ export const ErosionCotiereText = () => (
   </div>
 );
 
+// « Un territoire peut aussi être touché sans que ses propres forêts brûlent […] ce qui pèse sur l’activité des communes voisines » : Sénat, rapport n° 856 (2021-2022), p. 50-51, https://www.senat.fr/rap/r21-856/r21-8561.pdf — « la circulation de certains axes routiers est coupée préventivement, des riverains et des touristes sont évacués […] (au total, 36 750 personnes en Gironde, dont plus de 6 000 campeurs et l’intégralité de certaines communes, pendant plus de 10 jours) » ; « les pertes économiques se traduisent par des activités économiques empêchées » ; « L’incendie de La Teste-de-Buch a détruit des infrastructures touristiques »
+// Point de vigilance : l’effet sur les communes voisines n’est pas écrit tel quel, il découle des exemples du rapport.
 export const FeuxForetText = () => (
   <div className="pt-10">
     <Body size="sm">
@@ -581,7 +584,10 @@ export const FeuxForetText = () => (
       catastrophes : destruction de biodiversité, pollution atmosphérique et
       aquatique, aggravation d'autres aléas (érosion, glissements, inondations)
       et émissions massives de CO₂ qui alimentent le cercle vicieux du
-      dérèglement climatique.
+      dérèglement climatique. Un territoire peut aussi être touché sans que
+      ses propres forêts brûlent : un incendie proche coupe des routes,
+      détruit des équipements et oblige à évacuer des habitants, ce qui pèse
+      sur l’activité des communes voisines.
     </Body>
   </div>
 );
@@ -879,18 +885,18 @@ export const SecheressesText = () => (
 export const MoustiqueTigreText = () => (
   <>
     <Body size="sm">
-      Le moustique tigre transmet des maladies infectieuses graves comme la dengue, 
-      le chikungunya et le zika (<DefinitionTooltip title={arbovirose}>arboviroses</DefinitionTooltip>) dont 
-      les cas doivent obligatoirement être déclarés aux agences régionales de santé. S’il est difficile de prévenir 
-      les cas importés, la multiplication de cas autochtones est notamment liée à 
-      une sous-déclaration ou à une déclaration tardive des cas. La précision du 
-      diagnostic et la rapidité de la déclaration sont donc essentielles pour 
+      Le moustique tigre transmet des maladies infectieuses graves comme la dengue,
+      le chikungunya et le zika (<DefinitionTooltip title={arbovirose}>arboviroses</DefinitionTooltip>) dont
+      les cas doivent obligatoirement être déclarés aux agences régionales de santé. S’il est difficile de prévenir
+      les cas importés, la multiplication de cas autochtones est notamment liée à
+      une sous-déclaration ou à une déclaration tardive des cas. La précision du
+      diagnostic et la rapidité de la déclaration sont donc essentielles pour
       limiter la transmission de ces maladies.
     </Body>
     <Body size="sm">
-      L’élévation des températures favorise la propagation du moustique tigre : il 
-      reste actif plus longtemps dans l’année, se reproduit plus vite et étend 
-      son implantation toujours plus au nord. Cette progression augmente 
+      L’élévation des températures favorise la propagation du moustique tigre : il
+      reste actif plus longtemps dans l’année, se reproduit plus vite et étend
+      son implantation toujours plus au nord. Cette progression augmente
       le risque de transmission de ces <DefinitionTooltip title={maladieVectorielle}>maladies vectorielles</DefinitionTooltip>.
     </Body>
   </>
@@ -950,6 +956,218 @@ export const AmbroisieText = () => (
       prévoit, dans sa mesure 16, de lutter contre les espèces porteuses de
       risques pour la santé, dont l’ambroisie, par des méthodes compatibles
       avec la préservation de la biodiversité.
+    </Body>
+  </>
+);
+
+{
+  /* Forêts */
+}
+
+// Sources du texte :
+// « La forêt rend de nombreux services au territoire » : Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020, p. 3, https://agriculture.gouv.fr/telecharger/123421 — « La forêt est essentielle pour la société par les multiples services qu’elle rend »
+// « elle contribue à réguler le climat local, protège les sols » : IGN, Observatoire des forêts françaises, critère 5 « Fonctions de protection des forêts », introduction, https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/fonctions-de-protection-des-forets — « Elles contribuent à la régulation du climat local, à la protection des sols contre l’érosion »
+// « joue un rôle clef dans le cycle de l’eau, abrite une biodiversité riche et stocke du carbone » : PNACC-3, mesure 38, « Contexte », p. 288, https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf — « elle constitue un stock important de carbone à renouveler […] elle préserve la biodiversité et les sols, et joue un rôle clef dans le cycle de l’eau »
+// « une biodiversité riche » : IGN, Indicateurs de gestion durable des forêts françaises, millésime 2025, livret, juillet 2026, p. 6 du PDF, https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf — « Les forêts françaises sont des écosystèmes complexes, riches en biodiversité. »
+// « Elle participe à l’épuration de l’eau autour des captages » : Feuille de route pour l’adaptation des forêts, p. 6 — « la régression du couvert forestier dans des bassins versants ou autour des zones de captage pourrait diminuer la fonction épuratrice de la forêt »
+// « en montagne, protège contre […] les glissements de terrain ou les avalanches » : IGN, Observatoire des forêts françaises, indicateur 5.1 « Forêts de protection », https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/5-1-forets-de-protection — « à protéger les biens et les personnes contre les risques naturels (avalanches, érosion, chutes de blocs, glissements de terrain, etc.) »
+// « les crues torrentielles » : IGN, critère 5 « Fonctions de protection des forêts » — « diminuer la violence des crues dans les torrents de montagne »
+// « Lieu de promenade et de loisirs » : IGN, Observatoire des forêts françaises, indicateur 6.10 « Accès du public aux forêts », https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/6-10-acces-du-public-aux-forets — « Le milieu forestier est en effet un support privilégié pour la pratique d’activités de loisirs dans un cadre naturel : promenade, randonnée pédestre ou équestre »
+// « elle contribue aussi à l’attractivité touristique du territoire » : Académie d’agriculture de France, Encyclopédie, fiche 4.07 « Les activités récréatives en forêt : quelle place leur donnent les Français ? », p. 3, https://academie-agriculture.fr/sites/default/files/publications/encyclopedie/4.07.loisirs.v3.amg_.pdf — « les retombées indirectes ou directes de la présence de ces espaces sur l’attractivité du territoire » ; « la visite en forêt peut s’intégrer dans un séjour touristique qui procure des retombées économiques plus directes sur le territoire »
+// « Fortes chaleurs, sécheresses, feux et attaques d’insectes comme les scolytes rendent toutefois les forêts plus vulnérables » : PNACC-3, mesure 38, p. 288 — « épisodes de chaleur et de sécheresse très intenses, feux de forêt, dépérissements liés aux agents pathogènes tels que les scolytes sur les épicéas, sont autant de phénomènes qui rendent nos forêts plus vulnérables » ; « insectes » plutôt qu’« agents pathogènes », comme dans ForetsCommunalesText ; le lien [1] renvoie à la source n° 1 de la thématique forêts dans src/lib/sources.ts
+// « Le taux de boisement indique la place qu’occupe la forêt sur le territoire, mais pas la façon dont elle s’y répartit » : surface_foret_ha / surface_commune_ha (databases_v2.table_commune) ; IGN, Observatoire des forêts françaises, indicateur 4.7 « Fragmentation des massifs forestiers », https://observatoire.foret.gouv.fr/indicateurs-gestion-durable/4-7--fragmentation-des-massifs-forestiers — « distinguer les régions où sont situées des unités boisées plus fragmentées »
+// « la fragmentation des milieux naturels, due notamment aux infrastructures de transport et à l’urbanisation, limite les déplacements des espèces » : SDES, Fragmentation des milieux naturels terrestres : quels constats pour les territoires français ?, 3 juillet 2026, introduction, https://www.statistiques.developpement-durable.gouv.fr/fragmentation-des-milieux-naturels-terrestres-quels-constats-pour-les-territoires-francais — « Le développement des infrastructures de transport et l’urbanisation des territoires créent des séparations entre les différents milieux naturels terrestres : ils entravent la continuité entre les habitats naturels et limitent les déplacements des espèces. Ce phénomène est appelé fragmentation. »
+// « et isole leurs populations » : SDES, La fragmentation des milieux naturels terrestres en France – Définitions, cadre conceptuel, méthodologie et résultats détaillés, section « Synthèse », https://www.statistiques.developpement-durable.gouv.fr/la-fragmentation-des-milieux-naturels-terrestres-en-france-definitions-cadre-conceptuel — « En entravant les continuités écologiques, elle limite les déplacements des espèces, perturbe leurs cycles de vie (alimentation, reproduction, dispersion), isole les populations et réduit leur diversité génétique. »
+// « alors même que pouvoir se déplacer réduit leur vulnérabilité au changement climatique » : PNACC-3, mesure 43, « Actions déjà engagées », p. 323 — « la fragmentation des habitats qui limite la circulation des espèces dans un contexte de changement climatique. La mesure 20 de la SNB prévoit donc des actions en faveur des trames écologiques, essentielles pour favoriser le déplacement des espèces et réduire leur vulnérabilité au changement climatique »
+// « Beaucoup de plantes propres au cœur des forêts se dispersent mal » : GIP Ecofor, Lisières, connectivité, colonisation : la biodiversité dans l’espace et le temps forestiers, synthèse BGF n° 1/3, 2014, p. 3, https://ofme.org/documents/Accueil/2014_GIP-Ecofor_biodiv-espace-temps.pdf — « les espèces de cœur de massif, le plus souvent typiques de forêts anciennes et à faible capacité de dispersion »
+// « pour qu’elles colonisent de nouveaux boisements, mieux vaut étendre une forêt existante que créer des boisements séparés » : GIP Ecofor 2014, p. 5 — « Pour favoriser la colonisation des boisements récents par les espèces forestières, à l’échelle paysagère, la recommandation principale reste bien de préférer l’accrétion forestière aux corridors en “pas japonais”, formés de fragments forestiers disjoints » ; le lien [2] renvoie à la source n° 2 de la thématique forêts
+// Points de vigilance :
+// « fragmentation » et non « morcellement » : en forêt, le morcellement désigne la propriété foncière (IGN, IGD 2025, indicateur 6.1), la fragmentation les massifs (indicateur 4.7).
+// Le texte ne dit pas qu’une forêt fragmentée est moins riche en biodiversité : les lisières sont « généralement plus riches en diversité végétale et animale que l’intérieur forestier » (GIP Ecofor 2014, p. 2). Pour les oiseaux forestiers, c’est surtout la surface de forêt alentour qui compte, pas la fragmentation (GIP Ecofor 2014, p. 4 — « il y a d’autant plus d’espèces d’oiseaux forestiers que la surface totale de forêt à proximité est grande »).
+// Écarté : la dégradation de l’eau et la hausse des risques en montagne en cas de recul ou de dépérissement de la forêt (Feuille de route, p. 6), retirées pour alléger le texte ; les chiffres nationaux (445 000 ha de forêt dans les périmètres de captage, IGD 5.1 ; carbone stocké, IGD 1.4 ; 55 % de la forêt en massifs de plus de 100 000 ha, IGD 4.7).
+export const SurfaceForetText = () => (
+  <>
+    <Body size="sm">
+      La forêt rend de nombreux services au territoire : elle contribue à
+      réguler le climat local, protège les sols, joue un rôle clef dans le
+      cycle de l’eau, abrite une biodiversité riche et stocke du carbone. Elle
+      participe à l’épuration de l’eau autour des captages et, en montagne,
+      protège contre les crues torrentielles, les glissements de terrain ou les
+      avalanches. Lieu de promenade et de loisirs, elle contribue aussi à
+      l’attractivité touristique du territoire. Fortes chaleurs, sécheresses,
+      feux et attaques d’insectes comme les scolytes{' '}
+      <ScrollToSourceTag sourceNumero={1}>
+        rendent toutefois les forêts plus vulnérables
+      </ScrollToSourceTag>
+      .
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Le taux de boisement indique la place qu’occupe la forêt sur le
+      territoire, mais pas la façon dont elle s’y répartit : une même surface
+      peut former un massif d’un seul tenant ou des boisements dispersés. Cette
+      répartition compte : la fragmentation des milieux naturels, due notamment
+      aux infrastructures de transport et à l’urbanisation, limite les
+      déplacements des espèces et isole leurs populations, alors même que
+      pouvoir se déplacer réduit leur vulnérabilité au changement climatique.
+      Beaucoup de plantes propres au cœur des forêts se dispersent mal : pour
+      qu’elles colonisent de nouveaux boisements,{' '}
+      <ScrollToSourceTag sourceNumero={2}>
+        mieux vaut étendre une forêt existante que créer des boisements séparés
+      </ScrollToSourceTag>
+      .
+    </Body>
+  </>
+);
+
+// Sources du texte :
+// « La forêt rend de nombreux services au territoire » : SurfaceForetText (même thématique) ; PNACC-3, mesure 38, p. 288, https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf — « elle préserve la biodiversité et les sols, et joue un rôle clef dans le cycle de l’eau »
+// « le feu y trouve d’autant plus de quoi prendre et se propager qu’elle s’étend et accumule du bois, vivant ou mort » : CGAAER-IGEDD-IGA, Politique de prévention et de lutte contre l’incendie de forêt…, tome 1, février 2023, p. 12, https://agriculture.gouv.fr/telecharger/140348 — « L’extension des surfaces forestières, l’augmentation du volume de bois sur pied, du dépérissement et du bois mort entraînent une augmentation de la masse ligneuse pouvant s’enflammer et propager le feu. »
+// « certaines essences, comme le chêne-liège, résistent mieux que d’autres aux incendies » : INRAE, Pour passer à travers les flammes, les arbres ont leur stratégie, 30/07/2013, https://www.inrae.fr/actualites/passer-travers-flammes-arbres-ont-leur-strategie — « le chêne-liège avec son écorce très épaisse […] pour protéger de la chaleur les tissus vivants du tronc » ; CNPF (projet eforOwn), Mesures sylvicoles préventives contre le risque des feux de forêt, 2019, p. 2, https://www.cnpf.fr/sites/socle/files/2024-05/30_Mesures_sylvicoles_preventives_contre_feux_forets.pdf — « Le chêne-liège a recours à une stratégie de résistance. »
+// « là où les arbres n’ont pas survécu, il faut parfois plusieurs décennies pour que la forêt se reconstitue » : CGAAER-CGEDD, Changement climatique et extension des zones sensibles aux feux de forêts, juillet 2010, p. 18, https://agriculture.gouv.fr/sites/minagri/files/documents//rapport1796_changements_climatiques_et_feux_de_foret.pdf — « Actuellement 34 ans après, peuplement presque monospécifique de bouleau » ; « progressivement recolonisé après plusieurs décennies par des semis de sapin et épicéa »
+// « Le danger vient surtout de feux trop rapprochés » : CRPF PACA, SRGS, fiche 315001, p. 1, https://www.ofme.org/documents/ForetPrivee/srgs/315001.pdf — « C’est donc la fréquence des feux, qui met en danger la pérennité des peuplements forestiers. » ; Sénat, rapport n° 856 (2021-2022), p. 52, https://www.senat.fr/rap/r21-856/r21-8561.pdf — « la nouveauté et la menace résident dans l’accélération de la fréquence des événements »
+// « s’ils reviennent aux mêmes endroits avant qu’elle ait pu se régénérer » : INRAE 2013 — « trop fréquents aux mêmes endroits, les feux empêchent les pins de parvenir à maturité sexuelle » ; Sénat n° 856, p. 53 — « une fréquence de feu trop élevée pour permettre aux arbres d’atteindre la maturité sexuelle et se régénérer après un feu »
+// « laisser durablement place à une garrigue ou à un maquis » : INRAE 2013 — « Les arbres disparaissent et laissent place durablement à une garrigue ou un maquis. » ; Sénat n° 856, p. 53 — « le stade forestier peut basculer durablement vers des formations ligneuses basses » ; le lien [7] renvoie à la source n° 7 de la thématique forêts dans src/lib/sources.ts
+// « et le territoire perd alors pour longtemps les services qu’elle lui rendait » : Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020, p. 6, https://agriculture.gouv.fr/telecharger/123421 — « Dans les cas extrêmes de perturbations plus intenses ou plus fréquentes (ex. incendies), c’est l’écosystème forestier dans son ensemble qui disparaîtrait brutalement dans certains territoires » ; « la régression du couvert forestier […] pourrait diminuer la fonction épuratrice de la forêt »
+// « Ce risque reste concentré en région méditerranéenne, qui totalise 75 % des surfaces incendiées entre 2000 et 2024 » : IGN, Les indicateurs de gestion durable des forêts françaises, millésime 2025, livret, juillet 2026, p. 4 du PDF, https://www.ign.fr/files/default/2026-07/260701_IGN_Livret_Forets_VDEF.pdf — « 15 000 ha incendiés par an » (2000-2024) ; « Dont 75 % en région méditerranéenne » ; le lien [8] renvoie à la source n° 8 de la thématique forêts
+// « mais il s’étend vers l’Ouest et le Nord, à des massifs jusqu’ici peu confrontés au feu » : PNACC-3, mesure 7, p. 80 et p. 84 — « extension vers l’Ouest et le Nord » ; « préparer les acteurs des territoires historiquement peu confrontés aux feux de forêts »
+// « L’anticiper fait donc partie de l’adaptation de la forêt » : Feuille de route pour l’adaptation des forêts, p. 13, priorité 6 — « Conforter le dispositif DFCI dans les régions actuellement exposées et le développer dans celles qui pourraient le devenir »
+// « la gestion forestière peut limiter l’intensité des feux en réduisant la végétation combustible » : CNPF (eforOwn), p. 4 — « seul le combustible peut être modifié afin de réduire le risque de grands incendies de forêt » ; CRFB Nouvelle-Aquitaine, 21/11/2023, p. 5, https://draaf.nouvelle-aquitaine.agriculture.gouv.fr/IMG/pdf/3-itineraires_sylvicoles_cnpf-onf.pdf — « La réduction de la masse de combustible a un effet sur l’intensité du feu (PNUE 2022) »
+// « même si elle a peu d’effet face aux incendies les plus extrêmes » : CGAAER-IGEDD-IGA, tome 1, p. 76 — « pour les feux d’intensité faible à moyenne, mais auront peu d’effets pour les feux exceptionnels en condition extrême de chaleur et de sécheresse »
+// « reconstituer une forêt plus diversifiée et plus résiliente » : PNACC-3, mesure 38, p. 289-290 — « reconstituer les forêts touchées par des sinistres tels que […] les incendies » ; « un renouvellement forestier diversifié et résilient » ; loi n° 2023-580 du 10 juillet 2023, titre VIII — « Financer la reconstitution de forêts plus résilientes après un incendie » ; le lien [1] renvoie à la source n° 1 de la thématique forêts
+// « le nombre de départs de feux et les surfaces parcourues depuis 2006 » : databases_v2.feux_foret (une ligne par départ de feu, surface_parcourue, annee)
+// Points de vigilance :
+// CRFB 2023 : attribution CNPF-ONF déduite du seul nom de fichier ; la fiche CNPF suffit à justifier la phrase.
+// IGN : l’infographie ne précise pas son périmètre (hexagone et Corse ou outre-mer compris) ; le texte ne dit donc pas « en France ».
+// Écarté : régénération par graines ou par rejets, cônes des pins, scolytes, hêtre et chênes atlantiques (relèvent d’un futur indicateur sur les essences) ; érosion des sols (déjà dans FeuxForetText, effet sur la fertilité « controversé » selon le SRGS PACA, p. 4) ; forêt puits/source de carbone (« ne doit donc pas être surestimé », Sénat p. 55) ; lien dépérissement-inflammabilité (« pas aussi évident », CGAAER-IGEDD-IGA tome 1, p. 74).
+export const FeuxForetForetText = () => (
+  <>
+    <Body size="sm">
+      La forêt rend de nombreux services au territoire, mais elle l’expose
+      aussi au risque d’incendie. Ce risque augmente à mesure qu’elle s’étend
+      et que le bois, vivant ou mort, s’y accumule. Quand un feu se déclare,
+      les dégâts varient d’une forêt à l’autre : certaines essences, comme le
+      chêne-liège, y résistent mieux que d’autres. Mais là où les arbres n’ont
+      pas survécu, il faut parfois plusieurs décennies pour que la forêt se
+      reconstitue. Le principal danger vient surtout des feux trop
+      rapprochés : une forêt qui brûle à nouveau avant d’avoir pu se
+      régénérer peut{' '}
+      <ScrollToSourceTag sourceNumero={3}>
+        laisser durablement place à une garrigue ou à un maquis
+      </ScrollToSourceTag>
+      , et le territoire perd alors pour longtemps les services qu’elle lui
+      rendait.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Ce risque reste concentré en région méditerranéenne, où se trouvent{' '}
+      <ScrollToSourceTag sourceNumero={4}>
+        75&nbsp;% des surfaces incendiées entre 2000 et 2024
+      </ScrollToSourceTag>
+      , mais il s’étend vers l’ouest et le nord, à des massifs jusqu’ici peu
+      confrontés au feu. Le prendre en compte fait donc partie de l’adaptation
+      de la forêt, avant comme après un incendie. En amont, la gestion
+      forestière peut limiter l’intensité des feux en réduisant la végétation
+      combustible, même si elle a peu d’effet face aux incendies les plus
+      extrêmes. Une fois le feu passé, il s’agit de{' '}
+      <ScrollToSourceTag sourceNumero={1}>
+        reconstituer une forêt plus diversifiée et plus résiliente
+      </ScrollToSourceTag>
+      . Pour situer le territoire, le nombre de départs de feux et les
+      surfaces parcourues depuis 2006 indiquent à quelle fréquence et sur
+      quelle étendue le feu l’a déjà touché.
+    </Body>
+  </>
+);
+
+{
+  /* Sylviculture */
+}
+
+// Sources du texte :
+// « est maître de la gestion de ce patrimoine et en assume les responsabilités » : ONF, Préserver votre forêt avec le régime forestier, https://www.onf.fr/aux-cotes-des-territoires/lonf-et-les-communes-forestieres/+/42::preserver-votre-foret-avec-regime-forestier.html — « La collectivité reste maître de la gestion de son patrimoine et continue à assumer ses responsabilités de propriétaire »
+// « même lorsque l’Office national des forêts (ONF) en est le gestionnaire au titre du régime forestier » : FNCOFOR et ONF, Convention FNCOFOR-ONF 2022-2025, décembre 2022, p. 9, https://www.ofme.org/documents/actualite/202212/convention-fncofor-onf-web.pdf — « En application du Régime forestier, le gestionnaire ONF doit au propriétaire la présentation chaque année d’un programme de coupes et travaux »
+// « Les recettes de la forêt lui reviennent » : ONF, L’ONF, un partenaire engagé pour la gestion des forêts communales, https://www.onf.fr/aux-cotes-des-territoires/lonf-et-les-communes-forestieres/+/2a::onf-un-partenaire-engage-pour-la-gestion-des-forets-communales.html — « gèrent la commercialisation du bois, dont le produit revient à la commune »
+// « pour une grande majorité des forêts des collectivités, la vente des bois en assure l’essentiel » ; « Ces recettes financent les investissements en forêt et procurent un revenu » : Convention FNCOFOR-ONF, p. 12 — « à ce jour, la vente des bois assure, pour une grande majorité de forêts des collectivités, l’essentiel des recettes permettant les investissements en forêt et un revenu pour la collectivité » ; le lien [1] renvoie à la source n° 1 de la thématique sylviculture dans src/lib/sources.ts
+// « une part importante des recettes de fonctionnement de nombreuses communes, d’autant plus que celles-ci sont peu peuplées » : CGAAER et IGA, Impact des scolytes sur le budget des communes forestières de l’Est de la France et adaptation au changement climatique, rapport n° 21023, juin 2021, https://agriculture.gouv.fr/impact-des-scolytes-sur-le-budget-des-communes-forestieres-de-lest-de-la-france-et-adaptation-au — « Pour de nombreuses communes, les recettes de ventes de coupes de bois sont régulières et représentent une part importante de leurs recettes de fonctionnement » ; « La dépendance aux recettes forestières est en général d’autant plus grande que les communes ont un faible nombre d’habitants » ; le lien [2] renvoie à la source n° 2 de la thématique sylviculture
+// « Les sécheresses répétées, auxquelles s’ajoutent désormais des attaques régulières d’insectes comme les scolytes sur les résineux, provoquent des dépérissements massifs » : Cour des comptes, L’Office national des forêts et le défi de la transition écologique, septembre 2024, p. 9 du PDF, https://www.ccomptes.fr/sites/default/files/2024-09/20240919-ONF-au%20defi-de-la-transition-ecologique.pdf — « d’autant plus qu’ils s’accompagnent désormais d’épisodes réguliers de prolifération d’insectes qui s’attaquent aux arbres (cas des scolytes sur les résineux), conduisant à des phénomènes de dépérissements massifs »
+// « 25 000 hectares de forêts des collectivités ont ainsi été détruits entre 2018 et 2021 » : Cour des comptes, p. 9 du PDF — « 25 000 hectares de forêt domaniale et autant de forêt des collectivités ont ainsi été détruits entre 2018 et 2021 » ; le lien [3] renvoie à la source n° 3 de la thématique sylviculture
+// « Avec les incendies et les tempêtes, ces crises imposent de reconstituer des peuplements ou d’en anticiper le renouvellement » : Convention FNCOFOR-ONF, p. 10 — « Les crises sanitaires, les aléas naturels (incendies, tempêtes...) et les facteurs abiotiques induits par les effets du changement climatique nécessitent la reconstitution ou un renouvellement anticipé des peuplements forestiers »
+// « Le renouvellement des forêts des collectivités est habituellement payé par les communes » : Cour des comptes, p. 89 du PDF — « S’agissant des forêts des collectivités, l’ONF renouvelle habituellement 5 000 ha par an, payés par les communes »
+// « La surface de forêt que possède une commune indique ainsi sur quelle étendue elle est directement concernée » : demande de l’équipe, rubrique « Pourquoi cette donnée »
+// Définition au survol « régime forestier » (regimeForestier, src/lib/definitions.tsx) : ONF, Préserver votre forêt avec le régime forestier
+// Points de vigilance :
+// CGAAER : la source écrit « en général d’autant plus grande » ; le texte ne reprend pas « en général ».
+// 25 000 ha : toutes collectivités confondues, et non les seules communes.
+export const ForetsCommunalesText = () => (
+  <>
+    <Body size="sm">
+      Une commune propriétaire d’une forêt est maître de la gestion de ce
+      patrimoine et en assume les responsabilités, même lorsque l’Office
+      national des forêts (ONF) en est le gestionnaire au titre du{' '}
+      <DefinitionTooltip title={regimeForestier}>
+        régime forestier
+      </DefinitionTooltip>
+      . Les recettes de la forêt lui reviennent : pour une grande majorité des
+      forêts des collectivités,{' '}
+      <ScrollToSourceTag sourceNumero={1}>
+        la vente des bois en assure l’essentiel
+      </ScrollToSourceTag>
+      . Ces recettes financent les investissements en forêt et procurent un
+      revenu qui représente{' '}
+      <ScrollToSourceTag sourceNumero={2}>
+        une part importante des recettes de fonctionnement de nombreuses
+        communes
+      </ScrollToSourceTag>
+      , d’autant plus que celles-ci sont peu peuplées.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Les sécheresses répétées, auxquelles s’ajoutent désormais des attaques
+      régulières d’insectes comme les scolytes sur les résineux, provoquent des
+      dépérissements massifs :{' '}
+      <ScrollToSourceTag sourceNumero={3}>
+        25&nbsp;000 hectares de forêts des collectivités ont ainsi été détruits
+        entre 2018 et 2021
+      </ScrollToSourceTag>
+      . Avec les incendies et les tempêtes, ces crises imposent de reconstituer
+      des peuplements ou d’en anticiper le renouvellement. Le renouvellement des
+      forêts des collectivités est habituellement payé par les communes. La
+      surface de forêt que possède une commune indique ainsi sur quelle étendue
+      elle est directement concernée, par ses recettes de bois comme par le
+      renouvellement de sa forêt.
+    </Body>
+  </>
+);
+
+// Sources du texte :
+// « dépendent directement de la ressource forestière » ; « Une perte de forêt les prive d’une partie de leur matière première » : Feuille de route pour l’adaptation des forêts au changement climatique, décembre 2020, p. 6, https://agriculture.gouv.fr/telecharger/123421 — « cette mortalité d’essences forestières engendre une perte sèche de matière première sur le moyen terme pour la filière bois »
+// « et compromet leur approvisionnement » : Feuille de route 2020, p. 6 — « l’afflux de bois, conséquence de ces dépérissements brutaux, désorganise les marchés sur le court terme et hypothèque les approvisionnements des entreprises à plus long terme »
+// « avec des conséquences sur l’industrie du bois et sur les emplois qui y sont liés » : PNACC-3, mesure 38 « Assurer la résilience des forêts, des services associés et de l’économie de la filière bois », contexte, https://www.ecologie.gouv.fr/sites/default/files/documents/Fiches_Axe_3_PNACC-3.pdf — « en prévenir les conséquences pour l’aval de la filière et l’industrie du bois »
+// « souvent de petite taille » : Insee Première n° 2035, janvier 2025, p. 2, https://www.insee.fr/fr/statistiques/8341258 — sylviculture : « six salariés en moyenne » ; travail du bois : « Seulement 4 500 d’entre eux emploient les 54 400 salariés en ETP du segment »
+// « nombreuses à être implantées à proximité des forêts exploitées » : Insee Première n° 2035, p. 2 et 3 — « concentrés dans les départements les plus boisés et où la forêt est exploitée » ; « de nombreux établissements sont localisés à proximité des forêts productives »
+// « l’activité liée à une forêt se répartit ainsi entre plusieurs communes voisines » : demande de l’équipe experte — « l’économie se déverse (est dispatchée) sur les communes alentours »
+// « cette activité représente donc souvent une part faible » : Insee, Flores 2024 (DS_FLORES_A88_2024), divisions 02 + 16 — part inférieure à 0,38 % pour la moitié des 1 253 EPCI
+// « qui ne rend pas forcément compte de son importance » : demande de l’équipe experte — « Des petits chiffres ne sont pas forcément négligeables »
+// « les entreprises d’exploitation forestière […] sont des maillons indispensables de la filière » : CGAAER et IGEDD, Valorisation des bois de crise et résilience de la filière forêt-bois : vers une culture du risque, rapport n° 24073, février 2025, p. 42-43, § 4.1.2, https://agriculture.gouv.fr/telecharger/151063 — « Les entreprises d’exploitation forestière sont le maillon primordial pour préserver une capacité de la filière forêt-bois durant les crises » ; « le tissu des ETF, pourtant indispensable à la filière forêt-bois »
+// « comme les scieries […], entre la forêt et l’industrie qui transforme son bois » : ministère de l’Agriculture, Entreprises de travaux forestiers : quels profils à l’avenir ?, décembre 2021, p. 25, encart n° 3, https://agriculture.gouv.fr/telecharger/129139 — « Les scieries, un autre maillon indispensable, à l’intersection de l’amont et de l’aval »
+// Point de vigilance : la Feuille de route et le PNACC-3 ne parlent pas d’emplois, mais d’« approvisionnements des entreprises » et d’« économie de la filière bois ».
+export const EmploisSylvicultureText = () => (
+  <>
+    <Body size="sm">
+      Les entreprises qui exploitent la forêt et transforment son bois
+      dépendent directement de la ressource forestière. Une perte de forêt les
+      prive d’une partie de leur matière première et compromet leur
+      approvisionnement, avec des conséquences sur l’industrie du bois et sur
+      les emplois qui y sont liés.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Ces entreprises, souvent de petite taille, sont nombreuses à être
+      implantées à proximité des forêts exploitées, sans être nécessairement
+      situées dans la commune où se trouve la forêt : l’activité liée à une
+      forêt se répartit ainsi entre plusieurs communes voisines. Rapportée à
+      l’emploi salarié d’un seul territoire, cette activité représente donc
+      souvent une part faible, qui ne rend pas forcément compte de son
+      importance : les entreprises d’exploitation forestière comme les scieries
+      sont des maillons indispensables de la filière, entre la forêt et
+      l’industrie qui transforme son bois.
     </Body>
   </>
 );

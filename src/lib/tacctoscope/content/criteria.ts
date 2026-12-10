@@ -35,13 +35,13 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
         section: 'analyse',
         exampleKind: 'contre-exemple',
         label:
-          'Les projections climatiques retenues sont issues ou compatibles avec la TRACC',
+          'Les niveaux de réchauffement et les différents horizons envisagés sont compatibles avec la TRACC (2030, 2050 et 2100)',
         text: [
           "Le niveau de réchauffement de 4° C (pour la métropole*) et l’horizon temporel de fin de siècle sont les deux caractéristiques de la trajectoire de réchauffement de référence pour l'adaptation au changement climatique (TRACC), adoptée par la France pour fixer une cible commune d'adaptation.",
           '_(*) Territoires ultramarins et métropole ont chacun leurs propres projections climatiques, avec des niveaux de réchauffement inférieurs à 4° C dans les outre-mer._'
         ],
         example:
-          "Un certain nombre de diagnostics sont basés sur des scénarios climatiques fondés sur des hypothèses de réchauffement inférieures au +4° C retenus dans la TRACC pour la métropole. L’horizon temporel se limite souvent à 2050, ne permettant pas d'anticiper les évolutions attendues au-delà de cette échéance, désormais de court terme.",
+          "Un certain nombre de diagnostics sont basés sur des scénarios climatiques fondés sur des hypothèses de réchauffement inférieures aux +4°C retenus dans la TRACC pour la métropole. L’horizon temporel se limite souvent à 2050, ne permettant pas d'anticiper les évolutions attendues au-delà de cette échéance, désormais de court terme.",
         minHint:
           'Les projections climatiques utilisées ne sont pas basées sur la TRACC.',
         maxHint:
@@ -67,7 +67,7 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
         section: 'analyse',
         exampleKind: 'both',
         label:
-          'Les paramètres de projections climatiques retenus dans le diagnostic ont une utilité pour expliquer certains impacts',
+          'Le document final du diagnostic retient les projections climatiques utiles pour expliquer les impacts sur le territoire',
         example: [
           'Les conséquences des vagues de chaleur pour le territoire :',
           [
@@ -87,7 +87,8 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
         id: 'q5',
         section: 'enquete',
         exampleKind: 'exemple',
-        label: 'Un travail de hiérarchisation des aléas climatiques a été mené',
+        label:
+          'Les aléas climatiques ont été classés selon leur importance pour le territoire, aujourd’hui et demain',
         text: "Cet exercice consiste à classer, du plus au moins préoccupant, les aléas et les phénomènes climatiques auxquels le territoire est exposé.",
         exampleAttachments: [
           {
@@ -173,7 +174,7 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
       {
         id: 'q5',
         section: 'enquete',
-        label: 'Un travail de hiérarchisation des impacts a été mené',
+        label: 'Les impacts sur le territoire ont été classés selon leur gravité',
         text: "Cet exercice est destiné à hiérarchiser les impacts au sein d’une même thématique, puis les thématiques entre elles.",
         minHint: 'Aucune évaluation de la gravité des impacts n’a été menée.',
         maxHint: 'La gravité des impacts a été évaluée.'

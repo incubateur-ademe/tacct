@@ -44,7 +44,9 @@ export const SourcesSection = ({
   | 'biodiversite'
   | 'gestionDesRisques'
   | 'sante'
-  | 'air';
+  | 'air'
+  | 'sylviculture'
+  | 'foret';
 }) => {
   return (
     <section
