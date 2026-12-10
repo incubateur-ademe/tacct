@@ -6,12 +6,17 @@ import RessourceCritere1Q2Oui from '@/assets/images/ressource-critere1-q2-oui.we
 import RessourceCritere1Q5Non from '@/assets/images/ressource-critere1-q5-non.webp';
 import RessourceCritere2Q1Non from '@/assets/images/ressource-critere2-q1-non.webp';
 import RessourceCritere2Q2Non from '@/assets/images/ressource-critere2-q2-non.webp';
+import RessourceCritere2Q3Non from '@/assets/images/ressource-critere2-q3-non.webp';
+import RessourceCritere3Q1Non from '@/assets/images/ressource-critere3-q1-non.webp';
+import RessourceCritere3Q2Non from '@/assets/images/ressource-critere3-q2-non.webp';
+import RessourceCritere3Q3Non from '@/assets/images/ressource-critere3-q3-non.webp';
 import RessourceCritere3Q4Non from '@/assets/images/ressource-critere3-q4-non.webp';
 import RessourceCritere3Q4Nonbis from '@/assets/images/ressource-critere3-q4-nonbis.webp';
 import RessourceCritere3Q4Nonter from '@/assets/images/ressource-critere3-q4-nonter.webp';
 import RessourceCritere3Q5Non from '@/assets/images/ressource-critere3-q5-non.webp';
 import RessourceCritere4Q3Non from '@/assets/images/ressource-critere4-q3-non.webp';
 import RessourceCritere5Q3Non from '@/assets/images/ressource-critere5-q3-non.webp';
+import RessourceGuideDiagnostiquer from '@/assets/images/ressource-guide-diagnostiquer.webp';
 import type { StaticImageData } from 'next/image';
 import { yieldsRecommendation } from '../answers';
 import { buildQuestionKey } from '../keys';
@@ -27,7 +32,12 @@ import { CRITERIA } from './criteria';
  */
 
 export type RoadmapResourceTag =
-  'donnees' | 'article' | 'reglementation' | 'exemple-diagnostic';
+  | 'donnees'
+  | 'article'
+  | 'reglementation'
+  | 'exemple-diagnostic'
+  | 'support-methodo'
+  | 'pour-inspiration';
 
 export interface RoadmapResource {
   tag: RoadmapResourceTag;
@@ -37,7 +47,7 @@ export interface RoadmapResource {
   /** Paragraphe « Pourquoi est-ce utile ? ». */
   utilite?: string;
   image?: StaticImageData;
-  url: string;
+  url?: string;
 }
 
 export interface QuestionRecommendation {
@@ -161,30 +171,106 @@ const RETOURS_RESTITUTION_DIAGNOSTIC: RoadmapResource = {
   image: RessourceCritere5Q3Non
 };
 
+const BASE_GASPAR: RoadmapResource = {
+  tag: 'donnees',
+  title: 'Base de données GASPAR',
+  description:
+    'La base de données GASPAR (Base nationale de Gestion ASsistée des Procédures Administratives relatives aux Risques) recense pour chaque commune les arrêtés de reconnaissance de l’état de catastrophe naturelle parus au Journal officiel depuis la création du dispositif en 1982.',
+  url: 'https://ecologie.data.gouv.fr/datasets/536995eea3a729239d20486b',
+  utilite:
+    'Ces données complètent les données climatiques passées, en apportant un éclairage sur les « aléas induits » (mouvements de terrain, submersion, inondations, coulées de boues…) dont la fréquence est susceptible d’évoluer avec le changement climatique.\n\nVisualisez ces données sur TACCT, dans notre thématique ‘Gestion des risques’, onglet ‘Données de mon territoire’.',
+  image: RessourceCritere1Q1Non
+};
+
+const GUIDE_DIAGNOSTIQUER_URL =
+  'https://librairie.ademe.fr/changement-climatique/920-diagnostiquer-l-impact-du-changement-climatique-sur-un-territoire-9791029712982.html';
+
+const GUIDE_DIAGNOSTIQUER_DESCRIPTION =
+  'Le guide “Diagnostiquer l’impact du changement climatique sur un territoire” vous permet de découvrir la méthode TACCT et vous accompagne à sa mise en œuvre pas à pas.';
+
+const GUIDE_EVALUER_EXPOSITION: RoadmapResource = {
+  tag: 'support-methodo',
+  title: 'Évaluer l’exposition de mon territoire',
+  description: GUIDE_DIAGNOSTIQUER_DESCRIPTION,
+  url: GUIDE_DIAGNOSTIQUER_URL,
+  utilite:
+    'La notation de l’exposition observée permet d’apprécier la nature et le degré des variations climatiques auxquelles votre territoire est soumis.\nPour réaliser cette notation, consultez les pages 11-12 et 33-34 du guide.',
+  image: RessourceGuideDiagnostiquer
+};
+
+const GUIDE_ANALYSER_SENSIBILITE: RoadmapResource = {
+  tag: 'support-methodo',
+  title: 'Analyser la sensibilité de mon territoire',
+  description: GUIDE_DIAGNOSTIQUER_DESCRIPTION,
+  url: GUIDE_DIAGNOSTIQUER_URL,
+  utilite:
+    'L’analyse de la sensibilité qualifie la proportion dans laquelle le territoire est susceptible d’être affecté, favorablement ou défavorablement.\nPour réaliser cette analyse, consultez les pages 12-13 et 38-41 du guide.',
+  image: RessourceGuideDiagnostiquer
+};
+
+const GUIDE_MATRICE_VULNERABILITE: RoadmapResource = {
+  tag: 'support-methodo',
+  title: 'Hiérarchiser les impacts avec une matrice de vulnérabilité',
+  description: GUIDE_DIAGNOSTIQUER_DESCRIPTION,
+  url: GUIDE_DIAGNOSTIQUER_URL,
+  utilite:
+    'La hiérarchisation des impacts en fonction de l’exposition vous permet de visualiser les impacts les plus susceptibles d’advenir : c’est une synthèse visuelle précieuse pour identifier les impacts clés de votre territoire et définir une problématique.\nPour réaliser cette hiérarchisation, consultez les pages 41-42 du guide.',
+  image: RessourceGuideDiagnostiquer
+};
+
+const COUPURE_PRESSE_VALLEE_DE_VILLE: RoadmapResource = {
+  tag: 'pour-inspiration',
+  title: 'Coupure de presse utilisée dans le diagnostic de la Vallée de Villé',
+  description:
+    'Le diagnostic de vulnérabilité de la Vallée de Villé (2024) comprend une coupure de presse.',
+  utilite:
+    "Cet article ancré dans un cas réel rend le changement climatique concret et incarné. Même limité à un cas particulier, il illustre des décisions d'adaptation prises face à des contraintes réelles — ce qui aide bien mieux à se projeter qu'une liste d’impacts génériques du changement climatique sur l’arboriculture.",
+  image: RessourceCritere2Q3Non
+};
+
+const APPROCHE_METHODOLOGIQUE_SAINT_BRIEUC: RoadmapResource = {
+  tag: 'pour-inspiration',
+  title: 'Approche méthodologique de Saint Brieuc Armor Agglomération',
+  description:
+    'Il s’agit du cadrage de la stratégie de Saint Brieuc Armor Agglomération (2025).',
+  utilite:
+    'Cette note méthodologique rappelle la méthode utilisée ainsi que les différentes étapes du diagnostic, notamment le déroulé de l’atelier de restitution aux élus qui a permis de sélectionner les impacts prioritaires.',
+  image: RessourceCritere3Q1Non
+};
+
+const VERBATIMS_DEODATIE: RoadmapResource = {
+  tag: 'pour-inspiration',
+  title: 'Exemples de verbatims',
+  description:
+    'Il s’agit d’un extrait de l’étude de vulnérabilité du Pays de la Déodatie, “Les forêts face au changement climatique” (Climate Adaptation Consulting, 2020).',
+  utilite:
+    'Le territoire a intégré des “paroles d’acteurs” recueillies lors de l’élaboration du diagnostic qui permettent de l’ancrer davantage dans le réel.',
+  image: RessourceCritere3Q2Non
+};
+
+const ATELIER_SANTE_MARSEILLE: RoadmapResource = {
+  tag: 'pour-inspiration',
+  title: 'Un atelier “santé” à Marseille',
+  description:
+    'Il s’agit d’un extrait du support utilisé par la ville de Marseille lors de son atelier “santé” (2026).',
+  utilite:
+    'Face à l’impact « mise en tension des capacités des systèmes de santé » lors des fortes chaleurs, la ville de Marseille recense des dispositifs prêts à l’action pour en réduire les effets.',
+  image: RessourceCritere3Q3Non
+};
+
 const DONNEES_CLIMATIQUES: Record<string, QuestionRecommendations> = {
   q1: {
     absentPartiel: {
       title: 'Documenter le climat passé du territoire',
       description:
         "D’après votre réponse, les éléments recueillis sur ce point sont encore trop peu nombreux pour dresser un tableau clair de l’état du climat de votre territoire.\n\nS’appuyer sur les **données d'observation est un bon point de départ**, elles permettent d'objectiver les tendances déjà à l'œuvre. Ainsi pour les fortes chaleurs : sont-elles plus nombreuses qu'il y a trente ans (**fréquence**) ? S'étirent-elles sur plus de jours d'affilée (**durée**) ? Les pics sont-ils plus élevés (**intensité**) ? Surviennent-elles plus tôt dans la saison (**précocité**) ?\n\nUn point de vigilance : pour parler d'une tendance d'évolution du climat — globale ou locale —, il faut **se baser sur le temps long**, au moins 30 ans. En deçà, le climat varie naturellement d'une année sur l'autre, et cette variabilité peut fausser l’analyse. Par exemple, s’il fait froid trois ou quatre années de suite, ce n’est pas nécessairement le signe d’une tendance de refroidissement.",
-      ressources: [
-        {
-          tag: 'donnees',
-          title: 'Base de données GASPAR',
-          description:
-            'La base de données GASPAR (Base nationale de Gestion ASsistée des Procédures Administratives relatives aux Risques) recense pour chaque commune les arrêtés de reconnaissance de l’état de catastrophe naturelle parus au Journal officiel depuis la création du dispositif en 1982.',
-          url: 'https://ecologie.data.gouv.fr/datasets/536995eea3a729239d20486b',
-          utilite:
-            'Ces données complètent les données climatiques passées, en apportant un éclairage sur les « aléas induits » (mouvements de terrain, submersion, inondations, coulées de boues…) dont la fréquence est susceptible d’évoluer avec le changement climatique.\n\nVisualisez ces données sur TACCT, dans notre thématique ‘Gestion des risques’, onglet ‘Données de mon territoire’.',
-          image: RessourceCritere1Q1Non
-        }
-      ]
+      ressources: [BASE_GASPAR]
     },
     satisfaisant: {
       title: 'Explorer davantage le climat passé du territoire',
       description:
         "Votre diagnostic contient déjà quelques observations sur le climat passé du territoire. C'est un bon début, mais ce point pourrait être étoffé en s'appuyant sur des données d'observation.\n\nPrenons l'exemple des fortes chaleurs : sont-elles plus nombreuses qu'il y a trente ans (**fréquence**) ? S'étirent-elles sur plus de jours d'affilée (**durée**) ? Les pics sont-ils plus élevés (**intensité**) ? Surviennent-elles plus tôt dans la saison (**précocité**) ?\n\nVous pourrez ainsi mettre en évidence les caractéristiques du climat de votre territoire et objectiver les tendances déjà à l'œuvre.",
-      ressources: []
+      ressources: [BASE_GASPAR]
     }
   },
   q2: {
@@ -222,7 +308,8 @@ const DONNEES_CLIMATIQUES: Record<string, QuestionRecommendations> = {
           utilite:
             "L'arrêté du 23 janvier 2026 définit les niveaux de réchauffement (par rapport à l'ère préindustrielle) à différents horizons temporels pour la métropole et les territoires ultramarins.",
           image: RessourceCritere1Q2Nonter
-        }
+        },
+        PATCH_4C
       ]
     },
     satisfaisant: {
@@ -268,13 +355,21 @@ const DONNEES_CLIMATIQUES: Record<string, QuestionRecommendations> = {
         "Identifier les aléas climatiques qui ont le plus d'impact sur le territoire, aujourd'hui et demain",
       description:
         "D'après votre réponse, aucun classement des aléas climatiques n'a encore été réalisé.\n\nRassurez-vous : pas besoin d'être expert en climatologie pour cet exercice. Il s'agit simplement de qualifier la gravité des aléas les uns par rapport aux autres, avec un **référentiel commun** que tout le monde lit de la même façon, à l'image des codes couleur de la vigilance météo (jaune, orange, rouge). L'objectif : **se mettre d'accord collectivement**, plutôt que chacun juge à sa façon si un aléa est grave ou non.\n\nPour vous aider à hiérarchiser, **posez-vous quelques questions simples** : cet aléa revient-il souvent ? Touche-t-il une grande partie du territoire ? Est-ce une préoccupation déjà exprimée localement ? Pensez aussi à couvrir les deux périodes : le passé déjà observé, et le futur que vous pouvez estimer grâce à la TRACC (trajectoire de réchauffement de référence pour l'adaptation au changement climatique).",
-      ressources: [DIAGNOSTIC_RENNES_METROPOLE, PATCH_4C]
+      ressources: [
+        DIAGNOSTIC_RENNES_METROPOLE,
+        PATCH_4C,
+        GUIDE_EVALUER_EXPOSITION
+      ]
     },
     satisfaisant: {
       title: 'Compléter l’analyse de l’exposition aux aléas climatiques',
       description:
         "L'idée est de classer les aléas climatiques du territoire, du plus au moins grave. Pour y arriver, mieux vaut un référentiel commun avec des critères de gravité partagés par tous. Un peu comme les codes couleurs de la vigilance météo (jaune, orange, rouge) : une échelle que tout le monde lit de la même façon.\n\nQuelques réflexes utiles pour vous aider à compléter cet exercice :\n\n• **Sortir du tout ou rien.** Plutôt qu'un simple « grave / pas grave », prévoir des critères de notation pour nuancer : l'aléa revient-il souvent ? touche-t-il une grande partie du territoire ? inquiète-t-il d'ores et déjà les acteurs du territoire ?\n• **Passer tous les aléas en revue**. Regarder l'ensemble des aléas auxquels le territoire est, ou sera, exposé. Si certains sont écartés, vérifier que cela est justifié.\n• **Regarder aussi vers l'avenir.** Juger la gravité non seulement de ce qu’on a déjà observé, mais aussi la façon dont ces aléas vont évoluer. C'est ce que permet d’analyser la TRACC (trajectoire de réchauffement de référence adoptée par la France).\n• **Partager ce classement à plusieurs.** S'assurer que la hiérarchie retenue soit discutée, pour qu'elle fasse consensus.",
-      ressources: [PATCH_4C]
+      ressources: [
+        PATCH_4C,
+        GUIDE_EVALUER_EXPOSITION,
+        DIAGNOSTIC_RENNES_METROPOLE
+      ]
     }
   }
 };
@@ -285,7 +380,7 @@ const IMPACTS_ANCRES_DESCRIPTION =
 const IMPACTS_ANCRES: QuestionRecommendation = {
   title: 'Décrire des impacts précis et ancrés dans le territoire',
   description: IMPACTS_ANCRES_DESCRIPTION,
-  ressources: []
+  ressources: [COUPURE_PRESSE_VALLEE_DE_VILLE]
 };
 
 const DONNEES_SOCIO_ECONOMIQUES: Record<string, QuestionRecommendations> = {
@@ -342,14 +437,14 @@ const DONNEES_SOCIO_ECONOMIQUES: Record<string, QuestionRecommendations> = {
         'Classer les impacts affectant le territoire en fonction de leur gravité',
       description:
         "Aucun classement des impacts n'a encore été réalisé. Sans cette étape, votre territoire risque de se disperser ou de passer à côté de l'enjeu qui compte vraiment pour lui, sans pouvoir formuler d'objectifs stratégiques ciblés.\n\nRassurez-vous : pas besoin de connaissances scientifiques pour cet exercice. L'idée est de **classer les impacts sur le territoire, du plus au moins grave**. Pour y arriver, mieux vaut un **référentiel commun** — des critères de gravité partagés par tous — plutôt qu'un classement laissé au ressenti de chacun. Un peu comme les codes couleurs de la vigilance météo (jaune, orange, rouge) : une échelle que tout le monde lit de la même façon.\n\nPour vous aider à hiérarchiser les impacts, **posez-vous quelques questions** : combien de personnes sont touchées ? Dans quelle proportion les activités sont-elles concernées ? Quelle est son étendue géographique ? Va-t-il devenir critique et dans combien de temps ? Est-il réversible ? **Cette liste n'est pas exhaustive : à vous de la personnaliser avec vos propres critères**, du moment qu'ils sont partagés par tous.",
-      ressources: []
+      ressources: [GUIDE_ANALYSER_SENSIBILITE]
     },
     satisfaisant: {
       title:
         "Identifier ce qui pourrait être affiné dans l'évaluation de la gravité des impacts",
       description:
         "Un classement des impacts a bien été établi mais le résultat vous semble incomplet.\n\nL'idée est de **classer collectivement les impacts sur le territoire, du plus au moins grave**. Pour y arriver, mieux vaut un **référentiel commun** — des critères de gravité partagés par tous — plutôt qu'un classement laissé au ressenti de chacun. Un peu comme les codes couleurs de la vigilance météo (jaune, orange, rouge) : une échelle que tout le monde lit de la même façon.\n\nQuelques réflexes utiles pour vous aider à compléter cet exercice :\n\n• **Affiner l'échelle de gravité.** Une échelle trop binaire (« grave » / « pas grave ») manque de nuance. Expliciter les critères d'évaluation des impacts : combien de personnes sont touchées ? Dans quelle proportion les activités sont-elles concernées ? Quelle est son étendue géographique ? Va-t-il devenir critique et dans combien de temps ? Est-il réversible ? Cette liste n'est pas exhaustive : à vous de la personnaliser avec d'autres critères, du moment qu'ils sont partagés.\n• **Réexaminer la liste des thématiques importantes.** Le climat comme le contexte socio-économique évoluent. Il est possible que certaines thématiques, peu touchées lors du dernier diagnostic de vulnérabilité, soient devenues essentielles depuis. C'est l'occasion de vérifier que la liste retenue correspond toujours à la réalité de votre territoire aujourd'hui.\n• **Croiser les avis sur le classement.** Si ce classement a été réalisé par une seule personne ou un seul service, c'est l'occasion d'en tenir compte pour le prochain exercice, en l'ouvrant à d'autres acteurs concernés du territoire. Un classement construit à plusieurs voix reflètera une vision partagée du territoire.",
-      ressources: []
+      ressources: [GUIDE_ANALYSER_SENSIBILITE]
     }
   }
 };
@@ -360,13 +455,13 @@ const DIALOGUE_ET_PARTAGE: Record<string, QuestionRecommendations> = {
       title: 'Décrire l’approche méthodologique',
       description:
         "Décrire la méthodologie utilisée permet de rendre le diagnostic plus transparent et plus facile à interpréter pour ceux qui le liront sans avoir participé à son élaboration.\n\nExpliciter les choix méthodologiques (**concepts retenus, sources mobilisées, critères de choix**) permet de mieux justifier les priorités du diagnostic en montrant qu'elles reposent sur une démarche rigoureuse plutôt que sur des choix arbitraires.",
-      ressources: []
+      ressources: [APPROCHE_METHODOLOGIQUE_SAINT_BRIEUC]
     },
     satisfaisant: {
       title: 'Compléter les descriptions méthodologiques, là où elles manquent',
       description:
         "L'approche méthodologique utilisée est déjà décrite dans le diagnostic, mais elle ne vous satisfait pas pleinement ?\n\nDécrire son approche méthodologique est loin d'être systématique. Pourtant, cet exercice facilite grandement la compréhension du diagnostic par des tiers : il permet de comprendre comment celui-ci a été réalisé. **Quels éléments manquent pour que cette description vous satisfasse ?** Lorsque vous ferez l'exercice, n'hésitez pas à faire relire ce passage par un collègue pour identifier ensemble les questions qui se posent encore.",
-      ressources: []
+      ressources: [APPROCHE_METHODOLOGIQUE_SAINT_BRIEUC]
     }
   },
   q2: {
@@ -374,13 +469,13 @@ const DIALOGUE_ET_PARTAGE: Record<string, QuestionRecommendations> = {
       title: 'Enrichir le diagnostic avec des verbatims',
       description:
         "Un diagnostic reste valide sans verbatims : ils n'apportent rien à sa solidité méthodologique. En revanche, ils lui donnent un ancrage dans le vécu du territoire qui renforce sa force de conviction. Pensez à recueillir quelques verbatims auprès des acteurs du territoire : cela rendra le diagnostic plus mobilisateur.",
-      ressources: []
+      ressources: [VERBATIMS_DEODATIE]
     },
     satisfaisant: {
       title: "Conserver la bonne pratique d'utiliser des verbatims",
       description:
         "Votre diagnostic contient déjà quelques verbatims, et c'est précieux : ils ancrent le diagnostic dans le vécu réel du territoire, ce qui le rend plus parlant et plus mobilisateur. Continuez sur cette lancée.",
-      ressources: []
+      ressources: [VERBATIMS_DEODATIE]
     }
   },
   q3: {
@@ -388,13 +483,13 @@ const DIALOGUE_ET_PARTAGE: Record<string, QuestionRecommendations> = {
       title: 'Rechercher les actions déjà engagées sur le territoire',
       description:
         "Contribuer au diagnostic peut avoir un effet anxiogène, en donnant l'impression d'un territoire démuni face au changement climatique. Évoquer les actions déjà menées permet de rééquilibrer ce récit en montrant que le territoire n'est pas passif, mais déjà engagé dans une dynamique d'adaptation.\n\nCela permet aussi de pondérer les ressentis : **un territoire peut être sensible à un aléa tout en ayant déjà renforcé sa capacité de réponse**. Il est intéressant de mener cette réflexion lors de l’exercice de qualification de la sensibilité. Le diagnostic gagne ainsi en richesse, sans minimiser les enjeux, mais sans céder au fatalisme non plus.\n\nSi aucune action n'apparaît dans le document, cela ne signifie pas nécessairement que le sujet n’a pas été abordé. Il a pu l’être en atelier sans être repris dans le document final. Il est possible que certaines réponses soient à chercher dans les archives du diagnostic (des comptes-rendus par exemple).",
-      ressources: []
+      ressources: [ATELIER_SANTE_MARSEILLE]
     },
     satisfaisant: {
       title: 'Citer les actions déjà menées',
       description:
         "Avoir identifié quelques actions engagées sur le territoire est une bonne dynamique à poursuivre. Ce travail permet de rééquilibrer le récit du diagnostic, souvent focalisé sur les vulnérabilités, en montrant que le territoire n'est pas passif mais déjà en mouvement face au changement climatique.\n\nIl permet surtout de pondérer les ressentis : **un territoire peut rester sensible à un aléa tout en ayant déjà renforcé sa capacité de réponse**. C’est un élément important qui influencera directement les résultats de la qualification de la sensibilité.",
-      ressources: []
+      ressources: [ATELIER_SANTE_MARSEILLE]
     }
   },
   q4: {
@@ -413,7 +508,11 @@ const DIALOGUE_ET_PARTAGE: Record<string, QuestionRecommendations> = {
         "Assumer le choix d'une consultation partielle : vous ne pourrez pas interroger tout le monde",
       description:
         "Plus les temps d'échange sont nombreux, plus le diagnostic est ancré dans le réel, mais plus la mobilisation demande de temps à la collectivité. **C'est donc un arbitrage à assumer.**\n\nGardez seulement en tête que certaines thématiques risquent d'être moins documentées, faute d'avoir pu associer les acteurs concernés.\n\nL'essentiel : plutôt que de chercher à être exhaustif, **un diagnostic utile doit permettre de poser les bases d'un débat stratégique.**",
-      ressources: [TEMOIGNAGE_RENNES_METROPOLE]
+      ressources: [
+        TEMOIGNAGE_RENNES_METROPOLE,
+        GUIDE_ENTRETIENS,
+        RETOURS_ATELIERS_SENSIBILITE
+      ]
     }
   },
   q5: {
@@ -457,9 +556,9 @@ const PRIORISATION_DES_IMPACTS: Record<string, QuestionRecommendations> = {
     },
     satisfaisant: {
       title:
-        'Fonder la priorisation des enjeux sur une analyse, pas en la décrétant',
+        'Appuyer le choix des enjeux prioritaires sur une analyse partagée',
       description:
-        "Le diagnostic fait déjà état d'une liste d'enjeux prioritaires, sans pour autant vous satisfaire pleinement.\n\nPourquoi cette réserve ? La méthode de priorisation est-elle décrite de façon suffisamment claire ? Les critères de choix sont-ils explicites ? Les enjeux retenus vous semblent-ils issus d'une concertation suffisante avec les acteurs du territoire ?",
+        "Le diagnostic présente déjà une liste d’enjeux prioritaires, sans pour autant vous satisfaire pleinement ?\nVoici quelques pistes de retravail : la méthode de priorisation est-elle décrite de façon suffisamment claire ? Les critères de choix sont-ils explicites ? Les enjeux retenus vous semblent-ils issus d'une concertation suffisante avec les acteurs du territoire ?",
       ressources: []
     }
   },
@@ -468,14 +567,14 @@ const PRIORISATION_DES_IMPACTS: Record<string, QuestionRecommendations> = {
       title:
         'Évaluer l’exposition et la sensibilité pour réaliser la matrice de vulnérabilité',
       description:
-        "La matrice de vulnérabilité formalise, pour chaque impact identifié, **le croisement entre exposition, sensibilité et capacité d'adaptation** — les trois composantes qui déterminent le niveau de vulnérabilité du territoire face à cet impact. **Ce croisement transforme une liste d'impacts en une hiérarchie objectivée**, qui ne repose pas sur un jugement isolé ou arbitraire. En rendant visible et comparable le niveau de vulnérabilité associé à chaque impact, **la matrice permet aux enjeux prioritaires d'émerger directement de l'analyse**, plutôt que d'être désignés a priori.\n\nIl est possible que l’exercice ait été fait sans figurer dans le document final : certaines réponses sont à chercher dans les archives du diagnostic (comptes-rendus par exemple).",
-      ressources: [DIAGNOSTIC_PNR_AUBRAC]
+        "La matrice de vulnérabilité permet de comparer les impacts entre eux. Pour chacun, elle reflète deux composantes qui déterminent la vulnérabilité du territoire : **l’exposition et la sensibilité**.\n\nChaque composante reçoit un niveau de gravité, exprimé sur une échelle de notation. La **capacité d'adaptation** est une composante complémentaire qui permet de pondérer l'appréciation de la gravité d'un impact.\n**Ce niveau de gravité n'est pas une mesure absolue : il traduit le jugement collectif « à dire d'acteurs »**, c'est-à-dire partagé avec les acteurs du territoire. Sa valeur tient à la comparaison qu'il permet, non à son exactitude scientifique : **il indique qu'un impact est jugé plus grave qu'un autre**.\n\nUne fois les niveaux croisés, la vulnérabilité de chaque impact apparaît. La simple liste d'impacts devient alors une hiérarchie objectivée, d'où se dégagent **les enjeux prioritaires**.\n\nIl est possible que cet exercice ait été réalisé sans figurer dans le document final : cherchez-en la trace dans les archives du diagnostic (comptes-rendus par exemple).",
+      ressources: [DIAGNOSTIC_PNR_AUBRAC, GUIDE_MATRICE_VULNERABILITE]
     },
     satisfaisant: {
       title: 'Identifier ce qui peut limiter la portée de la matrice existante',
       description:
         "La matrice de vulnérabilité figure dans le diagnostic — une base solide pour prioriser les impacts et déterminer les enjeux — sans pour autant que cela vous satisfasse pleinement.\n\n• La matrice semble-t-elle incomplète, certains acteurs ayant manqué lors des échanges collectifs ?\n• Le résultat de la matrice a-t-il fait émerger une hiérarchie qui ne correspondait pas totalement aux priorités politiques établies ?\n• Est-il possible que la matrice n'ait pas été partagée ou débattue collectivement, ce qui limite son appropriation et sa légitimité ?\n\nIl est possible que certaines réponses soient à chercher dans les archives du diagnostic.",
-      ressources: [DIAGNOSTIC_PNR_AUBRAC]
+      ressources: [DIAGNOSTIC_PNR_AUBRAC, GUIDE_MATRICE_VULNERABILITE]
     }
   }
 };

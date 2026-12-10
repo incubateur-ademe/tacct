@@ -67,6 +67,16 @@ const TAG_META: Record<
     label: 'Exemple de diagnostic',
     className: styles.tagExempleDiagnostic,
     icon: <ExempleDiagnosticIcon />
+  },
+  'support-methodo': {
+    label: 'Support méthodo',
+    className: styles.tagReglementation,
+    icon: <ArticleIcon />
+  },
+  'pour-inspiration': {
+    label: 'Pour inspiration',
+    className: styles.tagReglementation,
+    icon: <ReglementationIcon />
   }
 };
 
