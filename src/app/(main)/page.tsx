@@ -11,9 +11,9 @@ import { TacctBloc } from './(home)/TacctBloc';
 import { TacctoscopeBloc } from './(home)/TacctoscopeBloc';
 import { VerbatimBloc } from './(home)/VerbatimBloc';
 
-const NOTICE_KEY = 'notice-pollution-ozone-fermee';
-const NOTICE_START = new Date('2026-10-29');
-const NOTICE_END = new Date('2026-11-12T23:59:59');
+const NOTICE_KEY = 'notice-foret-sylviculture-fermee';
+const NOTICE_START = new Date('2026-12-14');
+const NOTICE_END = new Date('2026-12-23T23:59:59');
 
 const Home = () => {
   const { css } = useStyles();
@@ -41,22 +41,19 @@ const Home = () => {
             backgroundColor: 'var(--gris-medium)',
             color: 'black'
           })}
-          classes={{ title: css({ fontWeight: 400 }) }}
           isClosable={true}
           onClose={handleCloseNotice}
           title={
+            <>Les thématiques Forêt et Sylviculture sont disponibles&nbsp;!</>
+          }
+          description={
             <>
-              TACCT enrichit ses données sur la <b>pollution à l’ozone</b>&nbsp;:
-              publication de la thématique <b>Air</b>&nbsp;; ajout de
-              l’<b>exposition de vos cultures</b> (thématique Agriculture)&nbsp;;
-              mise à jour des données concernant l’<b>impact sur vos
-              végétaux</b> (Biodiversité). Découvrez également si
-              votre territoire dispose d’un <b>PAT</b> (Agriculture)&nbsp;; 
-              et si l’<b>ambroisie</b>, plante envahissante et allergisante, a 
-              été signalée dans votre département (Santé)&nbsp;
+              Découvrez le taux de boisement de votre territoire, le nombre
+              d’hectares de forêt qui lui appartiennent et la part des emplois
+              liés à la filière bois&nbsp;
               <span aria-hidden="true">⇒</span>{' '}
               <Link href="/recherche-territoire">
-                j’explore les nouvelles données
+                je découvre les nouvelles données
               </Link>
             </>
           }
