@@ -2,6 +2,7 @@
 import { saveThematique } from "@/components/searchbar/fonctions";
 import { BoutonPrimaireClassic } from "@/design-system/base/Boutons";
 import { H2 } from "@/design-system/base/Textes";
+import { useLienInterne } from "@/hooks/useLienInterne";
 import useWindowDimensions from "@/hooks/windowDimensions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePostHog } from "posthog-js/react";
@@ -17,6 +18,7 @@ const PanneauLateral = ({
 }) => {
   const posthog = usePostHog();
   const router = useRouter();
+  const { prefixer } = useLienInterne();
   const searchParams = useSearchParams();
   const code = searchParams.get('code');
   const libelle = searchParams.get('libelle');
@@ -97,8 +99,8 @@ const PanneauLateral = ({
                       thematique: selectedItem
                     })
                     saveThematique(thematique.link);
-                    if (code) router.push(`/donnees?code=${code}&libelle=${libelle}&type=${typeTerritoire}&thematique=${thematique.link}`);
-                    else router.push(`/donnees?libelle=${libelle}&type=${typeTerritoire}&thematique=${thematique.link}`);
+                    if (code) router.push(prefixer(`/donnees?code=${code}&libelle=${libelle}&type=${typeTerritoire}&thematique=${thematique.link}`));
+                    else router.push(prefixer(`/donnees?libelle=${libelle}&type=${typeTerritoire}&thematique=${thematique.link}`));
                   }}
                 />
                 </div>

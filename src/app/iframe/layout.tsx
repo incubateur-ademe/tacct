@@ -5,6 +5,7 @@ import { type Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import { Suspense, type PropsWithChildren } from 'react';
 import { NextAppDirEmotionCacheProvider } from 'tss-react/next/appDir';
+import { CookieBanner } from '../(main)/cookieBanner';
 import '../global.css';
 import { sharedMetadata } from './shared-metadata';
 
@@ -21,6 +22,7 @@ const RootLayoutIframe = ({ children }: PropsWithChildren) => {
       <ClientOnly>
         <main>{children}</main>
       </ClientOnly>
+      <CookieBanner />
     </NextAppDirEmotionCacheProvider>
   );
 };

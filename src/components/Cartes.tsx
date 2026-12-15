@@ -1,8 +1,8 @@
 import LienExterneIcon from "@/assets/icons/external_link_icon.svg";
 import { Body } from "@/design-system/base/Textes";
 import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
 import styles from "./Cartes.module.scss";
+import { LienInterne } from "./utils/LienInterne";
 
 export const CarteHoverLink = ({
   titre,
@@ -48,14 +48,14 @@ export const CarteHoverLink = ({
 
   if (lien) {
     return (
-      <Link
+      <LienInterne
         href={lien}
         target={lienExterne ? "_blank" : "_self"}
         rel={lienExterne ? "noopener noreferrer" : undefined}
         className={styles.carteLink}
       >
         {content}
-      </Link>
+      </LienInterne>
     );
   }
 

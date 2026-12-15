@@ -1,5 +1,5 @@
 import ConnexionIcon from '@/assets/icons/connexion_compte_icon_black.svg';
-import { Button } from "@mui/material";
+import { useLienInterne } from '@/hooks/useLienInterne';
 import Image, { StaticImageData } from "next/image";
 import { useRouter } from "next/navigation";
 import { usePostHog } from 'posthog-js/react';
@@ -38,6 +38,7 @@ export const BoutonPrimaireClassic = ({
 }) => {
   const posthog = usePostHog();
   const router = useRouter();
+  const { resoudre } = useLienInterne();
   const buttonStyle: React.CSSProperties = {
     textTransform: 'none',
     color: disabled ? nuancesGris.dark : "white",
@@ -68,10 +69,11 @@ export const BoutonPrimaireClassic = ({
       );
     }
     if (link && !onClick) {
-      if (rel?.includes('noopener')) {
-        window.open(link, '_blank');
+      const lien = resoudre(link);
+      if (rel?.includes('noopener') || lien.nouvelOnglet) {
+        window.open(lien.href, '_blank');
       } else {
-        router.push(link);
+        router.push(lien.href);
       }
     }
     if (onClick) {
@@ -180,6 +182,7 @@ export const BoutonSecondaireClassic = ({
 }) => {
   const posthog = usePostHog();
   const router = useRouter();
+  const { resoudre } = useLienInterne();
   const fondAuRepos = sansBordure ? 'transparent' : couleurFond ?? 'white';
   const bordureAuRepos = sansBordure
     ? '1px solid transparent'
@@ -214,10 +217,11 @@ export const BoutonSecondaireClassic = ({
       );
     }
     if (link && !onClick) {
-      if (rel?.includes('noopener')) {
-        window.open(link, '_blank');
+      const lien = resoudre(link);
+      if (rel?.includes('noopener') || lien.nouvelOnglet) {
+        window.open(lien.href, '_blank');
       } else {
-        router.push(link);
+        router.push(lien.href);
       }
     }
     if (onClick) {
@@ -312,111 +316,3 @@ export const ConnexionBouton = () => {
     </button>
   );
 };
-
-export const BoutonSecondaire = ({
-  link,
-  text,
-  target,
-  rel,
-  size,
-  disabled = false
-}: {
-  link: string;
-  text: string;
-  size: 'sm' | 'md' | 'lg';
-  target?: string;
-  rel?: string;
-  disabled?: boolean;
-}) => {
-  return (
-    <Button
-      key="0"
-      variant="outlined"
-      href={link}
-      target={target}
-      rel={rel}
-      disabled={disabled}
-      sx={{
-        textTransform: 'none',
-        color: disabled ? `${nuancesGris.dark} !important` : couleursBoutons.primaire[3],
-        backgroundColor: disabled ? nuancesGris.light : "white",
-        borderRadius: '60px',
-        border: disabled ? `1px solid ${nuancesGris.light} !important` : `1px solid ${couleursBoutons.primaire[2]}`,
-        padding: '4px 20px',
-        fontWeight: 500,
-        fontFamily: 'Marianne',
-        fontSize: size === 'sm' ? '0.875rem' : size === 'md' ? '1rem' : '1.125rem',
-        width: 'fit-content',
-        backgroundImage: 'none',
-        '&:hover': {
-          backgroundColor: `${couleursBoutons.primaire[2]} !important`,
-        },
-        '&:focus-visible': {
-          outline: 'none',
-          border: `1px solid ${couleursBoutons.primaire[2]}`,
-          boxShadow: `
-            0 0 0 2px white,
-            0 0 0 4px ${couleursBoutons.primaire[2]}
-          `,
-          backgroundColor: `${couleursBoutons.primaire[2]} !important`
-        }
-      }}
-    >
-      {text}
-    </Button>
-  );
-}
-
-export const BoutonTertiaire = ({
-  link,
-  text,
-  target,
-  rel,
-  size,
-  disabled = false
-}: {
-  link: string;
-  text: string;
-  size: 'sm' | 'md' | 'lg';
-  target?: string;
-  rel?: string;
-  disabled?: boolean;
-}) => {
-  return (
-    <Button
-      key="0"
-      variant="outlined"
-      href={link}
-      target={target}
-      rel={rel}
-      disabled={disabled}
-      sx={{
-        textTransform: 'none',
-        color: disabled ? `${nuancesGris.dark} !important` : couleursBoutons.primaire[3],
-        backgroundColor: disabled ? nuancesGris.light : "white",
-        borderRadius: '60px',
-        border: disabled ? `1px solid ${nuancesGris.light} !important` : `1px solid ${couleursBoutons.primaire[1]}`,
-        padding: '4px 20px',
-        fontWeight: 500,
-        fontFamily: 'Marianne',
-        fontSize: size === 'sm' ? '0.875rem' : size === 'md' ? '1rem' : '1.125rem',
-        width: 'fit-content',
-        backgroundImage: 'none',
-        '&:hover': {
-          backgroundColor: `${couleursBoutons.primaire[2]} !important`,
-        },
-        '&:focus-visible': {
-          outline: 'none',
-          border: `1px solid ${couleursBoutons.primaire[3]}`,
-          boxShadow: `
-            0 0 0 2px white,
-            0 0 0 4px ${couleursBoutons.primaire[3]}
-          `,
-          backgroundColor: `white !important`
-        }
-      }}
-    >
-      {text}
-    </Button>
-  );
-}

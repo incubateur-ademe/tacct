@@ -2,8 +2,8 @@
 
 import { TuileVerticale } from "@/components/Tuile";
 import { TagsIcone } from "@/design-system/base/Tags";
+import { useLienInterne } from "@/hooks/useLienInterne";
 import { FiltresOptions, ToutesRessources } from "@/lib/ressources/toutesRessources";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import styles from "./ressources.module.scss";
 
@@ -14,7 +14,7 @@ export const SliderArticles = ({
   listeArticles: ToutesRessources[],
   sliderRef: React.RefObject<HTMLDivElement | null>;
 }) => {
-  const pathname = usePathname();
+  const { cheminCourant: pathname } = useLienInterne();
   const collectionSlug = pathname.split('/')[2];
   const territoireOptions = FiltresOptions.find(f => f.titre === 'Territoire')?.options || [];
   const [sliderScrollLeft, setSliderScrollLeft] = useState(0);

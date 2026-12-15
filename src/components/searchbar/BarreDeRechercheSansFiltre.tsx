@@ -2,6 +2,7 @@
 
 import { BoutonPrimaireClassic } from '@/design-system/base/Boutons';
 import { couleursPrincipales, nuancesGris } from '@/design-system/couleurs';
+import { useLienInterne } from '@/hooks/useLienInterne';
 import { GetAllTerritoires } from '@/lib/queries/searchBar';
 import Autocomplete from '@mui/material/Autocomplete';
 import { useRouter } from 'next/navigation';
@@ -16,6 +17,7 @@ export const BarreDeRechercheSansFiltre = ({
   page?: string;
 } = {}) => {
   const router = useRouter();
+  const { prefixer } = useLienInterne();
   const [inputValue, setInputValue] = useState('');
   const [options, setOptions] = useState<SearchInputOptionsSansFiltre[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -57,7 +59,8 @@ export const BarreDeRechercheSansFiltre = ({
       searchLibelle: selectedTerritoire.searchLibelle,
       typeTerritoire: selectedTerritoire.territoireType,
       router,
-      page
+      page,
+      prefixer
     });
   };
 

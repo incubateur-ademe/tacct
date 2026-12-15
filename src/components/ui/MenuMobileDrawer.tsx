@@ -4,11 +4,12 @@ import { sommaireImpacts, sommaireThematiques } from '@/app/(main)/(parcours)/th
 import retourIcon from '@/assets/icons/retour_icon_black.svg';
 import { Body, H2, SousTitre2 } from '@/design-system/base/Textes';
 import { handleRedirection, handleRedirectionThematique } from '@/hooks/Redirections';
+import { useLienInterne } from '@/hooks/useLienInterne';
 import { GetStationsSki } from '@/lib/queries/databases/tourisme';
 import { GetErosionCotiere } from '@/lib/queries/postgis/cartographie';
 import { remplacerAncreSansNavigationNext } from '@/lib/utils/browser';
 import Image from 'next/image';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { usePostHog } from 'posthog-js/react';
 import { useEffect, useRef, useState } from 'react';
 import styles from '../components.module.scss';
@@ -16,7 +17,7 @@ import styles from '../components.module.scss';
 export const MenuMobileDrawer = () => {
   const searchParams = useSearchParams();
   const posthog = usePostHog();
-  const params = usePathname();
+  const { cheminCourant: params, prefixer } = useLienInterne();
   const code = searchParams.get('code')!;
   const libelle = searchParams.get('libelle')!;
   const type = searchParams.get('type')!;
@@ -41,12 +42,12 @@ export const MenuMobileDrawer = () => {
     }))
     .filter((section) => section.sousCategories.length > 0);
 
-  const redirectionRetour = handleRedirection({
+  const redirectionRetour = prefixer(handleRedirection({
     searchCode: code || '',
     searchLibelle: libelle || '',
     typeTerritoire: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
     page: 'thematiques'
-  });
+  }));
 
   useEffect(() => {
     void (async () => {
@@ -130,11 +131,11 @@ export const MenuMobileDrawer = () => {
 
   const handleItemClickEtape1 = (item: string) => {
     if (params !== '/donnees') {
-      window.location.href = handleRedirectionThematique({
+      window.location.href = prefixer(handleRedirectionThematique({
         code, libelle,
         type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'donnees', thematique, anchor: item ? toAnchorId(item) : ''
-      });
+      }));
     } else {
       setActiveAnchorEtape2('');
       scrollToAnchor(toAnchorId(item));
@@ -146,11 +147,11 @@ export const MenuMobileDrawer = () => {
   const handleItemClickEtape2 = (item: { id: string; titre: string }) => {
     if (params !== '/impacts') {
       posthog.capture('clic_diagnostic_impact_menu', { thematique });
-      window.location.href = handleRedirectionThematique({
+      window.location.href = prefixer(handleRedirectionThematique({
         code, libelle,
         type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'impacts', thematique, anchor: item ? item.id : ''
-      });
+      }));
     } else {
       setActiveAnchorEtape1('');
       scrollToAnchor(item.id);

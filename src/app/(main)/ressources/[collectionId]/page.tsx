@@ -1,8 +1,8 @@
 import { ScrollToTop } from "@/components/interactions/ScrollToTop";
+import { FilAriane } from "@/components/ui/FilAriane";
 import { NewContainer } from "@/design-system/layout";
 import { getFaqItems } from "@/lib/queries/notion/notion";
 import { collectionsCartes } from "@/lib/ressources/cartes";
-import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { sharedMetadata } from "../../shared-metadata";
@@ -52,20 +52,20 @@ export async function generateMetadata({ params }: { params: Promise<{ collectio
 const Collections = async ({ params }: { params: Promise<{ collectionId: string }> }) => {
   const { collectionId } = await params;
   const collection = CollectionsData.find(c => c.slug === collectionId);
-  const allFaqItems = await getFaqItems();
-  const faqItems = allFaqItems.filter(item =>
-    item.collections.includes(collection!.titre)
-  );
   if (!collection) {
     redirect('/ressources');
   }
+  const allFaqItems = await getFaqItems();
+  const faqItems = allFaqItems.filter(item =>
+    item.collections.includes(collection.titre)
+  );
 
   return (
     <>
       <ScrollToTop />
       <NewContainer size="xl" style={{ padding: 0 }}>
         <div className={styles.breadcrumbWrapper}>
-          <Breadcrumb
+          <FilAriane
             currentPageLabel={collection?.titre}
             homeLinkProps={{ href: '/' }}
             segments={[{ label: 'Boîte à outils', linkProps: { href: '/ressources' } }]}

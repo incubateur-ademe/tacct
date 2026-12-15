@@ -1,12 +1,12 @@
 import { Block } from "@/app/(main)/types";
 import { ScrollToTop } from "@/components/interactions/ScrollToTop";
+import { FilAriane } from "@/components/ui/FilAriane";
 import { ClientOnly } from "@/components/utils/ClientOnly";
 import { NewContainer } from "@/design-system/layout";
 import { getBlocks, getPageBySlug } from "@/lib/queries/notion/notion";
 import { groupAndRenderBlocks } from "@/lib/ressources/bulletListContent";
 import { toutesLesRessources } from "@/lib/ressources/toutesRessources";
 import { normalizeText } from "@/lib/utils/reusableFunctions/NormalizeTexts";
-import Breadcrumb from "@codegouvfr/react-dsfr/Breadcrumb";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CollectionsData } from "../collectionsData";
@@ -83,7 +83,7 @@ const ArticleRessourcePage = async ({ params }: ArticlePageProps) => {
       <NewContainer size="xl" style={{ paddingTop: 0 }}>
         <div className={styles.breadcrumbWrapper}>
           <ClientOnly>
-            <Breadcrumb
+            <FilAriane
               currentPageLabel={pageTitle}
               homeLinkProps={{ href: '/' }}
               segments={[

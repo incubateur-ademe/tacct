@@ -6,6 +6,7 @@ import FlagIcon from '@/assets/icons/flag_icon_orange.png';
 import message3Icone from '@/assets/icons/message_3_icon_black.png';
 import ShareIcon from '@/assets/icons/share_icon_white.svg';
 import { TuileHorizontale, TuileVerticale } from '@/components/Tuile';
+import { LienInterne } from '@/components/utils/LienInterne';
 import { CustomAccordion } from '@/design-system/base/Accordion';
 import { BoutonPrimaireClassic } from '@/design-system/base/Boutons';
 import { TagsIcone } from '@/design-system/base/Tags';
@@ -288,7 +289,7 @@ export const CollectionComponent = ({
                       ))}
                   </ul>
                   <div className="flex">
-                    <Link
+                    <LienInterne
                       href="/ressources/faq"
                       className={styles.questionsThemes}
                     >
@@ -297,7 +298,7 @@ export const CollectionComponent = ({
                         className={`fr-icon-arrow-right-line ${styles.arrow}`}
                         aria-hidden="true"
                       ></span>
-                    </Link>
+                    </LienInterne>
                   </div>
                 </NewContainer>
               )}
@@ -347,13 +348,13 @@ export const CollectionComponent = ({
                   Si ces ressources vous ont été utiles, vous pouvez dès
                   maintenant commencer votre diagnostic de vulnérabilité !
                 </Body>
-                <Link href="/recherche-territoire" className={styles.bouton}>
+                <LienInterne href="/recherche-territoire" className={styles.bouton}>
                   Explorer les données
                   <span
                     className={`fr-icon-arrow-right-line ${styles.arrow}`}
                     aria-hidden="true"
                   ></span>
-                </Link>
+                </LienInterne>
               </div>
             </div>
           </div>

@@ -1,16 +1,16 @@
 'use client';
 
+import { LienInterne } from '@/components/utils/LienInterne';
 import { Body, H2 } from '@/design-system/base/Textes';
 import { NewContainer } from '@/design-system/layout';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useLienInterne } from '@/hooks/useLienInterne';
 import { useRef } from 'react';
 import { SliderArticles } from '../../sliderArticles';
 import { CollectionsData } from '../collectionsData';
 import styles from './articles.module.scss';
 
 export const ArticlesMemeCollection = () => {
-  const pathname = usePathname();
+  const { cheminCourant: pathname } = useLienInterne();
   const collectionSlug = pathname.split('/')[2];
   const collection = CollectionsData.find(
     (c) => c.slug === collectionSlug
@@ -36,11 +36,11 @@ export const ArticlesMemeCollection = () => {
                 </H2>
                 <Body style={{ color: "#3D3D3D" }}>
                   Les autres ressources de la collection "
-                  <Link
+                  <LienInterne
                     href={`/ressources/${collectionSlug}`}
                     onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
                     {collection}
-                  </Link>"
+                  </LienInterne>"
                 </Body>
               </div>
               <SliderArticles
@@ -56,7 +56,7 @@ export const ArticlesMemeCollection = () => {
 };
 
 export const ArticlesMemeCollectionResponsive = () => {
-  const pathname = usePathname();
+  const { cheminCourant: pathname } = useLienInterne();
   const collectionSlug = pathname.split('/')[2];
   const articleSlug = pathname.split('/')[3];
   const sliderRef = useRef<HTMLDivElement>(null);

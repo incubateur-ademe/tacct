@@ -5,11 +5,13 @@ import { getLastTerritory } from "@/components/searchbar/fonctions";
 import { Loader } from "@/components/ui/loader";
 import { Body, H1 } from "@/design-system/base/Textes";
 import { NewContainer } from "@/design-system/layout";
+import { useLienInterne } from "@/hooks/useLienInterne";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const RechercherSonTerritoire = () => {
   const router = useRouter();
+  const { prefixer } = useLienInterne();
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
@@ -18,11 +20,11 @@ const RechercherSonTerritoire = () => {
       const url = lastTerritory.thematique
         ? `/donnees?code=${lastTerritory.code}&libelle=${lastTerritory.libelle}&type=${lastTerritory.type}&thematique=${lastTerritory.thematique}`
         : `/thematiques?code=${lastTerritory.code}&libelle=${lastTerritory.libelle}&type=${lastTerritory.type}`;
-      router.replace(url);
+      router.replace(prefixer(url));
     } else {
       setIsChecking(false);
     }
-  }, [router]);
+  }, [router, prefixer]);
 
   if (isChecking) {
     return <div style={{ display: "flex", justifyContent: "center" }}><Loader /></div>;
@@ -46,7 +48,7 @@ const RechercherSonTerritoire = () => {
             size="lg"
             style={{ textAlign: 'center', color: '#666666' }}
           >
-            Saisir une commune, un EPCI/EPT, un PNR, un PETR, un POLEM ou un département
+            Commune, EPCI/EPT, PNR, PETR, POLEM ou département
           </Body>
           <div style={{ marginTop: '2.5rem' }}>
             <BarreDeRechercheSansFiltre />

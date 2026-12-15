@@ -13,7 +13,7 @@ import {
   GetCommunesCoordinates
 } from '@/lib/queries/postgis/cartographie';
 import Image from 'next/image';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useLayoutEffect, useState } from 'react';
 import { sommaireThematiques } from '../../../thematiques/constantes/textesThematiques';
 import styles from '../../explorerDonnees.module.scss';
@@ -38,7 +38,6 @@ const DonneesConfortThermique = ({
   tableCommune: TableCommuneModel[];
 }) => {
   const searchParams = useSearchParams();
-  const params = usePathname();
   const thematique = searchParams.get('thematique') as 'Confort thermique';
   const code = searchParams.get('code')!;
   const libelle = searchParams.get('libelle')!;
@@ -262,7 +261,7 @@ const DonneesConfortThermique = ({
               code: code,
               libelle: libelle,
               type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
-              page: params === '/iframe/donnees' ? 'iframe/impacts' : 'impacts',
+              page: 'impacts',
               thematique: 'Confort thermique',
               anchor: ''
             })}

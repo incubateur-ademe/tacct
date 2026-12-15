@@ -12,7 +12,7 @@ import { GetAgricultureBio, GetAOT40 } from "@/lib/queries/databases/biodiversit
 import { GetTablecommune } from "@/lib/queries/databases/tableCommune";
 import { GetCommunesContours, GetCommunesCoordinates } from "@/lib/queries/postgis/cartographie";
 import Image from "next/image";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 import { sommaireThematiques } from "../../../thematiques/constantes/textesThematiques";
 import styles from '../../explorerDonnees.module.scss';
@@ -42,7 +42,6 @@ export const DonneesAgriculture = ({
   tableCommune
 }: Props) => {
   const searchParams = useSearchParams();
-  const params = usePathname();
   const thematique = searchParams.get('thematique') as "Agriculture";
   const libelle = searchParams.get('libelle')!;
   const type = searchParams.get('type')!;
@@ -287,7 +286,7 @@ export const DonneesAgriculture = ({
                 code: code,
                 libelle: libelle,
                 type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
-                page: params === "/iframe/donnees" ? "iframe/impacts" : 'impacts',
+                page: 'impacts',
                 thematique: "Agriculture",
                 anchor: ""
               })}

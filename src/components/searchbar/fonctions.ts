@@ -76,13 +76,15 @@ export const handleRechercheRedirection = ({
   searchLibelle,
   typeTerritoire,
   router,
-  page
+  page,
+  prefixer = (lien: string) => lien
 }: {
   searchCode: string;
   searchLibelle: string;
   typeTerritoire: TerritoireType;
   router: ReturnType<typeof useRouter>;
   page: string;
+  prefixer?: (lien: string) => string;
 }) => {
   // Stocker le territoire sélectionné dans le sessionStorage
   if (typeof window !== 'undefined') {
@@ -101,13 +103,13 @@ export const handleRechercheRedirection = ({
   }
 
   if (typeTerritoire === 'epci' && eptRegex.test(searchLibelle)) {
-    router.replace(`/${page}?code=200054781&libelle=${searchLibelle}&type=ept`);
+    router.replace(prefixer(`/${page}?code=200054781&libelle=${searchLibelle}&type=ept`));
   } else if (searchCode.length !== 0) {
     router.replace(
-      `/${page}?code=${searchCode}&libelle=${searchLibelle}&type=${typeTerritoire}`
+      prefixer(`/${page}?code=${searchCode}&libelle=${searchLibelle}&type=${typeTerritoire}`)
     );
   } else if (searchLibelle.length !== 0) {
-    router.replace(`/${page}?libelle=${searchLibelle}&type=${typeTerritoire}`);
+    router.replace(prefixer(`/${page}?libelle=${searchLibelle}&type=${typeTerritoire}`));
   }
 };
 

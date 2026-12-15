@@ -4,6 +4,7 @@ import ChatChercheur from '@/assets/images/chat_sherlock.png';
 import { BoutonPrimaireClassic } from '@/design-system/base/Boutons';
 import { Body, H2 } from "@/design-system/base/Textes";
 import { handleRedirection } from '@/hooks/Redirections';
+import { useLienInterne } from '@/hooks/useLienInterne';
 import Image, { StaticImageData } from "next/image";
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -37,6 +38,7 @@ export const AnalyseSensibilite = ({
   isMap: boolean,
 }) => {
   const searchParams = useSearchParams();
+  const { prefixer } = useLienInterne();
   const code = searchParams.get('code')!;
   const libelle = searchParams.get('libelle')!;
   const type = searchParams.get('type')!;
@@ -49,7 +51,7 @@ export const AnalyseSensibilite = ({
       typeTerritoire: type as 'epci' | 'commune' | 'petr' | 'polem' | 'pnr' | 'departement' | 'ept',
       page: 'thematiques',
     });
-    window.open(url, '_blank');
+    window.open(prefixer(url), '_blank');
   };
 
   return (

@@ -6,9 +6,9 @@ import LienExterneIcon from "@/assets/icons/external_link_icon.svg";
 import useWindowDimensions from "@/hooks/windowDimensions";
 import { MinuteToHours } from "@/lib/utils/reusableFunctions/MinuteToHours";
 import Image, { StaticImageData } from "next/image";
-import Link from "next/link";
 import React from "react";
 import styles from "./Tuile.module.scss";
+import { LienInterne } from "./utils/LienInterne";
 
 interface Props {
   titre: string;
@@ -105,14 +105,14 @@ export const TuileVerticale = ({
 
   if (lien) {
     return (
-      <Link
+      <LienInterne
         href={lien}
         target={lienExterne ? "_blank" : "_self"}
         rel={lienExterne ? "noopener noreferrer" : undefined}
         className={styles.tuileLink}
       >
         {content}
-      </Link>
+      </LienInterne>
     );
   }
 
@@ -169,14 +169,14 @@ export const TuileHorizontale = ({
 
   if (lien) {
     return (
-      <Link
+      <LienInterne
         href={lien}
         target={lienExterne ? "_blank" : "_self"}
         rel={lienExterne ? "noopener noreferrer" : undefined}
         className={styles.tuileLink}
       >
         {content}
-      </Link>
+      </LienInterne>
     );
   }
 
@@ -249,13 +249,13 @@ export const TuileHorizontaleCollection = ({
 
   if (lien) {
     return (
-      <Link
+      <LienInterne
         href={lien}
         target={"_self"}
         className={styles.tuileLinkCollection}
       >
         {content}
-      </Link>
+      </LienInterne>
     );
   }
 

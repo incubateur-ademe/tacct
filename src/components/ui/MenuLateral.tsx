@@ -6,11 +6,12 @@ import DoubleChevronIcon from '@/assets/icons/double_chevron_icon_black.svg';
 import retourIcon from '@/assets/icons/retour_icon_black.svg';
 import { Body, H2, SousTitre2 } from '@/design-system/base/Textes';
 import { handleRedirection, handleRedirectionThematique } from '@/hooks/Redirections';
+import { useLienInterne } from '@/hooks/useLienInterne';
 import { GetStationsSki } from '@/lib/queries/databases/tourisme';
 import { GetErosionCotiere } from '@/lib/queries/postgis/cartographie';
 import { remplacerAncreSansNavigationNext } from '@/lib/utils/browser';
 import Image from 'next/image';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { usePostHog } from 'posthog-js/react';
 import { useEffect, useRef, useState } from 'react';
 import styles from '../components.module.scss';
@@ -18,12 +19,12 @@ import styles from '../components.module.scss';
 export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: boolean; onToggleCollapse: (collapsed: boolean) => void }) => {
   const searchParams = useSearchParams();
   const posthog = usePostHog();
-  const params = usePathname();
+  const { cheminCourant: params, prefixer, dansIframe } = useLienInterne();
   const code = searchParams.get('code')!;
   const libelle = searchParams.get('libelle')!;
   const type = searchParams.get('type')!;
   const thematique = searchParams.get('thematique') as "Confort thermique" | "Gestion des risques" | "Aménagement" | "Eau" | "Biodiversité" | "Agriculture";
-  const [topPosition, setTopPosition] = useState<number>(190);
+  const [topPosition, setTopPosition] = useState<number>(dansIframe ? 0 : 190);
   const [navigationHeight, setNavigationHeight] = useState<number>(0);
   const [openEtape1, setOpenEtape1] = useState<boolean>(params === "/donnees" ? true : false);
   const [openEtape2, setOpenEtape2] = useState<boolean>(params === "/impacts" ? true : false);
@@ -43,12 +44,12 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
     }))
     .filter((section) => section.sousCategories.length > 0);
 
-  const redirectionRetour = handleRedirection({
+  const redirectionRetour = prefixer(handleRedirection({
     searchCode: code || '',
     searchLibelle: libelle || '',
     typeTerritoire: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
     page: 'thematiques'
-  });
+  }));
 
   useEffect(() => {
     if (window.location.hash) {
@@ -88,8 +89,8 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
     if (ongletsMenuEtape1 === undefined) return;
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const headerHeight = 190;
-      const footerHeight = 330;
+      const headerHeight = dansIframe ? 0 : 190;
+      const footerHeight = dansIframe ? 0 : 330;
       const documentHeight = document.documentElement.scrollHeight;
       const windowHeight = window.innerHeight;
       let newTopPosition = Math.max(0, headerHeight - scrollY);
@@ -163,14 +164,14 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
 
   const handleItemClickEtape1 = (item: string) => {
     if (params !== "/donnees") {
-      window.location.href = handleRedirectionThematique({
+      window.location.href = prefixer(handleRedirectionThematique({
         code: code || '',
         libelle: libelle || '',
         type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'donnees',
         thematique: thematique,
         anchor: item ? toAnchorId(item) : ""
-      });
+      }));
       return;
     }
     setUrlAnchor(item);
@@ -184,14 +185,14 @@ export const MenuLateral = ({ isCollapsed, onToggleCollapse }: { isCollapsed: bo
         thematique: thematique
       });
 
-      window.location.href = handleRedirectionThematique({
+      window.location.href = prefixer(handleRedirectionThematique({
         code: code || '',
         libelle: libelle || '',
         type: type as 'epci' | 'commune' | 'pnr' | 'petr' | 'polem' | 'departement',
         page: 'impacts',
         thematique: thematique,
         anchor: item ? item.id : ""
-      });
+      }));
       return;
     }
     setUrlAnchor(item.id);

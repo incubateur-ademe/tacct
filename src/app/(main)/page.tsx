@@ -1,7 +1,7 @@
 'use client';
 
+import { LienInterne } from '@/components/utils/LienInterne';
 import Notice from '@codegouvfr/react-dsfr/Notice';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useStyles } from 'tss-react/dsfr';
 import { DemarcheBloc } from './(home)/DemarcheBloc';
@@ -52,9 +52,9 @@ const Home = () => {
               végétaux</b> (thématique Biodiversité). Découvrez également si
               votre territoire dispose d’un <b>projet alimentaire
               territorial</b> (Agriculture) <span aria-hidden="true">⇒</span>{' '}
-              <Link href="/recherche-territoire">
+              <LienInterne href="/recherche-territoire">
                 j’explore les nouvelles données
-              </Link>
+              </LienInterne>
             </>
           }
         />
