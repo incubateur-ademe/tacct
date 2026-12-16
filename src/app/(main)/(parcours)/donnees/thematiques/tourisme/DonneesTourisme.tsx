@@ -152,9 +152,11 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
       </section>
 
       {/* Sources */}
-      {data.stationsSki.length > 0 && (
-        <SourcesSection tag="h2" thematique="tourisme" />
-      )}
+      <SourcesSection
+        tag="h2"
+        thematique="tourisme"
+        numeros={data.stationsSki.length > 0 ? [1, 2] : [1]}
+      />
     </div>
   );
 };

@@ -34,9 +34,11 @@ export const ScrollToSourceTag = ({
 
 export const SourcesSection = ({
   tag,
-  thematique
+  thematique,
+  numeros
 }: {
   tag: string;
+  numeros?: number[];
   thematique:
   | 'confortThermique'
   | 'agriculture'
@@ -90,7 +92,9 @@ export const SourcesSection = ({
             Sources des données
           </H4>
         ) : null}
-        {sourcesEtudes[thematique].map((source) => (
+        {sourcesEtudes[thematique]
+          .filter((source) => !numeros || numeros.includes(source.numero))
+          .map((source) => (
           <Body
             key={source.numero}
             size="sm"

@@ -179,6 +179,12 @@ export const sourcesEtudes = {
   tourisme: [
     {
       numero: 1,
+      url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/FV_Cahier_Axe2_Trait_cote.pdf',
+      texte:
+        'Ministère de la Transition écologique, Fonds vert – Cahier d’accompagnement, axe 2 : recul du trait de côte, avril 2026'
+    },
+    {
+      numero: 2,
       url: 'https://www.ccomptes.fr/sites/default/files/2024-02/20240206-Stations-de-montagne-face-au-changement-climatique.pdf',
       texte:
         'Cour des comptes, Les stations de montagne face au changement climatique, février 2024'

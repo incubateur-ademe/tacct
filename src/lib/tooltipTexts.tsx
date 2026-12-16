@@ -840,10 +840,16 @@ export const stationsSkiTooltipText = (
   </Body>
 );
 
+// Sources du texte :
+// « les campings de plus de 10 emplacements […] qu’ils soient classés (de 1 à 5 étoiles) ou non » : Insee, Nombre et capacité des campings au 1er janvier 2026 (tableau TOU T2), rubrique « Champ », https://www.insee.fr/fr/statistiques/8735173?geo=FE-1 — « les campings de plus de 10 emplacements, classés ou pas » ; notebook nombre_campings : toutes catégories (UNIT_LOC_RANKING = _T)
+// « au 1er janvier 2026 » : Insee, DS_TOUR_CAP 2026, onglet Métadonnées — « Nombre et capacité des hébergements touristiques au 1er janvier 2026 »
+// « Les campings d’outre-mer ne sont pas recensés » : Insee, documentation de l’enquête de fréquentation, https://www.insee.fr/fr/metadonnees/source/operation/s2287/coherence-comparabilite — « La fréquentation des campings n’est pas enquêtée dans les Doms »
+// Point de vigilance : la documentation de l’enquête écrit « au moins 10 emplacements » ; le texte suit la rubrique « Champ » du fichier utilisé.
 export const nombreCampingsTooltipText = (
   <Body weight="bold" size="sm">
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
+    Le chiffre compte les campings de plus de 10 emplacements au 1er janvier
+    2026, qu’ils soient classés (de 1 à 5 étoiles) ou non. Les campings
+    d’outre-mer ne sont pas recensés.
   </Body>
 );
 

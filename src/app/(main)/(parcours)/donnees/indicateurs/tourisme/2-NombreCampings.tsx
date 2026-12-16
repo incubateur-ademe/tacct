@@ -61,6 +61,7 @@ export const NombreCampings = ({
   const nombreCampings = territoire.length
     ? territoire.reduce((acc, c) => acc + (c.nombre_campings ?? 0), 0)
     : null;
+  const communesAvecCamping = territoire.filter((c) => (c.nombre_campings ?? 0) > 0).length;
 
   const carte = useMemo<CarteParCommune | null>(() => {
     if (!coordonneesCommunes) return null;
@@ -103,7 +104,12 @@ export const NombreCampings = ({
             />
           )}
           <div className={styles.text}>
-            <NombreCampingsDynamicText />
+            <NombreCampingsDynamicText
+              nombreCampings={nombreCampings}
+              communesAvecCamping={communesAvecCamping}
+              nombreCommunes={territoire.length}
+              type={type}
+            />
             <CustomTooltipNouveauParcours
               title={nombreCampingsTooltipText}
               texte="D'où vient ce chiffre ?"

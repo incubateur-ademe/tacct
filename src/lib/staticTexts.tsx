@@ -586,7 +586,7 @@ export const FeuxForetText = () => (
       aquatique, aggravation d'autres aléas (érosion, glissements, inondations)
       et émissions massives de CO₂ qui alimentent le cercle vicieux du
       dérèglement climatique. Un territoire peut aussi être touché sans que
-      ses propres forêts brûlent : un incendie proche coupe des routes,
+      ses propres forêts brûlent : un incendie proche coupe des routes,
       détruit des équipements et oblige à évacuer des habitants, ce qui pèse
       sur l’activité des communes voisines.
     </Body>
@@ -1380,7 +1380,7 @@ export const EmploisSylvicultureText = () => (
 // « Toutes les stations en ressentiront les effets d’ici 2050, mais pas au même degré […] remontées mécaniques » : Cour des comptes, p. 8 — « Inégalement vulnérables en fonction de leur exposition au risque climatique, du poids de l’activité économique et de la surface financière de l’autorité organisatrice, toutes les stations seront plus ou moins touchées à horizon de 2050 » ; p. 16, note 9 — « L’autorité organisatrice est la collectivité territoriale compétente pour organiser le service public »
 // « La taille de la station, établie d’après la capacité de ses remontées mécaniques et étroitement liée à l’offre d’hébergement touristique » : Cour des comptes, p. 20 — « sur la base de la capacité de leurs remontées mécaniques, calculée par l’intensité du moment de puissance » ; p. 31, note 35 — « Le coefficient de corrélation entre l’offre d’hébergement et le moment puissance pour les 217 stations testées est de 0,83 »
 // « Un parc récent traduit une station qui renouvelle ses appareils, voire étend son domaine ; un parc ancien annonce des remplacements prochains, à moins que la station n’ait cessé de renouveler son parc » : INRAE (LESSEM), courriel du 06/11/2026 — « Age jeune (0-20) : récente ou en constante évolution, ou en agrandissement » ; « Age ancien (30-40) : peu ou plus de renouvellement, ni d’ajout »
-// « chaque remplacement engage la collectivité sur une quinzaine d’années, le temps de l’amortir : décidé sans tenir compte de l’enneigement attendu sur cette période, il risque de lui laisser la charge d’un équipement non amorti » : Cour des comptes, p. 52 — « la plupart des équipements de remontées mécaniques doivent être amortis sur des durées évaluées à 15 ans en moyenne par la Cour […] Il est donc essentiel que les collectivités n’engagent aujourd’hui que les investissements compatibles avec les perspectives du changement climatique. […] À défaut, les investissements non amortis constitueront une charge future pour la collectivité » ; le lien [1] renvoie à la source n° 1 de la thématique tourisme dans src/lib/sources.ts
+// « chaque remplacement engage la collectivité sur une quinzaine d’années, le temps de l’amortir : décidé sans tenir compte de l’enneigement attendu sur cette période, il risque de lui laisser la charge d’un équipement non amorti » : Cour des comptes, p. 52 — « la plupart des équipements de remontées mécaniques doivent être amortis sur des durées évaluées à 15 ans en moyenne par la Cour […] Il est donc essentiel que les collectivités n’engagent aujourd’hui que les investissements compatibles avec les perspectives du changement climatique. […] À défaut, les investissements non amortis constitueront une charge future pour la collectivité » ; le lien [2] renvoie à la source n° 2 de la thématique tourisme dans src/lib/sources.ts
 export const StationsSkiText = () => (
   <>
     <Body size="sm">
@@ -1404,7 +1404,7 @@ export const StationsSkiText = () => (
       ancien annonce des remplacements prochains, à moins que la station n’ait
       cessé de renouveler son parc. Or chaque remplacement engage la
       collectivité sur une quinzaine d’années, le temps de l’amortir :{' '}
-      <ScrollToSourceTag sourceNumero={1}>
+      <ScrollToSourceTag sourceNumero={2}>
         décidé sans tenir compte de l’enneigement attendu sur cette période, il
         risque de lui laisser la charge d’un équipement non amorti
       </ScrollToSourceTag>
@@ -1413,18 +1413,45 @@ export const StationsSkiText = () => (
   </>
 );
 
+// Sources du texte :
+// « la première forme d’hébergement touristique marchand en France » : DGPR et FNHPA, La sécurité des terrains de camping, mars 2023, p. 7, https://www.ecologie.gouv.fr/sites/default/files/documents/LBV%2016-03-%20V4-Campings(1)_0.pdf — « première forme d’hébergement touristique marchand en France avec près de 7 700 terrains et 876 800 emplacements »
+// « Ils s’installent de préférence au bord de la mer ou des rivières, en forêt ou en montagne. Ces espaces sont plus exposés que d’autres aux inondations, aux feux de forêt ou aux chutes de blocs » : IGA, Rapport d’activité 2008, p. 39, https://www.vie-publique.fr/files/rapport/pdf/094000500.pdf — « recherche les bords de l’eau, mer ou rivières, les espaces boisés, sur le littoral, en montagne, espaces plus que d’autres soumis aux risques naturels (inondations, feux de forêt, chutes de blocs…) »
+// « ce qui peut menacer la sécurité des occupants » : DGPR, Guide méthodologique PPRi par débordement de cours d’eau, septembre 2024, § 5.2.2.3.1, p. 111, https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%20m%C3%A9thodologique%20-%20PPRI%20par%20d%C3%A9bordement%20de%20cours%20d'eau%20-%20version%202024.pdf — « Ces établissements sont en effet très vulnérables et la sécurité des personnes et des biens peut y être menacée, même pour des niveaux faibles d’aléa d’inondation »
+// « la population présente dans les campings atteint souvent plusieurs fois son niveau habituel » : DGPR et FNHPA 2023, p. 7 — « il présente une forte concentration de population, sur des communes qui, pendant la saison touristique, multiplient souvent plusieurs fois leur population habituelle »
+// « une partie de son économie touristique » : Fonds vert, cahier d’accompagnement axe 2, avril 2026, § 2.1.7, p. 17, https://www.ecologie.gouv.fr/sites/default/files/documents/FV_Cahier_Axe2_Trait_cote.pdf — « elle constitue la clef de voûte de l’économie touristique de certains littoraux »
+// « le préfet délimite dans chaque département les zones où les campings sont exposés à un risque naturel ou technologique » : DGPR et FNHPA 2023, p. 15 — « prévenir le ou les risques, le préfet doit délimiter par arrêté les zones spécifiques aux terrains de camping soumises à un risque naturel ou technologique »
+// « le maire peut à tout moment imposer à un camping des travaux et des dispositifs d’information, d’alerte et d’évacuation » : code de l’urbanisme, art. L. 443-2 — « la réalisation de travaux et la mise en place de dispositifs permettant d’assurer l’information, l’alerte et l’évacuation des occupants peuvent à tout moment être prescrites par l’autorité compétente pour délivrer le permis d’aménager les terrains de camping » ; Guide PPRi 2024, p. 112 — « relève de la compétence du préfet, ou du maire lorsqu’il existe un plan local d’urbanisme »
+// « limiter les périodes d’ouverture des campings existants […] interdire le camping dans les zones les plus dangereuses » : Guide PPRi 2024, p. 112 — « Les PPRi peuvent ainsi réglementer les périodes d’ouverture et de fermeture des campings. Dans les zones les plus dangereuses […] le PPRi peut interdire la pratique du camping pendant tout ou partie de l’année »
+// « L’État recommande qu’ils interdisent tout nouveau camping en zone inondable » : Guide PPRi 2024, p. 111 — « Il est recommandé d’interdire les projets de nouveaux campings en zone inondable, quel que soit le niveau d’aléa »
+// « le Fonds vert finance à titre expérimental l’adaptation, voire le déplacement, des campings menacés par le recul du trait de côte » : Fonds vert axe 2, § 2.1.7, p. 17 — « enclencher l’adaptation voire la relocalisation des infrastructures menacées à court et moyen terme par l’érosion du littoral » ; « soutien, à titre expérimental » ; le lien [1] renvoie à la source n° 1 de la thématique tourisme dans src/lib/sources.ts
+// Points de vigilance :
+// « le maire » : le préfet en l’absence de plan local d’urbanisme (Guide PPRi 2024, p. 112).
+// Aucune source ne compare la vulnérabilité des campings à celle des hôtels, ni leur sensibilité au retrait-gonflement des argiles ou à la chaleur.
 export const NombreCampingsText = () => (
   <>
     <Body size="sm">
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-      commodo consequat.
+      Les campings sont la première forme d’hébergement touristique marchand
+      en France. Ils s’installent de préférence au bord de la mer ou des
+      rivières, en forêt ou en montagne. Ces espaces sont plus exposés que
+      d’autres aux inondations, aux feux de forêt ou aux chutes de blocs, ce
+      qui peut menacer la sécurité des occupants. Or, pendant la saison
+      touristique, la population présente dans les campings atteint souvent
+      plusieurs fois son niveau habituel. Pour un territoire, des campings
+      situés dans des espaces exposés engagent donc à la fois la sécurité de
+      ses vacanciers et une partie de son économie touristique.
     </Body>
     <Body size="sm" style={{ marginTop: '1rem' }}>
-      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-      dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-      proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      Pour prévenir ces risques, le préfet délimite dans chaque département les
+      zones où les campings sont exposés à un risque naturel ou technologique.
+      Dans ces zones, le maire peut à tout moment imposer à un camping des
+      travaux et des dispositifs d’information, d’alerte et d’évacuation. Les
+      plans de prévention des risques d’inondation peuvent limiter les
+      périodes d’ouverture des campings existants. Ils peuvent aussi interdire
+      le camping dans les zones les plus dangereuses. L’État recommande qu’ils
+      interdisent tout nouveau camping en zone inondable. Sur le littoral,
+      le <ScrollToSourceTag sourceNumero={1}>Fonds vert finance</ScrollToSourceTag>{' '}
+      à titre expérimental l’adaptation, voire le déplacement, des campings
+      menacés par le recul du trait de côte.
     </Body>
   </>
 );

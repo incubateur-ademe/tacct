@@ -46,12 +46,58 @@ export const StationsSkiDynamicText = ({
   );
 };
 
-export const NombreCampingsDynamicText = () => (
-  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua.
-  </Body>
-);
+// Sources du texte (databases_v2.table_commune, colonne nombre_campings : Insee, Capacité des communes en hébergement touristique, DS_TOUR_CAP 2026) :
+// « accueille […] camping(s) » / « compte […] campings » : somme de nombre_campings des communes du territoire, arrondissements municipaux exclus aux échelles agrégées
+// « répartis dans […] de ses […] communes » : nombre de communes du territoire avec nombre_campings > 0, rapporté au nombre de communes renseignées
+// « La carte présente ceux des autres communes de votre EPCI » : à l'échelle de la commune, GetTablecommune renvoie toutes les communes de l'EPCI (src/lib/queries/databases/tableCommune.ts)
+// « ne sont pas recensés par l'Insee » : Insee, documentation de l'enquête de fréquentation, https://www.insee.fr/fr/metadonnees/source/operation/s2287/coherence-comparabilite — « La fréquentation des campings n'est pas enquêtée dans les Doms » ; communes d'outre-mer mises à NULL dans le notebook nombre_campings
+export const NombreCampingsDynamicText = ({
+  nombreCampings,
+  communesAvecCamping,
+  nombreCommunes,
+  type
+}: {
+  nombreCampings: number | null;
+  communesAvecCamping: number;
+  nombreCommunes: number;
+  type: string;
+}) => {
+  const style = { color: 'var(--gris-dark)' };
+  if (nombreCampings === null) {
+    return (
+      <Body weight="bold" style={style}>
+        Les campings des départements et régions d’outre-mer ne sont pas
+        recensés par l’Insee.
+      </Body>
+    );
+  }
+  if (type === 'commune') {
+    return (
+      <Body weight="bold" style={style}>
+        {nombreCampings === 0
+          ? 'Votre commune n’accueille aucun camping.'
+          : nombreCampings === 1
+            ? 'Votre commune accueille un camping.'
+            : `Votre commune accueille ${nombreCampings} campings.`}{' '}
+        La carte présente ceux des autres communes de votre EPCI.
+      </Body>
+    );
+  }
+  return (
+    <Body weight="bold" style={style}>
+      {nombreCampings === 0 ? (
+        <>Votre territoire n’accueille aucun camping.</>
+      ) : nombreCampings === 1 ? (
+        <>Votre territoire compte un camping.</>
+      ) : (
+        <>
+          Votre territoire compte {nombreCampings} campings, répartis dans{' '}
+          {communesAvecCamping} de ses {nombreCommunes} communes.
+        </>
+      )}
+    </Body>
+  );
+};
 
 // Sources du texte : DGE, Gestion de l'eau dans le secteur du tourisme, 2024, https://www.entreprises.gouv.fr/files/files/Publications/2024/Etudes/synthese-etude-gestion-eau.pdf
 // « 335 millions de m³ » : p. 6 du PDF — « Prélèvement total du secteur touristique : 335 millions de m3 par an »
