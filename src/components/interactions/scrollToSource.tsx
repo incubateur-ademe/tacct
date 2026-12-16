@@ -94,13 +94,13 @@ export const SourcesSection = ({
         ) : null}
         {sourcesEtudes[thematique]
           .filter((source) => !numeros || numeros.includes(source.numero))
-          .map((source) => (
+          .map((source, index) => (
           <Body
             key={source.numero}
             size="sm"
             style={{ marginBottom: '0.5rem' }}
           >
-            [{source.numero}]{' '}
+            [{numeros ? index + 1 : source.numero}]{' '}
             <a
               href={source.url}
               target="_blank"

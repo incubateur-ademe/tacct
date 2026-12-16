@@ -5,10 +5,14 @@ import PieChartAiresAppellationsControlees from '@/components/charts/agriculture
 import { MicroNumberCircle } from '@/components/charts/MicroDataviz';
 import { ExportButton } from '@/components/exports/ExportButton';
 import DataNotFoundForGraph from '@/components/graphDataNotFound';
+import { ReadMoreFade } from '@/components/utils/ReadMoreFade';
 import { CustomTooltipNouveauParcours } from '@/components/utils/Tooltips';
 import { Body } from '@/design-system/base/Textes';
 import { TableCommuneModel } from '@/lib/postgres/models';
-import { AiresAppellationsControleesText } from '@/lib/staticTexts';
+import {
+  AiresAppellationsControleesText,
+  AiresAppellationsControleesTourismeText
+} from '@/lib/staticTexts';
 import { airesAppellationsControleesTooltipText } from '@/lib/tooltipTexts';
 import { parsePostgresArray } from '@/lib/utils/reusableFunctions/parsePostgresArray';
 import { useSearchParams } from 'next/navigation';
@@ -16,8 +20,10 @@ import styles from '../../explorerDonnees.module.scss';
 
 export const AiresAppellationsControlees = (props: {
   tableCommune: TableCommuneModel[];
+  thematique?: 'agriculture' | 'tourisme';
+  numeroPremiereSource?: number;
 }) => {
-  const { tableCommune } = props;
+  const { tableCommune, thematique = 'agriculture', numeroPremiereSource = 3 } = props;
   const searchParams = useSearchParams();
   const code = searchParams.get('code')!;
   const type = searchParams.get('type')!;
@@ -112,7 +118,11 @@ export const AiresAppellationsControlees = (props: {
               )
             }
           </div>
-          <AiresAppellationsControleesText />
+          <ReadMoreFade maxHeight={380}>
+            {thematique === 'tourisme'
+              ? <AiresAppellationsControleesTourismeText numeroPremiereSource={numeroPremiereSource} />
+              : <AiresAppellationsControleesText />}
+          </ReadMoreFade>
         </div>
         <div className={styles.datavizWrapper} style={{ borderRadius: "1rem 0 0 1rem", height: "fit-content" }}>
           <div className={styles.dataWrapper}>

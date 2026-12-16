@@ -112,7 +112,7 @@ export const NombreCampings = ({
             />
             <CustomTooltipNouveauParcours
               title={nombreCampingsTooltipText}
-              texte="D'où vient ce chiffre ?"
+              texte="D'où vient ce chiffre ?"
             />
           </div>
         </div>

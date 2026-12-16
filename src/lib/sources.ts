@@ -188,6 +188,18 @@ export const sourcesEtudes = {
       url: 'https://www.ccomptes.fr/sites/default/files/2024-02/20240206-Stations-de-montagne-face-au-changement-climatique.pdf',
       texte:
         'Cour des comptes, Les stations de montagne face au changement climatique, février 2024'
+    },
+    {
+      numero: 3,
+      url: 'https://www.assemblee-nationale.fr/dyn/17/rapports/cion-eco/l17b1269_rapport-information.pdf',
+      texte:
+        'Assemblée nationale, Rapport d’information n° 1269 sur la filière viticole, avril 2025'
+    },
+    {
+      numero: 4,
+      url: 'https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf',
+      texte:
+        'Plan national d’adaptation au changement climatique (PNACC-3), mesure 37, mars 2025'
     }
   ],
   foret: [

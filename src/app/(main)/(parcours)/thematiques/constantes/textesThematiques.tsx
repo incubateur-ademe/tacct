@@ -216,6 +216,12 @@ export const sommaireThematiques = {
       },
       {
         id: 'section2',
+        thematique: 'Agriculture',
+        icone: '🌾',
+        sousCategories: ['Appellations contrôlées']
+      },
+      {
+        id: 'section3',
         thematique: 'Eau',
         icone: '💧',
         sousCategories: ['Eau prélevée pour le tourisme']
@@ -458,12 +464,12 @@ export const thematiquesInfo: {
     description: (
       <div>
         <Body size="sm" style={{ marginBottom: '1rem' }}>
-          Le tourisme fait vivre de nombreux territoires. Or ce qui attire les
-          visiteurs dépend souvent du climat : la neige, la fraîcheur des
-          forêts, les lacs et rivières, les produits du terroir… Le changement
-          climatique fragilise ces atouts, et les canicules compliquent
-          l'accueil des touristes. Pour en prendre la mesure, plusieurs
-          thématiques se croisent :
+          Le tourisme fait vivre de nombreux territoires. Or ce qui
+          attire les visiteurs dépend souvent du climat : la neige,
+          la fraîcheur des forêts, les lacs et rivières, les produits
+          du terroir… Le changement climatique fragilise ces atouts en
+          compliquant l'accueil des touristes.
+          Pour en prendre la mesure, plusieurs thématiques se croisent :
         </Body>
         <div className="flex flex-col">
           <Body size="sm">🌳 Forêts</Body>

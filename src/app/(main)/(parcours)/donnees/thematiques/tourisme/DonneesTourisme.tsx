@@ -9,6 +9,7 @@ import { GetStationsSki } from '@/lib/queries/databases/tourisme';
 import { GetCommunesCoordinates } from '@/lib/queries/postgis/cartographie';
 import { useSearchParams } from 'next/navigation';
 import { useLayoutEffect, useState } from 'react';
+import { AiresAppellationsControlees } from '../../indicateurs/agriculture/5-AiresApellationsControlees';
 import { sommaireThematiques } from '../../../thematiques/constantes/textesThematiques';
 import styles from '../../explorerDonnees.module.scss';
 import { StationsSki } from '../../indicateurs/tourisme/1-StationsSki';
@@ -124,7 +125,7 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
         </div>
       </section>
 
-      {/* Section Eau */}
+      {/* Section Agriculture */}
       <section className={styles.sectionType}>
         <H2
           style={{
@@ -138,6 +139,37 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
         >
           {ongletsMenu.thematiquesLiees[1].icone}{' '}
           {ongletsMenu.thematiquesLiees[1].thematique}
+        </H2>
+
+        {/* Appellations contrôlées */}
+        <div id="Appellations-contrôlées" className={styles.indicateurWrapper}>
+          <div className={styles.h3Titles}>
+            <H3 style={{ color: 'var(--principales-vert)', fontSize: '1.25rem' }}>
+              Nombre d’appellations contrôlées
+            </H3>
+          </div>
+          <AiresAppellationsControlees
+            tableCommune={data.tableCommune}
+            thematique="tourisme"
+            numeroPremiereSource={data.stationsSki.length > 0 ? 3 : 2}
+          />
+        </div>
+      </section>
+
+      {/* Section Eau */}
+      <section className={styles.sectionType}>
+        <H2
+          style={{
+            color: 'var(--principales-rouge)',
+            textTransform: 'uppercase',
+            fontSize: '1.75rem',
+            margin: '0 0 -1rem 0',
+            padding: '2rem 2rem 0',
+            fontWeight: 400
+          }}
+        >
+          {ongletsMenu.thematiquesLiees[2].icone}{' '}
+          {ongletsMenu.thematiquesLiees[2].thematique}
         </H2>
 
         {/* Eau prélevée pour le tourisme */}
@@ -155,7 +187,7 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
       <SourcesSection
         tag="h2"
         thematique="tourisme"
-        numeros={data.stationsSki.length > 0 ? [1, 2] : [1]}
+        numeros={data.stationsSki.length > 0 ? [1, 2, 3, 4] : [1, 3, 4]}
       />
     </div>
   );

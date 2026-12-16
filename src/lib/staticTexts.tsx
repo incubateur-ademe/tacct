@@ -1456,6 +1456,62 @@ export const NombreCampingsText = () => (
   </>
 );
 
+// Sources du texte :
+// « contribuent à la valeur patrimoniale et économique de leur territoire » : INAO, L’INAO, l’un des interlocuteurs des collectivités locales pour la protection des territoires, https://www.inao.gouv.fr/protection-des-territoires — « contribuent à la valeur patrimoniale et économique du territoire »
+// « l’INAO voit dans les paysages qui leur sont associés un argument touristique » : INAO, même page — « la préservation de l’image traditionnelle des paysages associés aux produits sous SIQO, argument touristique indéniable »
+// « Des destinations comme Cognac ou la Champagne bénéficient ainsi, sur le plan touristique, de la notoriété de leurs vins et spiritueux » : Assemblée nationale, rapport d’information n° 1269, avril 2025, p. 37-38, https://www.assemblee-nationale.fr/dyn/17/rapports/cion-eco/l17b1269_rapport-information.pdf — « certaines destinations moins connues comme Cognac ou même la Champagne bénéficient, sur le plan touristique, de la notoriété internationale des vins et spiritueux qui y sont produits » ; le lien renvoie à la source n° 3 de la thématique tourisme dans src/lib/sources.ts (affichée en [2] sans stations de ski)
+// « Le lien au terroir est au cœur de l’identité des appellations, mais l’évolution du climat le met parfois à l’épreuve » : INAO, ADAoPT, février 2026, https://www.inao.gouv.fr/adaopt-guide-accompagnement-fevrier-2026 — « L’évolution de la disponibilité des ressources alimentaires et de la ressource en eau met parfois à l’épreuve le lien au terroir, au cœur de leur identité »
+// « doivent nourrir leurs animaux au moins pour moitié avec des aliments produits dans leur aire » : règlement (UE) 2024/1143, art. 47 § 1-2, https://eur-lex.europa.eu/eli/reg/2024/1143/oj — « feed shall be sourced entirely from within the defined geographical area » ; « The amount of feed sourced from outside the defined geographical area shall not exceed 50 % of dry matter on an annual basis »
+// « quand l’eau et le fourrage viennent à manquer, cette règle devient difficile à respecter » : règlement (UE) 2024/1143, art. 47 § 3 — « A temporary amendment […] may derogate from paragraph 2 of this Article until the possibility of sourcing feed from within the defined geographical area can be re-established »
+// « les vendanges sont plus précoces, et les vins contiennent davantage d’alcool et moins d’acidité » : FranceAgriMer, INAO et IFV, Stratégie de la filière viticole face au changement climatique, 2021, p. 3, https://laccave.hub.inrae.fr/content/download/3488/35148?version=1 — « avancement de sa phénologie (floraison, véraison) et de la période de récolte » ; « augmentation du degré alcoolique ; baisse de l’acidité du raisin à la récolte »
+// « les appellations adaptent leurs règles » : PNACC-3, mesure 37, action 11, p. 277-278, https://www.ecologie.gouv.fr/sites/default/files/documents/PNACC3.pdf — « Sensibiliser les Organismes de Défense et de Gestion (ODG) des produits sous signe d’identification de la qualité ou de l’origine (SIQO) pour intégrer dans leurs cahiers des charges des leviers d’adaptation au changement climatique » ; le lien renvoie à la source n° 4 de la thématique tourisme dans src/lib/sources.ts (affichée en [3] sans stations de ski)
+// « lors de la sécheresse de 2026, des AOP d’élevage ont ainsi pu modifier les durées de pâture de leurs animaux » : INAO, Sécheresse 2026, https://www.inao.gouv.fr/secheresse-2026 — « peut par exemple concerner les durées de pâture, les conditions d’alimentation des animaux ou certaines modalités liées à la production de fourrage »
+// « des appellations viticoles autorisent désormais de nouveaux cépages, plus adaptés à l’évolution du climat » : INAO, lettre aux ODG, février 2023, https://www.inao.gouv.fr/lettres-odg/fevrier-2023/nouveau-dispositif-cahiers-charges-aop-viticoles — « a validé une directive dite VIFA […] des cépages résistants aux maladies ou adaptés aux évolutions climatiques. Une vingtaine de cahiers des charges ont mobilisé à ce jour cette option »
+// « L’INAO, qui valide ces changements, veille à leurs effets sur les paysages et sur l’image des appellations » : INAO, Retour du CNAOV des 17-18 juin 2026, https://www.inao.gouv.fr/odg-retour-cnaov-17-18-juin-2026 — « tout en veillant à leurs effets sur le terroir, les paysages viticoles et l’image des appellations »
+// « ces paysages et cette image participent à son attractivité touristique » : INAO, Protection des territoires, et Assemblée nationale, rapport n° 1269 (voir ci-dessus)
+// Point de vigilance : l’extrait du CNAOV porte sur les expérimentations viticoles ; le texte l’étend à l’ensemble des appellations.
+export const AiresAppellationsControleesTourismeText = ({
+  numeroPremiereSource
+}: {
+  numeroPremiereSource: number;
+}) => (
+  <>
+    <Body size="sm" style={{ marginTop: '2rem' }}>
+      Les produits sous appellation contribuent à la valeur patrimoniale et
+      économique de leur territoire, et l’INAO voit dans les paysages qui leur
+      sont associés un argument touristique. Des destinations comme Cognac ou
+      la Champagne bénéficient ainsi, sur le plan touristique,{' '}
+      <ScrollToSourceTag sourceNumero={numeroPremiereSource}>
+        de la notoriété de leurs vins et spiritueux
+      </ScrollToSourceTag>
+      .
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Le lien au terroir est au cœur de l’identité des appellations, mais
+      l’évolution du climat le met parfois à l’épreuve. Les AOP d’élevage, par
+      exemple, doivent nourrir leurs animaux au moins pour moitié avec des
+      aliments produits dans leur aire : quand l’eau et le fourrage viennent à
+      manquer, cette règle devient difficile à respecter. Dans les vignobles,
+      les vendanges sont plus précoces, et les vins contiennent davantage
+      d’alcool et moins d’acidité.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Pour faire face à ces changements,{' '}
+      <ScrollToSourceTag sourceNumero={numeroPremiereSource + 1}>
+        les appellations adaptent leurs règles
+      </ScrollToSourceTag>
+      . Certaines adaptations sont temporaires : lors de la sécheresse de 2026,
+      des AOP d’élevage ont ainsi pu modifier les durées de pâture de leurs
+      animaux. D’autres sont durables : des appellations viticoles autorisent
+      désormais de nouveaux cépages, plus adaptés à l’évolution du climat.
+      L’INAO, qui valide ces changements, veille à leurs effets sur les
+      paysages et sur l’image des appellations. Ces choix concernent donc aussi
+      le territoire, car ces paysages et cette image participent à son
+      attractivité touristique.
+    </Body>
+  </>
+);
+
 export const EauPreleveeTourismeText = () => (
   <div className="pt-10">
     <Body size="sm">
