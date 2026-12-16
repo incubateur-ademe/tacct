@@ -312,14 +312,6 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
       {
         id: 'q2',
         section: 'analyse',
-        label: 'Le choix des enjeux prioritaires est objectivé',
-        text: 'Les enjeux sont ce que l’on gagne ou que l’on perd si le territoire n’agit pas pour s’adapter (autrement dit ce qui est “en jeu”).',
-        minHint: 'Il n’y a pas de priorisation des enjeux.',
-        maxHint: 'Les choix sont objectivés.'
-      },
-      {
-        id: 'q3',
-        section: 'analyse',
         exampleKind: 'both',
         label: 'Le diagnostic comporte une matrice de vulnérabilité',
         text: 'La matrice de vulnérabilité est le résultat du croisement entre exposition et sensibilité.',
@@ -327,7 +319,7 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
           {
             label:
               'Aubrac 2050 - Extrait du rapport de vulnérabilité climatique CC Aubrac - Carladez - Viadène, (pp.77-79)',
-            src: '/preuve-critere4-q3.webp'
+            src: '/preuve-critere4-q2.webp'
           }
         ],
         counterExample:
@@ -335,11 +327,19 @@ const CRITERIA_CONTENT: Record<CriterionSlug, CriterionContent> = {
         counterExampleAttachments: [
           {
             label: 'Voir le contre-exemple',
-            src: '/preuve-critere4-q3bis.webp'
+            src: '/preuve-critere4-q2bis.webp'
           }
         ],
         minHint: 'Il n’y a pas de matrice de vulnérabilité.',
         maxHint: 'La matrice de vulnérabilité est présente.'
+      },
+      {
+        id: 'q3',
+        section: 'analyse',
+        label: 'Le choix des enjeux prioritaires est objectivé',
+        text: 'Les enjeux sont ce que l’on gagne ou que l’on perd si le territoire n’agit pas pour s’adapter (autrement dit ce qui est “en jeu”).',
+        minHint: 'Il n’y a pas de priorisation des enjeux.',
+        maxHint: 'Les choix sont objectivés.'
       }
     ]
   },

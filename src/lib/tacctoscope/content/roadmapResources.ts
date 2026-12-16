@@ -14,7 +14,7 @@ import RessourceCritere3Q4Non from '@/assets/images/ressource-critere3-q4-non.we
 import RessourceCritere3Q4Nonbis from '@/assets/images/ressource-critere3-q4-nonbis.webp';
 import RessourceCritere3Q4Nonter from '@/assets/images/ressource-critere3-q4-nonter.webp';
 import RessourceCritere3Q5Non from '@/assets/images/ressource-critere3-q5-non.webp';
-import RessourceCritere4Q3Non from '@/assets/images/ressource-critere4-q3-non.webp';
+import RessourceCritere4Q2Non from '@/assets/images/ressource-critere4-q2-non.webp';
 import RessourceCritere5Q3Non from '@/assets/images/ressource-critere5-q3-non.webp';
 import RessourceGuideDiagnostiquer from '@/assets/images/ressource-guide-diagnostiquer.webp';
 import type { StaticImageData } from 'next/image';
@@ -113,7 +113,7 @@ const DIAGNOSTIC_PNR_AUBRAC: RoadmapResource = {
   url: 'https://www.parc-naturel-aubrac.fr/en-action/trajectoires-dadaptation-au-changement-climatique-des-territoires/',
   utilite:
     'Le diagnostic de vulnérabilité présente des données d’exposition sur les horizons de temps 2050 et 2100.\n\nA partir de la page 66, l’analyse de la sensibilité est menée et permet de visualiser les résultats obtenus avec la matrice de vulnérabilité.',
-  image: RessourceCritere4Q3Non
+  image: RessourceCritere4Q2Non
 };
 
 const DONNEES_SENSIBILITE_TACCT: RoadmapResource = {
@@ -549,21 +549,6 @@ const PRIORISATION_DES_IMPACTS: Record<string, QuestionRecommendations> = {
   },
   q2: {
     absentPartiel: {
-      title: 'Prioriser les enjeux pour préparer la stratégie',
-      description:
-        'Prioriser est un acte stratégique et politique. Un diagnostic de vulnérabilité n’est pas une fin en soi : il doit être conçu comme un outil d’aide à la décision. Lorsque les moyens humains, techniques et financiers sont limités, ils doivent être concentrés là où la vulnérabilité est la plus forte.\n\nLa priorisation est l’exercice qui transforme le diagnostic en un outil d’aide à la décision, en donnant aux élus une base claire pour arbitrer. Choisir ses enjeux, c’est déjà faire stratégie.',
-      ressources: []
-    },
-    satisfaisant: {
-      title:
-        'Appuyer le choix des enjeux prioritaires sur une analyse partagée',
-      description:
-        "Le diagnostic présente déjà une liste d’enjeux prioritaires, sans pour autant vous satisfaire pleinement ?\nVoici quelques pistes de retravail : la méthode de priorisation est-elle décrite de façon suffisamment claire ? Les critères de choix sont-ils explicites ? Les enjeux retenus vous semblent-ils issus d'une concertation suffisante avec les acteurs du territoire ?",
-      ressources: []
-    }
-  },
-  q3: {
-    absentPartiel: {
       title:
         'Évaluer l’exposition et la sensibilité pour réaliser la matrice de vulnérabilité',
       description:
@@ -575,6 +560,21 @@ const PRIORISATION_DES_IMPACTS: Record<string, QuestionRecommendations> = {
       description:
         "La matrice de vulnérabilité figure dans le diagnostic — une base solide pour prioriser les impacts et déterminer les enjeux — sans pour autant que cela vous satisfasse pleinement.\n\n• La matrice semble-t-elle incomplète, certains acteurs ayant manqué lors des échanges collectifs ?\n• Le résultat de la matrice a-t-il fait émerger une hiérarchie qui ne correspondait pas totalement aux priorités politiques établies ?\n• Est-il possible que la matrice n'ait pas été partagée ou débattue collectivement, ce qui limite son appropriation et sa légitimité ?\n\nIl est possible que certaines réponses soient à chercher dans les archives du diagnostic.",
       ressources: [DIAGNOSTIC_PNR_AUBRAC, GUIDE_MATRICE_VULNERABILITE]
+    }
+  },
+  q3: {
+    absentPartiel: {
+      title: 'Prioriser les enjeux pour préparer la stratégie',
+      description:
+        'Prioriser est un acte stratégique et politique. Un diagnostic de vulnérabilité n’est pas une fin en soi : il doit être conçu comme un outil d’aide à la décision. Lorsque les moyens humains, techniques et financiers sont limités, ils doivent être concentrés là où la vulnérabilité est la plus forte.\n\nLa priorisation est l’exercice qui transforme le diagnostic en un outil d’aide à la décision, en donnant aux élus une base claire pour arbitrer. Choisir ses enjeux, c’est déjà faire stratégie.',
+      ressources: []
+    },
+    satisfaisant: {
+      title:
+        'Appuyer le choix des enjeux prioritaires sur une analyse partagée',
+      description:
+        "Le diagnostic présente déjà une liste d’enjeux prioritaires, sans pour autant vous satisfaire pleinement ?\nVoici quelques pistes de retravail : la méthode de priorisation est-elle décrite de façon suffisamment claire ? Les critères de choix sont-ils explicites ? Les enjeux retenus vous semblent-ils issus d'une concertation suffisante avec les acteurs du territoire ?",
+      ressources: []
     }
   }
 };
