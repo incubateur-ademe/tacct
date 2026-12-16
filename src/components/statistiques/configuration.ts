@@ -19,7 +19,7 @@ const pagePublique: TableauDeBord = {
     {
       type: 'texte',
       texte:
-        'TACCT propose 6 échelles de territoires différentes :\n- Communes\n- EPCI (Établissement public de coopération intercommunale)\n- PETR (Pôle d’équilibre territorial et rural)\n- PNR (Parc naturel régional)\n- EPT (Établissement public territorial)\n- Départements.',
+        'TACCT propose 7 échelles de territoires différentes :\n- Communes\n- EPCI (Établissement public de coopération intercommunale)\n- PETR (Pôle d’équilibre territorial et rural)\n- PNR (Parc naturel régional)\n- EPT (Établissement public territorial)\n- Pôles métropolitains\n- Départements.',
       position: { ligne: 1, colonne: 12, largeur: 12, hauteur: 5 }
     },
     { type: 'titre', texte: 'Les utilisateurs', position: { ligne: 6, colonne: 0, largeur: 24, hauteur: 1 } },
