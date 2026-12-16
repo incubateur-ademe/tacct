@@ -80,68 +80,70 @@ export const SurfacesEnBio = (props: { agricultureBio: AgricultureBio[] }) => {
               arrondi={1}
               ariaLabel="Surface certifiée bio ou en conversion"
             />
-            {agricultureBio.length && pourcentageTotal ? (
-              <>
-                {type === 'commune' ? (
-                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                    Cette donnée, disponible uniquement à l’échelle de votre
-                    EPCI, indique que{' '}
-                    {numberWithSpacesRegex(nombreExploitations)} exploitations y
-                    sont en agriculture biologique ou en conversion,
-                    représentant {Round(pourcentageTotal, 1)} % de la surface
-                    agricole totale ({Round(surfaceAgriBio, 0)} hectares).
-                  </Body>
-                ) : type === 'ept' ? (
-                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                    Cette donnée n’existe qu’à l’échelle de la Métropole du
-                    Grand Paris, dont dépend votre EPT :{' '}
-                    {numberWithSpacesRegex(nombreExploitations)} exploitations y
-                    sont en agriculture biologique ou en conversion,
-                    représentant {Round(pourcentageTotal, 1)}&nbsp;% de la
-                    surface agricole totale, soit {Round(surfaceAgriBio, 0)}{' '}
-                    hectares.
-                  </Body>
-                ) : (
-                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                    Sur votre territoire,{' '}
-                    {numberWithSpacesRegex(nombreExploitations)} exploitations
-                    sont en agriculture biologique ou en conversion,
-                    représentant {Round(pourcentageTotal, 1)} % de la surface
-                    agricole totale, soit {Round(surfaceAgriBio, 0)} hectares.
-                  </Body>
-                )}
-                {territoiresPartiellementCouverts &&
-                  (type === 'departement' || type === 'pnr') && (
-                    <>
-                      <Body style={{ color: 'var(--gris-dark)' }}>
-                        <br></br>Attention,{' '}
-                        {territoiresPartiellementCouverts?.length} EPCI{' '}
-                        {territoiresPartiellementCouverts?.length === 1
-                          ? 'ne fait'
-                          : 'ne font'}{' '}
-                        que partiellement partie de votre territoire :
-                      </Body>
-                      <ul style={{ margin: '0.5rem 0 0 1.5rem' }}>
-                        {territoiresPartiellementCouverts?.map(
-                          (epci, index) => (
-                            <li key={index}>
-                              <Body style={{ color: 'var(--gris-dark)' }}>
-                                {epci}
-                              </Body>
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </>
+            <div className={styles.text}>
+              {agricultureBio.length && pourcentageTotal ? (
+                <>
+                  {type === 'commune' ? (
+                    <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                      Cette donnée, disponible uniquement à l’échelle de votre
+                      EPCI, indique que{' '}
+                      {numberWithSpacesRegex(nombreExploitations)} exploitations y
+                      sont en agriculture biologique ou en conversion,
+                      représentant {Round(pourcentageTotal, 1)} % de la surface
+                      agricole totale ({Round(surfaceAgriBio, 0)} hectares).
+                    </Body>
+                  ) : type === 'ept' ? (
+                    <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                      Cette donnée n’existe qu’à l’échelle de la Métropole du
+                      Grand Paris, dont dépend votre EPT :{' '}
+                      {numberWithSpacesRegex(nombreExploitations)} exploitations y
+                      sont en agriculture biologique ou en conversion,
+                      représentant {Round(pourcentageTotal, 1)}&nbsp;% de la
+                      surface agricole totale, soit {Round(surfaceAgriBio, 0)}{' '}
+                      hectares.
+                    </Body>
+                  ) : (
+                    <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                      Sur votre territoire,{' '}
+                      {numberWithSpacesRegex(nombreExploitations)} exploitations
+                      sont en agriculture biologique ou en conversion,
+                      représentant {Round(pourcentageTotal, 1)} % de la surface
+                      agricole totale, soit {Round(surfaceAgriBio, 0)} hectares.
+                    </Body>
                   )}
-              </>
-            ) : (
-              ''
-            )}
-            <CustomTooltipNouveauParcours
-              title={agricultureBioTooltipText}
-              texte="D'où vient ce chiffre ?"
-            />
+                  {territoiresPartiellementCouverts &&
+                    (type === 'departement' || type === 'pnr') && (
+                      <>
+                        <Body style={{ color: 'var(--gris-dark)' }}>
+                          <br></br>Attention,{' '}
+                          {territoiresPartiellementCouverts?.length} EPCI{' '}
+                          {territoiresPartiellementCouverts?.length === 1
+                            ? 'ne fait'
+                            : 'ne font'}{' '}
+                          que partiellement partie de votre territoire :
+                        </Body>
+                        <ul style={{ margin: '0.5rem 0 0 1.5rem' }}>
+                          {territoiresPartiellementCouverts?.map(
+                            (epci, index) => (
+                              <li key={index}>
+                                <Body style={{ color: 'var(--gris-dark)' }}>
+                                  {epci}
+                                </Body>
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </>
+                    )}
+                </>
+              ) : (
+                ''
+              )}
+              <CustomTooltipNouveauParcours
+                title={agricultureBioTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
+            </div>
           </div>
           <ReadMoreFade
             maxHeight={

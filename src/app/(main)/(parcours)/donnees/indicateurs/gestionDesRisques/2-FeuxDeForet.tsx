@@ -74,26 +74,28 @@ export const FeuxDeForet = (props: {
         <div className={styles.dataTextWrapper}>
           <div className={styles.chiffreDynamiqueWrapper}>
             <MicroNumberCircle valeur={incendiesForet.length} arrondi={0} ariaLabel="Nombre de départs de feux de forêt sur votre territoire depuis 2006" />
-            {incendiesForet ? (
-              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                Depuis 2006, votre territoire a connu {incendiesForet.length}{' '}
-                départ(s) de feux pour une surface totale parcourue de{' '}
-                {Round(100 * surfaceTotale, 2)} ha.
-              </Body>
-            ) : null}
-            {departement === '64' ? (
-              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                Dans votre département, les données 2010 ont été perdues suite à
-                un incident technique et aucune donnée n’est disponible pour
-                2011.
-              </Body>
-            ) : (
-              ''
-            )}
-            <CustomTooltipNouveauParcours
-              title={feuxForetTooltipText}
-              texte="Définition"
-            />
+            <div className={styles.text}>
+              {incendiesForet ? (
+                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                  Depuis 2006, votre territoire a connu {incendiesForet.length}{' '}
+                  départ(s) de feux pour une surface totale parcourue de{' '}
+                  {Round(100 * surfaceTotale, 2)} ha.
+                </Body>
+              ) : null}
+              {departement === '64' ? (
+                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                  Dans votre département, les données 2010 ont été perdues suite à
+                  un incident technique et aucune donnée n’est disponible pour
+                  2011.
+                </Body>
+              ) : (
+                ''
+              )}
+              <CustomTooltipNouveauParcours
+                title={feuxForetTooltipText}
+                texte="Définition"
+              />
+            </div>
           </div>
           <ReadMoreFade maxHeight={500}>
             <FeuxForetText />

@@ -74,24 +74,26 @@ export const RetraitGonflementDesArgiles = ({
                 <MicroCircleGrid pourcentage={partMoyenFort} arrondi={1} ariaLabel="Part des logements avec une exposition moyenne ou forte" />
               )
             }
-            {
-              rgaFilteredByTerritory.length > 0 ? (
-                <>
-                  <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
-                    {Round(partMoyenFort, 1)} % de votre territoire est situé dans une zone où le niveau
-                    d’exposition au retrait gonflement des argiles est moyen ou fort. Cela
-                    concerne potentiellement {numberWithSpacesRegex(nbLogementsMoyenFort)} logement(s), parmi
-                    lesquels <b>{nbLogementsMoyenFort === 0 ? 0 : partMoyenFortApres1975} %</b> sont considérés comme plus à
-                    risque car construits après 1975.
-                  </Body>
-                  <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
-                    ⚠️ Ces chiffres reposent sur l'ancien zonage RGA. La cartographie actualisée du BRGM
-                    (début 2026) reflète une aggravation généralisée du phénomène.
-                  </Body>
-                </>
-              ) : ""
-            }
-            <CustomTooltipNouveauParcours title={rgaTooltipText} texte="D’où vient ce chiffre ?" />
+            <div className={styles.text}>
+              {
+                rgaFilteredByTerritory.length > 0 ? (
+                  <>
+                    <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
+                      {Round(partMoyenFort, 1)} % de votre territoire est situé dans une zone où le niveau
+                      d’exposition au retrait gonflement des argiles est moyen ou fort. Cela
+                      concerne potentiellement {numberWithSpacesRegex(nbLogementsMoyenFort)} logement(s), parmi
+                      lesquels <b>{nbLogementsMoyenFort === 0 ? 0 : partMoyenFortApres1975} %</b> sont considérés comme plus à
+                      risque car construits après 1975.
+                    </Body>
+                    <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
+                      ⚠️ Ces chiffres reposent sur l'ancien zonage RGA. La cartographie actualisée du BRGM
+                      (début 2026) reflète une aggravation généralisée du phénomène.
+                    </Body>
+                  </>
+                ) : ""
+              }
+              <CustomTooltipNouveauParcours title={rgaTooltipText} texte="D’où vient ce chiffre ?" />
+            </div>
           </div>
           {/* <ReadMoreFade maxHeight={470}> */}
           <RGAText />

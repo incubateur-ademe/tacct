@@ -140,41 +140,43 @@ export const GrandAge75 = ({
               arrondi={2}
               ariaLabel="Pourcentage des personnes âgées de plus de 75 ans"
             />
-            {donneesReferencees && (
-              <>
-                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                  En 2022,{' '}
-                  <b>{numberWithSpacesRegex(yData.over_75_2022_percent)} %</b>{' '}
-                  de la population de votre territoire est constitué de
-                  personnes âgées de plus de 75 ans (soit{' '}
-                  <b>
-                    {numberWithSpacesRegex(
-                      sumProperty(grandAgeTerritoire, 'over_75_sum_2022')
-                    )}
-                  </b>{' '}
-                  personnes).
-                </Body>
-              </>
-            )}
-            {type === 'commune' &&
-            percentTerritoireSup &&
-            percentTerritoireSup !== 'NaN' ? (
-              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                Ce taux est de {percentTerritoireSup} % dans votre EPCI.
-              </Body>
-            ) : type === 'epci' &&
+            <div className={styles.text}>
+              {donneesReferencees && (
+                <>
+                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                    En 2022,{' '}
+                    <b>{numberWithSpacesRegex(yData.over_75_2022_percent)} %</b>{' '}
+                    de la population de votre territoire est constitué de
+                    personnes âgées de plus de 75 ans (soit{' '}
+                    <b>
+                      {numberWithSpacesRegex(
+                        sumProperty(grandAgeTerritoire, 'over_75_sum_2022')
+                      )}
+                    </b>{' '}
+                    personnes).
+                  </Body>
+                </>
+              )}
+              {type === 'commune' &&
               percentTerritoireSup &&
               percentTerritoireSup !== 'NaN' ? (
-              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                Ce taux est de {percentTerritoireSup} % dans ce département :{' '}
-                {libelleDepartement}.
-              </Body>
-            ) : (
-              ''
-            )}
-            <CustomTooltipNouveauParcours title={methodeCalcul} />
-            <GrandAgeText />
+                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                  Ce taux est de {percentTerritoireSup} % dans votre EPCI.
+                </Body>
+              ) : type === 'epci' &&
+                percentTerritoireSup &&
+                percentTerritoireSup !== 'NaN' ? (
+                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                  Ce taux est de {percentTerritoireSup} % dans ce département :{' '}
+                  {libelleDepartement}.
+                </Body>
+              ) : (
+                ''
+              )}
+              <CustomTooltipNouveauParcours title={methodeCalcul} />
+            </div>
           </div>
+          <GrandAgeText />
         </div>
         <div className={styles.datavizWrapper}>
           {yData.over_75_2022_percent ? (

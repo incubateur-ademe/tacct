@@ -102,16 +102,18 @@ export const DateConstructionResidences = ({
                 Sum(Object.values(pourcentagesDatesConstruction)) != 0 ?
                 <>
                   <MicroCircleGrid pourcentage={constructionBefore2006} arrondi={1} ariaLabel="Pourcentage de constructions avant 2006" />
-                  <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
-                    Sur votre territoire,{' '}
-                    <b>{Round(constructionBefore2006, 1)} %</b> des résidences
-                    principales sont construites avant 2006.
-                  </Body>
+                  <div className={styles.text}>
+                    <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
+                      Sur votre territoire,{' '}
+                      <b>{Round(constructionBefore2006, 1)} %</b> des résidences
+                      principales sont construites avant 2006.
+                    </Body>
+                  </div>
                 </>
                 : ""
             }
-            <AgeBatiText />
           </div>
+          <AgeBatiText />
         </div>
         <div className={styles.datavizWrapper}>
           {chartData ? (

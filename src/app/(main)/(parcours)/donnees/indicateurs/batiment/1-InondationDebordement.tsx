@@ -61,13 +61,15 @@ export const InondationDebordement = ({
       <div className={styles.datavizContainer}>
         <div className={styles.dataTextWrapper}>
           <div className={styles.chiffreDynamiqueWrapper}>
-            <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-              TEXTE DYNAMIQUE
-            </Body>
-            <CustomTooltipNouveauParcours
-              title={inondationDebordementTooltipText}
-              texte="D'où vient ce chiffre ?"
-            />
+            <div className={styles.text}>
+              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                TEXTE DYNAMIQUE
+              </Body>
+              <CustomTooltipNouveauParcours
+                title={inondationDebordementTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
+            </div>
           </div>
           <InondationDebordementText />
         </div>

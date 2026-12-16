@@ -78,11 +78,23 @@
         flex-direction: column;
         width: 40%;
         padding: 0 0 2rem 0;
+        container-type: inline-size;
         .chiffreDynamiqueWrapper {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.5rem;
+            flex-direction: row;
+            align-items: center;
+            gap: 1.25rem;
+            .text {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+        @container (max-width: 28rem) {
+            .chiffreDynamiqueWrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
         }
     }
     .datavizWrapper {
@@ -220,6 +232,11 @@
         .dataTextWrapper {
             width: 100%;
             padding: 0;
+            .chiffreDynamiqueWrapper {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
         }
         .datavizWrapper {
             width: 100%;
@@ -233,6 +250,9 @@
         }
     }
     .datavizDoubleMapContainer {
+        .chiffresWrapper .chiffreDynamiqueWrapper {
+            flex-direction: column;
+        }
         .graphiquesWrapper {
             gap: 1rem;
             padding: 2rem 2rem;

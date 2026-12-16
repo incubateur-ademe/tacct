@@ -166,23 +166,25 @@ export const PrelevementsEnEau = (props: {
                 ariaLabel="Volume d'eau prélevé sur votre territoire, en millions de mètres cubes"
               />
             )}
-            {dataParMaille.length !== 0 ? (
-              <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                Le volume total des prélèvements en eau de votre territoire en
-                2023 est de <b>{Round(volumePreleveTerritoire, 2)} Mm3</b>, soit
-                l’équivalent de{' '}
-                <b>
-                  {Round((1000000 * Number(volumePreleveTerritoire)) / 3750, 0)}
-                </b>{' '}
-                piscines olympiques.
-              </Body>
-            ) : (
-              ''
-            )}
-            <CustomTooltipNouveauParcours
-              title={prelevementEauTooltipText}
-              texte="D'où vient ce chiffre ?"
-            />
+            <div className={styles.text}>
+              {dataParMaille.length !== 0 ? (
+                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                  Le volume total des prélèvements en eau de votre territoire en
+                  2023 est de <b>{Round(volumePreleveTerritoire, 2)} Mm3</b>, soit
+                  l’équivalent de{' '}
+                  <b>
+                    {Round((1000000 * Number(volumePreleveTerritoire)) / 3750, 0)}
+                  </b>{' '}
+                  piscines olympiques.
+                </Body>
+              ) : (
+                ''
+              )}
+              <CustomTooltipNouveauParcours
+                title={prelevementEauTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
+            </div>
           </div>
           <ReadMoreFade maxHeight={430}>
             <PrelevementEauText />

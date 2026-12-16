@@ -79,15 +79,17 @@ export const EauPreleveeTourisme = () => {
             unite="Mm³"
             ariaLabel="335 millions de m³ d'eau prélevés chaque année par le tourisme en France métropolitaine"
           />
-          <EauPreleveeTourismeDynamicText />
-          <CustomTooltipNouveauParcours
-            title={eauPreleveeTourismeTooltipText}
-            texte="D'où vient ce chiffre ?"
-          />
-          <a className="fr-sr-only" href={URL_SYNTHESE_DGE} target="_blank" rel="noopener noreferrer">
-            Consulter la synthèse de la DGE sur la gestion de l'eau dans le secteur du tourisme
-            (nouvelle fenêtre)
-          </a>
+          <div className={styles.text}>
+            <EauPreleveeTourismeDynamicText />
+            <CustomTooltipNouveauParcours
+              title={eauPreleveeTourismeTooltipText}
+              texte="D'où vient ce chiffre ?"
+            />
+            <a className="fr-sr-only" href={URL_SYNTHESE_DGE} target="_blank" rel="noopener noreferrer">
+              Consulter la synthèse de la DGE sur la gestion de l'eau dans le secteur du tourisme
+              (nouvelle fenêtre)
+            </a>
+          </div>
         </div>
         <ReadMoreFade maxHeight={300}>
           <EauPreleveeTourismeText />

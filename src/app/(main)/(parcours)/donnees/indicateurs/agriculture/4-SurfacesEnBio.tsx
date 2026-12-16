@@ -72,47 +72,49 @@ export const SurfacesEnBio = (props: {
         <div className={styles.dataTextWrapper}>
           <div className={styles.chiffreDynamiqueWrapper}>
             <MicroCircleGrid pourcentage={pourcentageTotal} arrondi={1} ariaLabel="Surface certifiée bio ou en conversion" />
-            {agricultureBio.length ?
-              <>
-                {
-                  (type === "departement" || type === "pnr" || type === "epci" || type === "petr" || type === "polem" || type === "ept") ? (
-                    <>
-                      <Body weight="bold" style={{ color: "var(--gris-dark)" }}>
-                        Sur votre territoire, {numberWithSpacesRegex(nombreExploitations)} exploitations sont en
-                        agriculture biologique ou en conversion ({Round(surfaceAgriBio, 0)} hectares).
-                        {type === "ept" && " (Attention, cette donnée n'existe qu'à l'échelle de la Métropole du Grand Paris, dont dépend votre EPT.)"}
-                      </Body>
-                      {
-                        territoiresPartiellementCouverts && (
-                          <>
-                            <Body htmlTag="div" style={{ color: "var(--gris-dark)" }}>
-                              <br></br><b>À noter</b> : Ces données ne sont disponibles qu’à l’échelle
-                              intercommunale. Ces {territoiresPartiellementCouverts?.length} EPCI débordent de
-                              votre périmètre :
-                              <ul style={{ margin: "0.5rem 0 0 1.5rem" }}>
-                                {territoiresPartiellementCouverts?.map((epci, index) => (
-                                  <li key={index}><Body style={{ color: "var(--gris-dark)" }}>{epci}</Body></li>
-                                ))}
-                              </ul>
-                            </Body>
-                          </>
-                        )
-                      }
-                    </>
-                  ) : (type === "commune") ? (
-                    <>
-                      <Body weight="bold" style={{ color: "var(--gris-dark)" }}>
-                        Ces données ne sont disponibles qu’à l’échelle des EPCI. Autour de chez
-                        vous, {numberWithSpacesRegex(nombreExploitations)} exploitations sont
-                        en agriculture biologique ou en conversion ({Round(surfaceAgriBio, 0)} hectares).
-                      </Body>
-                    </>
-                  ) : null
-                }
-              </>
-              : ""
-            }
-            <CustomTooltipNouveauParcours title={agricultureBioTooltipText} texte="D'où vient ce chiffre ?" />
+            <div className={styles.text}>
+              {agricultureBio.length ?
+                <>
+                  {
+                    (type === "departement" || type === "pnr" || type === "epci" || type === "petr" || type === "polem" || type === "ept") ? (
+                      <>
+                        <Body weight="bold" style={{ color: "var(--gris-dark)" }}>
+                          Sur votre territoire, {numberWithSpacesRegex(nombreExploitations)} exploitations sont en
+                          agriculture biologique ou en conversion ({Round(surfaceAgriBio, 0)} hectares).
+                          {type === "ept" && " (Attention, cette donnée n'existe qu'à l'échelle de la Métropole du Grand Paris, dont dépend votre EPT.)"}
+                        </Body>
+                        {
+                          territoiresPartiellementCouverts && (
+                            <>
+                              <Body htmlTag="div" style={{ color: "var(--gris-dark)" }}>
+                                <br></br><b>À noter</b> : Ces données ne sont disponibles qu’à l’échelle
+                                intercommunale. Ces {territoiresPartiellementCouverts?.length} EPCI débordent de
+                                votre périmètre :
+                                <ul style={{ margin: "0.5rem 0 0 1.5rem" }}>
+                                  {territoiresPartiellementCouverts?.map((epci, index) => (
+                                    <li key={index}><Body style={{ color: "var(--gris-dark)" }}>{epci}</Body></li>
+                                  ))}
+                                </ul>
+                              </Body>
+                            </>
+                          )
+                        }
+                      </>
+                    ) : (type === "commune") ? (
+                      <>
+                        <Body weight="bold" style={{ color: "var(--gris-dark)" }}>
+                          Ces données ne sont disponibles qu’à l’échelle des EPCI. Autour de chez
+                          vous, {numberWithSpacesRegex(nombreExploitations)} exploitations sont
+                          en agriculture biologique ou en conversion ({Round(surfaceAgriBio, 0)} hectares).
+                        </Body>
+                      </>
+                    ) : null
+                  }
+                </>
+                : ""
+              }
+              <CustomTooltipNouveauParcours title={agricultureBioTooltipText} texte="D'où vient ce chiffre ?" />
+            </div>
           </div>
           <ReadMoreFade maxHeight={territoiresPartiellementCouverts?.length ? 400 / territoiresPartiellementCouverts?.length : 350}>
             <SurfacesEnBioAgricultureText />

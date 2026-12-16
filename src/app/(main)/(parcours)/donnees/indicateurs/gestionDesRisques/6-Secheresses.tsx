@@ -74,15 +74,17 @@ export const SecheressesPassees = (props: {
               arrondi={0}
               ariaLabel="Nombre moyen de jours de restriction d'usage de l'eau par mois lors de l'année la plus sèche"
             />
-            <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
-              Sur la période 2020-2025, c'est en {anneeMaxRestriction} que votre territoire
-              a connu le plus de restrictions liées à la sécheresse, avec une moyenne
-              de {moyenneJoursAvecRestriction} jours de restriction par mois.
-            </Body>
-            <CustomTooltipNouveauParcours
-              title={secheressesPasseesTooltipText}
-              texte="D'où vient ce chiffre ?"
-            />
+            <div className={styles.text}>
+              <Body weight='bold' style={{ color: "var(--gris-dark)" }}>
+                Sur la période 2020-2025, c'est en {anneeMaxRestriction} que votre territoire
+                a connu le plus de restrictions liées à la sécheresse, avec une moyenne
+                de {moyenneJoursAvecRestriction} jours de restriction par mois.
+              </Body>
+              <CustomTooltipNouveauParcours
+                title={secheressesPasseesTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
+            </div>
           </div>
           <ReadMoreFade maxHeight={300}>
             <SecheressesText />

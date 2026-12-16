@@ -129,26 +129,28 @@ export const ArretesCatnat = (props: {
               arrondi={0}
               ariaLabel="Nombre d'arrêtés de catastrophe naturelle sur votre territoire depuis 1982"
             />
-            <>
-              {dataByCodeGeographique[0]?.sumCatnat === 0 ||
-                gestionRisques.length === 0 ? (
-                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                  L’absence d’arrêté CatNat ne signifie pas que votre territoire
-                  n’a jamais connu d’événements climatiques importants, ni subis
-                  de dégâts significatifs.
-                </Body>
-              ) : (
-                <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
-                  Depuis 1982, {gestionRisques.length} événement(s)
-                  climatique(s) sont à l’origine d’une reconnaissance de l'état
-                  de catastrophe naturelle sur votre territoire.
-                </Body>
-              )}
-            </>
-            <CustomTooltipNouveauParcours
-              title={catnatTooltipText}
-              texte="D'où vient ce chiffre ?"
-            />
+            <div className={styles.text}>
+              <>
+                {dataByCodeGeographique[0]?.sumCatnat === 0 ||
+                  gestionRisques.length === 0 ? (
+                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                    L’absence d’arrêté CatNat ne signifie pas que votre territoire
+                    n’a jamais connu d’événements climatiques importants, ni subis
+                    de dégâts significatifs.
+                  </Body>
+                ) : (
+                  <Body weight="bold" style={{ color: 'var(--gris-dark)' }}>
+                    Depuis 1982, {gestionRisques.length} événement(s)
+                    climatique(s) sont à l’origine d’une reconnaissance de l'état
+                    de catastrophe naturelle sur votre territoire.
+                  </Body>
+                )}
+              </>
+              <CustomTooltipNouveauParcours
+                title={catnatTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
+            </div>
           </div>
           <ReadMoreFade maxHeight={500}>
             <CatNatText />
