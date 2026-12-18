@@ -23,8 +23,10 @@ describe('user-crypto', () => {
     }
   });
 
-  it('decryptField laisse passer une valeur non chiffrée', () => {
-    expect(decryptField('valeur-en-clair')).toBe('valeur-en-clair');
+  it('decryptField refuse une valeur non chiffrée', () => {
+    expect(() => decryptField('valeur-en-clair')).toThrow(
+      'Valeur non chiffrée rencontrée dans un champ chiffré'
+    );
   });
 
   it('encryptField produit un IV aléatoire (chiffrés distincts, même clair)', () => {

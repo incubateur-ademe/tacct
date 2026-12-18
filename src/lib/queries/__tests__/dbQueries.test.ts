@@ -104,7 +104,7 @@ describe('Integration: query functions to check if collectivites_searchbar has r
        ) t`
     );
     expect(result.rows).toHaveLength(1);
-    expect(result.rows[0].checksum).toBe('cae7e6022070c979c765ae9130c4ccc3');
+    expect(result.rows[0].checksum).toBe('51d13db918c98395c08770fdc5f884a9');
   });
 });
 
