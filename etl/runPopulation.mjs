@@ -89,7 +89,7 @@ async function fetchBaserow(tableId) {
 
 async function loadPopulation() {
     const resp = await fetch(
-        'https://www.insee.fr/fr/statistiques/fichier/3698339/base-pop-historiques-1876-2023.xlsx'
+        'https://www.insee.fr/fr/statistiques/fichier/3698339/base-pop-historiques-1876-2025.xlsx'
     );
     if (!resp.ok)
         throw new Error(`Erreur chargement population: ${resp.status}`);
@@ -103,16 +103,16 @@ async function loadPopulation() {
     const sheet = workbook.Sheets[workbook.SheetNames[0]];
     const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1, range: 5 }); // header=5 (0-indexed)
     const iCode = jsonData[0].indexOf('CODGEO');
-    const iPopulation = jsonData[0].indexOf('PMUN2023');
+    const iPopulation = jsonData[0].indexOf('PMUN2025');
     if (iCode === -1 || iPopulation === -1) {
-        throw new Error('Colonnes CODGEO ou PMUN2023 absentes du fichier population');
+        throw new Error('Colonnes CODGEO ou PMUN2025 absentes du fichier population');
     }
     const population = [];
     for (let i = 1; i < jsonData.length; i++) {
         const code_geographique = jsonData[i][iCode];
-        const population_2023 = jsonData[i][iPopulation];
-        if (code_geographique && population_2023) {
-            population.push({ code_geographique, population_2023 });
+        const population_2025 = jsonData[i][iPopulation];
+        if (code_geographique && population_2025) {
+            population.push({ code_geographique, population_2025 });
         }
     }
     return population;
@@ -306,13 +306,13 @@ function calculatePopulationCoverage(
     const uniqueCommunes = [...new Set(toutesLesCommunes)];
     const popTotaleCouverte = population
         .filter((row) => uniqueCommunes.includes(row.code_geographique))
-        .reduce((sum, row) => sum + (row.population_2023 || 0), 0);
+        .reduce((sum, row) => sum + (row.population_2025 || 0), 0);
 
     console.log(
         'Population dans nos EPCI :',
         population
             .filter((row) => communesEpci.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos départements :',
@@ -320,31 +320,31 @@ function calculatePopulationCoverage(
             .filter((row) =>
                 communesDepartement.includes(row.code_geographique)
             )
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos communes :',
         population
             .filter((row) => communesCommune.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos PNR :',
         population
             .filter((row) => communesPnr.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos PETR :',
         population
             .filter((row) => communesPetr.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos EPT :',
         population
             .filter((row) => communesEpt.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log('------');
     console.log(
@@ -355,13 +355,13 @@ function calculatePopulationCoverage(
                     row.code_geographique
                 )
             )
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log(
         'Population dans nos métropoles :',
         population
             .filter((row) => communesMetropole.includes(row.code_geographique))
-            .reduce((sum, row) => sum + (row.population_2023 || 0), 0)
+            .reduce((sum, row) => sum + (row.population_2025 || 0), 0)
     );
     console.log('------');
     console.log('Population totale couverte :', popTotaleCouverte);
