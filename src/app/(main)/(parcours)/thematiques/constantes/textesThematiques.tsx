@@ -224,7 +224,10 @@ export const sommaireThematiques = {
         id: 'section3',
         thematique: 'Eau',
         icone: '💧',
-        sousCategories: ['Eau prélevée pour le tourisme']
+        sousCategories: [
+          'Eau prélevée pour le tourisme',
+          'Restrictions d’eau et activité touristique'
+        ]
       }
     ]
   }

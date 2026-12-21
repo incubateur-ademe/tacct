@@ -3,9 +3,9 @@ import ScrollToHash from '@/components/interactions/ScrollToHash';
 import { SourcesSection } from '@/components/interactions/scrollToSource';
 import { LoaderText } from '@/components/ui/loader';
 import { Body, H1, H2, H3 } from '@/design-system/base/Textes';
-import { StationsSkiModel, TableCommuneModel } from '@/lib/postgres/models';
+import { SecheressesPasseesModel, StationsSkiModel, TableCommuneModel } from '@/lib/postgres/models';
 import { GetTablecommune } from '@/lib/queries/databases/tableCommune';
-import { GetStationsSki } from '@/lib/queries/databases/tourisme';
+import { GetSecheressesTourisme, GetStationsSki } from '@/lib/queries/databases/tourisme';
 import { GetCommunesCoordinates } from '@/lib/queries/postgis/cartographie';
 import { useSearchParams } from 'next/navigation';
 import { useLayoutEffect, useState } from 'react';
@@ -15,6 +15,7 @@ import styles from '../../explorerDonnees.module.scss';
 import { StationsSki } from '../../indicateurs/tourisme/1-StationsSki';
 import { NombreCampings } from '../../indicateurs/tourisme/2-NombreCampings';
 import { EauPreleveeTourisme } from '../../indicateurs/tourisme/3-EauPreleveeTourisme';
+import { RestrictionsEauTourisme } from '../../indicateurs/tourisme/4-RestrictionsEauTourisme';
 
 interface Props {
   coordonneesCommunes: {
@@ -23,15 +24,16 @@ interface Props {
   } | null;
   stationsSki: StationsSkiModel[];
   tableCommune: TableCommuneModel[];
+  secheresses: SecheressesPasseesModel[];
 }
 
-export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune }: Props) => {
+export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune, secheresses }: Props) => {
   const searchParams = useSearchParams();
   const thematique = searchParams.get('thematique') as 'Tourisme';
   const code = searchParams.get('code')!;
   const libelle = searchParams.get('libelle')!;
   const type = searchParams.get('type')!;
-  const [data, setData] = useState({ coordonneesCommunes, stationsSki, tableCommune });
+  const [data, setData] = useState({ coordonneesCommunes, stationsSki, tableCommune, secheresses });
   const [isLoading, setIsLoading] = useState(false);
   const [isFirstRender, setIsFirstRender] = useState(true);
   const ongletsMenu = sommaireThematiques[thematique];
@@ -43,15 +45,17 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
     }
     setIsLoading(true);
     void (async () => {
-      const [newCoordonneesCommunes, newStationsSki, newTableCommune] = await Promise.all([
+      const [newCoordonneesCommunes, newStationsSki, newTableCommune, newSecheresses] = await Promise.all([
         GetCommunesCoordinates(code, libelle, type),
         GetStationsSki(code, libelle, type),
-        GetTablecommune(code, libelle, type)
+        GetTablecommune(code, libelle, type),
+        GetSecheressesTourisme(code, libelle, type)
       ]);
       setData({
         coordonneesCommunes: newCoordonneesCommunes,
         stationsSki: newStationsSki,
-        tableCommune: newTableCommune
+        tableCommune: newTableCommune,
+        secheresses: newSecheresses
       });
       setIsLoading(false);
     })();
@@ -180,6 +184,24 @@ export const DonneesTourisme = ({ coordonneesCommunes, stationsSki, tableCommune
             </H3>
           </div>
           <EauPreleveeTourisme />
+        </div>
+
+        {/* Restrictions d’eau et activité touristique */}
+        <div
+          id="Restrictions-d’eau-et-activité-touristique"
+          className={styles.indicateurMapWrapper}
+          style={{ borderTop: '1px solid var(--gris-medium)' }}
+        >
+          <div className={styles.h3Titles}>
+            <H3 style={{ color: 'var(--principales-vert)', fontSize: '1.25rem' }}>
+              Restrictions d’eau et activité touristique
+            </H3>
+          </div>
+          <RestrictionsEauTourisme
+            secheresses={data.secheresses}
+            tableCommune={data.tableCommune}
+            stationsSki={data.stationsSki}
+          />
         </div>
       </section>
 

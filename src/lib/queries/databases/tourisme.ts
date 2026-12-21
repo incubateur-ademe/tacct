@@ -1,9 +1,10 @@
 'use server';
 import type { Prisma } from '@/generated/client/client';
-import { StationSki, StationsSkiModel } from '@/lib/postgres/models';
+import { SecheressesPasseesModel, StationSki, StationsSkiModel } from '@/lib/postgres/models';
 import { parsePostgresArray } from '@/lib/utils/reusableFunctions/parsePostgresArray';
 import { FiltreTerritoire } from '../columns';
 import { prisma } from '../db';
+import { GetSecheressesPassees } from './gestionRisques';
 
 type StationsSkiLigne = {
   code_geographique: string;
@@ -90,6 +91,35 @@ export const GetStationsSki = async (
           libelle_epci: c.libelle_epci ?? '',
           stations: stationsParCommune.get(c.code_geographique) ?? []
         }));
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  })();
+  return Promise.race([dbQuery, timeoutPromise]);
+};
+
+// À l'échelle de la commune, l'indicateur porte sur toutes les communes de son EPCI
+export const GetSecheressesTourisme = async (
+  code: string,
+  libelle: string,
+  type: string
+): Promise<SecheressesPasseesModel[]> => {
+  if (type !== 'commune') return GetSecheressesPassees(code, libelle, type);
+  const timeoutPromise = new Promise<SecheressesPasseesModel[]>((resolve) =>
+    setTimeout(() => {
+      resolve([]);
+    }, 2000)
+  );
+  const dbQuery = (async () => {
+    try {
+      if (!libelle || !code) return [];
+      const commune = await prisma.postgis_v2_communes_drom.findFirst({
+        select: { epci: true },
+        where: { code_geographique: code }
+      });
+      if (!commune?.epci) return [];
+      return await prisma.secheresses.findMany({ where: { epci: commune.epci } });
     } catch (error) {
       console.error(error);
       return [];

@@ -1,6 +1,6 @@
 import { SecheressesPasseesModel } from "../postgres/models";
 
-type TypeRestrictions = "alerte" | "alerte_renforcee" | "crise" | "vigilance" | null;
+export type TypeRestrictions = "alerte" | "alerte_renforcee" | "crise" | "vigilance" | null;
 
 export const calculerMoyenneJoursMensuelleAvecRestriction = ({
   secheresses
@@ -92,7 +92,7 @@ export const joursDeRestrictionParMois = (
   return jours.size / 12;
 };
 
-const ORDRE_GRAVITE: TypeRestrictions[] = ['vigilance', 'alerte', 'alerte_renforcee', 'crise'];
+export const ORDRE_GRAVITE: TypeRestrictions[] = ['vigilance', 'alerte', 'alerte_renforcee', 'crise'];
 
 const graviteMax = (a: TypeRestrictions, b: TypeRestrictions): TypeRestrictions => {
   const indexA = a ? ORDRE_GRAVITE.indexOf(a) : -1;

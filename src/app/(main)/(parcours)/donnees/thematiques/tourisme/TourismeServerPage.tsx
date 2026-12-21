@@ -1,6 +1,6 @@
 import { SearchParams } from '@/app/(main)/types';
 import { TableCommuneModel } from '@/lib/postgres/models';
-import { GetStationsSki } from '@/lib/queries/databases/tourisme';
+import { GetSecheressesTourisme, GetStationsSki } from '@/lib/queries/databases/tourisme';
 import { GetCommunesCoordinates } from '@/lib/queries/postgis/cartographie';
 import { DonneesTourisme } from './DonneesTourisme';
 
@@ -9,9 +9,10 @@ const TourismeServerPage = async (props: {
   tableCommune: TableCommuneModel[];
 }) => {
   const { code, libelle, type } = await props.searchParams;
-  const [coordonneesCommunes, stationsSki] = await Promise.all([
+  const [coordonneesCommunes, stationsSki, secheresses] = await Promise.all([
     GetCommunesCoordinates(code, libelle, type),
-    GetStationsSki(code, libelle, type)
+    GetStationsSki(code, libelle, type),
+    GetSecheressesTourisme(code, libelle, type)
   ]);
 
   return (
@@ -19,6 +20,7 @@ const TourismeServerPage = async (props: {
       coordonneesCommunes={coordonneesCommunes}
       stationsSki={stationsSki}
       tableCommune={props.tableCommune}
+      secheresses={secheresses}
     />
   );
 };

@@ -99,6 +99,55 @@ export const NombreCampingsDynamicText = ({
   );
 };
 
+// Sources du texte (databases_v2.secheresses, table_commune.nombre_campings, stations_ski) :
+// « ont passé […] jours en alerte renforcée ou en crise » : jours du 1er juin au 30 septembre où au moins une commune avec camping ou station est au niveau alerte renforcée ou crise (src/lib/charts/tourisme.ts)
+// « limiter l’arrosage des golfs […] piscines collectives » : Guide de mise en œuvre des mesures de restriction des usages de l'eau en période de sécheresse, 2026, p. 19-20, https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_secheresse-2026.pdf
+// « l’arrêté-cadre sécheresse limite aussi la production de neige de culture » : arrêtés-cadres Savoie 2023-0424 (p. 29), Isère 38-2023-07-10-00009 (p. 23), Haute-Savoie DDT-2024-0474 (guide de lecture, p. 22)
+export const RestrictionsEauTourismeDynamicText = ({
+  joursForts,
+  annee,
+  aDesActivites,
+  neigeDansLeDepartement,
+  type
+}: {
+  joursForts: number;
+  annee: number;
+  aDesActivites: boolean;
+  neigeDansLeDepartement: boolean;
+  type: string;
+}) => {
+  const style = { color: 'var(--gris-dark)' };
+  const lieu = type === 'commune' ? 'votre EPCI' : 'votre territoire';
+  if (!aDesActivites) {
+    return (
+      <Body weight="bold" style={style}>
+        Aucun camping ni station de ski n’est recensé dans {lieu}.
+      </Body>
+    );
+  }
+  const phraseNeige = neigeDansLeDepartement
+    ? ' Dans votre département, l’arrêté-cadre sécheresse limite aussi la production de neige de culture et le remplissage des retenues dès le niveau d’alerte.'
+    : '';
+  if (joursForts === 0) {
+    return (
+      <Body weight="bold" style={style}>
+        À l’été {annee}, les communes de {lieu} qui accueillent un camping ou
+        une station de ski n’ont connu aucun jour en alerte renforcée ou en
+        crise.{phraseNeige}
+      </Body>
+    );
+  }
+  return (
+    <Body weight="bold" style={style}>
+      À l’été {annee}, les communes de {lieu} qui accueillent un camping ou une
+      station de ski ont passé {joursForts}&nbsp;{joursForts > 1 ? 'jours' : 'jour'} en
+      alerte renforcée ou en crise. À ces niveaux, le guide national prévoit de
+      limiter l’arrosage des golfs et d’interdire le remplissage des piscines
+      collectives, sauf remise à niveau.{phraseNeige}
+    </Body>
+  );
+};
+
 // Sources du texte : DGE, Gestion de l'eau dans le secteur du tourisme, 2024, https://www.entreprises.gouv.fr/files/files/Publications/2024/Etudes/synthese-etude-gestion-eau.pdf
 // « 335 millions de m³ » : p. 6 du PDF — « Prélèvement total du secteur touristique : 335 millions de m3 par an »
 // « 59 % pour l'hébergement » : p. 7 — « Si 59 % du prélèvement en eau total est associé au secteur de l'hébergement »

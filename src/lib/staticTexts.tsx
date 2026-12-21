@@ -1512,6 +1512,22 @@ export const AiresAppellationsControleesTourismeText = ({
   </>
 );
 
+export const RestrictionsEauTourismeText = () => (
+  <>
+    <Body size="sm">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
+    </Body>
+    <Body size="sm" style={{ marginTop: '1rem' }}>
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+      dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+      proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </Body>
+  </>
+);
+
 export const EauPreleveeTourismeText = () => (
   <div className="pt-10">
     <Body size="sm">
