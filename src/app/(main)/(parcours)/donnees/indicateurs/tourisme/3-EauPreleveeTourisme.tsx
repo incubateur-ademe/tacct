@@ -8,6 +8,7 @@ import {
 import { ExportButton } from '@/components/exports/ExportButton';
 import { ReadMoreFade } from '@/components/utils/ReadMoreFade';
 import { CustomTooltipNouveauParcours } from '@/components/utils/Tooltips';
+import { Body } from '@/design-system/base/Textes';
 import { EauPreleveeTourismeText } from '@/lib/staticTexts';
 import { EauPreleveeTourismeDynamicText } from '@/lib/textesIndicateurs/tourismeDynamicTexts';
 import { eauPreleveeTourismeTooltipText } from '@/lib/tooltipTexts';
@@ -99,6 +100,16 @@ export const EauPreleveeTourisme = () => {
         className={styles.datavizWrapper}
         style={{ borderRadius: '1rem 0 0 1rem', height: 'fit-content' }}
       >
+        <Body
+          weight="bold"
+          style={{
+            padding: '1.25rem 1.5rem',
+            textAlign: 'center',
+            borderBottom: '1px solid var(--gris-medium)'
+          }}
+        >
+          Répartition des prélèvements d’eau du tourisme à l’échelle nationale
+        </Body>
         <PieChartEauTourisme graphData={graphData} />
         <SourceExport
           anchor="Eau-prélevée-pour-le-tourisme"

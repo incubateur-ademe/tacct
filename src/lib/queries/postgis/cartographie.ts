@@ -162,7 +162,13 @@ export const GetCommunesCoordinates = async (
       // Construire la requête selon le type de territoire
       let result;
 
-      if (code && (code.startsWith("987") || code.startsWith("988") || code.startsWith("978") || code.startsWith("977"))) {
+      if (
+        code &&
+        (code.startsWith('987') ||
+          code.startsWith('988') ||
+          code.startsWith('978') ||
+          code.startsWith('977'))
+      ) {
         result = await prisma.$queryRaw<
           Array<{
             codes: string[];
@@ -357,10 +363,10 @@ export const GetErosionCotiere = async (
     (resolve) =>
       setTimeout(() => {
         console.log(
-          'GetErosionCotiere: Timeout reached (5 seconds), returning empty array.'
+          'GetErosionCotiere: Timeout reached (7 seconds), returning empty array.'
         );
         resolve([]);
-      }, 5000)
+      }, 7000)
   );
   //(string | ErosionCotiere[])[]
   const dbQuery: Promise<[ErosionCotiere[], string] | []> = (async () => {
