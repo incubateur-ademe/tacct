@@ -12,6 +12,7 @@ import { Barres } from './visualisations/Barres';
 import { ChiffreCle } from './visualisations/ChiffreCle';
 import { Courbe } from './visualisations/Courbe';
 import { Donut } from './visualisations/Donut';
+import { RepartitionReponses } from './visualisations/RepartitionReponses';
 import { Tableau } from './visualisations/Tableau';
 
 type Reponse = { cle: string; resultat: ResultatCarte } | { cle: string; erreur: 'delai' | 'echec' };
@@ -27,13 +28,22 @@ const Visualisation = ({ config, resultat }: { config: ConfigCarte; resultat: Re
     case 'chiffre':
       return <ChiffreCle resultat={resultat} />;
     case 'tableau':
-      return <Tableau resultat={resultat} colonnes={visualisation.colonnes} ordre={visualisation.ordre} />;
+      return (
+        <Tableau
+          resultat={resultat}
+          colonnes={visualisation.colonnes}
+          ordre={visualisation.ordre}
+          retourLigne={visualisation.retourLigne}
+        />
+      );
     case 'barres':
       return <Barres resultat={resultat} {...visualisation} />;
     case 'courbe':
       return <Courbe resultat={resultat} {...visualisation} />;
     case 'donut':
       return <Donut resultat={resultat} {...visualisation} />;
+    case 'repartitionTacctoscope':
+      return <RepartitionReponses resultat={resultat} />;
   }
 };
 

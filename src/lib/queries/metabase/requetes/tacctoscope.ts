@@ -1,6 +1,14 @@
 import { Prisma } from '@/generated/client/client';
+import { CRITERIA } from '@/lib/tacctoscope/content/criteria';
+import { buildQuestionKey } from '@/lib/tacctoscope/keys';
 import { COLONNES_DATE, filtreDate } from '../filtres';
 import type { Requetes } from '../types';
+
+const CLES_QUESTIONS = CRITERIA.flatMap((critere) =>
+  critere.questions.map((question) => buildQuestionKey(critere.slug, question.id))
+);
+
+const NB_QUESTIONS = CLES_QUESTIONS.length;
 
 export const requetesTacctoscope: Requetes = {
   94: (p) => Prisma.sql`
@@ -102,6 +110,8 @@ export const requetesTacctoscope: Requetes = {
     ORDER BY l."Clics" DESC
   `,
 
+  // Sessions : chaque réponse est rattachée à la session de la dernière page TACCToscope vue
+  // avant elle, sur un navigateur où l'utilisateur a été vu connecté.
   97: (p) => Prisma.sql`
     WITH comptes AS (
         SELECT id
@@ -109,16 +119,54 @@ export const requetesTacctoscope: Requetes = {
         WHERE roles NOT LIKE '%ROLE_ADMIN%'
           ${filtreDate(COLONNES_DATE.derniereConnexion, p.periode)}
     ),
-    questionnaires AS (
-        SELECT
-            a.user_id,
-            COUNT(DISTINCT a.question_key)                     AS nb_reponses,
-            COUNT(DISTINCT split_part(a.question_key, '.', 1)) AS nb_criteres,
-            MIN(split_part(a.question_key, '.', 1))            AS critere_unique,
-            MIN(a.created_at)                                  AS demarre_le
+    reponses AS (
+        SELECT a.user_id, a.question_key, a.created_at
         FROM tacct.tacctoscope_answer a
         JOIN comptes c ON c.id = a.user_id
-        GROUP BY a.user_id
+        WHERE a.question_key IN (${Prisma.join(CLES_QUESTIONS)})
+    ),
+    questionnaires AS (
+        SELECT
+            user_id,
+            COUNT(DISTINCT question_key)                     AS nb_reponses,
+            COUNT(DISTINCT split_part(question_key, '.', 1)) AS nb_criteres,
+            MIN(split_part(question_key, '.', 1))            AS critere_unique,
+            MIN(created_at)                                  AS demarre_le
+        FROM reponses
+        GROUP BY user_id
+    ),
+    complets AS (
+        SELECT user_id FROM questionnaires WHERE nb_reponses = ${NB_QUESTIONS}::int
+    ),
+    navigateurs AS (
+        SELECT DISTINCT p.distinct_id, c.user_id
+        FROM analytics.all_pageview_raw p
+        JOIN complets c ON p.user_id = c.user_id::text
+        WHERE p.distinct_id IS NOT NULL
+    ),
+    pages AS MATERIALIZED (
+        SELECT n.user_id, p.session_id, p.event_timestamp
+        FROM analytics.all_pageview_raw p
+        JOIN navigateurs n ON n.distinct_id = p.distinct_id
+        WHERE p.session_id <> ''
+          AND p.current_url LIKE '%/tacctoscope%'
+    ),
+    sessions AS (
+        SELECT
+            r.user_id,
+            COUNT(DISTINCT s.session_id)                 AS nb_sessions,
+            COUNT(*) FILTER (WHERE s.session_id IS NULL) AS non_rattachees
+        FROM reponses r
+        JOIN complets c ON c.user_id = r.user_id
+        LEFT JOIN LATERAL (
+            SELECT pg.session_id
+            FROM pages pg
+            WHERE pg.user_id = r.user_id
+              AND pg.event_timestamp <= r.created_at
+            ORDER BY pg.event_timestamp DESC
+            LIMIT 1
+        ) s ON true
+        GROUP BY r.user_id
     )
     SELECT t."Indicateur", t."Valeur"
     FROM (
@@ -130,12 +178,22 @@ export const requetesTacctoscope: Requetes = {
 
         UNION ALL
         SELECT 2, 'Questionnaires complétés à 100 %', COUNT(*)::numeric
-        FROM questionnaires WHERE nb_reponses >= 25
+        FROM complets
 
         UNION ALL
-        SELECT 3, 'Complétion moyenne des questionnaires démarrés il y a plus d''un mois (%)',
-               ROUND(AVG(nb_reponses::numeric) / 25 * 100, 1)
+        SELECT 3, 'Taux de complétion moyen de tous les questionnaires (%)',
+               ROUND(AVG(nb_reponses::numeric) / ${NB_QUESTIONS}::int * 100, 1)
+        FROM questionnaires
+
+        UNION ALL
+        SELECT 4, 'Complétion moyenne des questionnaires démarrés il y a plus d''un mois (%)',
+               ROUND(AVG(nb_reponses::numeric) / ${NB_QUESTIONS}::int * 100, 1)
         FROM questionnaires WHERE demarre_le < now() - INTERVAL '1 month'
+
+        UNION ALL
+        SELECT 5, 'Sessions en moyenne pour compléter le questionnaire',
+               ROUND(AVG(nb_sessions), 1)
+        FROM sessions WHERE non_rattachees = 0
     ) t
     ORDER BY t.ordre
   `,
@@ -238,5 +296,33 @@ export const requetesTacctoscope: Requetes = {
     LEFT JOIN reponses r ON r.value = v.valeur
     GROUP BY v.ordre, v.libelle
     ORDER BY v.ordre
+  `,
+
+  104: (p) => Prisma.sql`
+    WITH comptes AS (
+        SELECT id
+        FROM tacct."user"
+        WHERE roles NOT LIKE '%ROLE_ADMIN%'
+    ),
+    reponses AS (
+        SELECT
+            user_id,
+            question_key,
+            CASE value
+                WHEN 'absent'            THEN '1'
+                WHEN 'partiel'           THEN '2'
+                WHEN 'satisfaisant'      THEN '3'
+                WHEN 'tres_satisfaisant' THEN '4'
+                ELSE value
+            END AS valeur
+        FROM tacct.tacctoscope_answer
+        WHERE question_key IN (${Prisma.join(CLES_QUESTIONS)})
+          ${filtreDate(COLONNES_DATE.reponsesTacctoscope, p.periode)}
+    )
+    SELECT r.question_key AS cle, r.valeur, COUNT(*) AS nb
+    FROM reponses r
+    JOIN comptes c ON c.id = r.user_id
+    WHERE r.valeur IN ('1', '2', '3', '4', 'ne_sais_pas')
+    GROUP BY r.question_key, r.valeur
   `
 };

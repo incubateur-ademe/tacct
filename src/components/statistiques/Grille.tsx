@@ -28,12 +28,20 @@ const ContenuBloc = ({ bloc, initiaux }: { bloc: Bloc; initiaux: Resultats }) =>
   }
 };
 
-export const Grille = ({ blocs, initiaux }: { blocs: Bloc[]; initiaux: Resultats }) => {
+export const Grille = ({
+  blocs,
+  initiaux,
+  lignesAuto
+}: {
+  blocs: Bloc[];
+  initiaux: Resultats;
+  lignesAuto?: boolean;
+}) => {
   const tries = [...blocs].sort(
     (a, b) => a.position.ligne - b.position.ligne || a.position.colonne - b.position.colonne
   );
   return (
-    <div className={styles.grille}>
+    <div className={`${styles.grille} ${lignesAuto ? styles.grilleLignesAuto : ''}`}>
       {tries.map((bloc) => {
         const style: StyleCellule = {
           '--colonne': bloc.position.colonne + 1,

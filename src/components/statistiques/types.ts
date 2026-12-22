@@ -14,7 +14,8 @@ export type ColonneTableau = {
 
 export type Visualisation =
   | { type: 'chiffre' }
-  | { type: 'tableau'; colonnes?: Record<string, ColonneTableau>; ordre?: string[] }
+  | { type: 'tableau'; colonnes?: Record<string, ColonneTableau>; ordre?: string[]; retourLigne?: boolean }
+  | { type: 'repartitionTacctoscope' }
   | {
       type: 'barres';
       x: string;
@@ -56,4 +57,5 @@ export type TableauDeBord = {
   id: number;
   nom: string;
   blocs: Bloc[];
+  lignesAuto?: boolean;
 };

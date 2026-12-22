@@ -49,7 +49,7 @@ export const TableauxDeBord = ({ tableaux, initiaux }: { tableaux: TableauDeBord
           return (
             <div key={tableau.id} hidden={tableau.nom !== actif}>
               {recus ? (
-                <Grille blocs={tableau.blocs} initiaux={recus} />
+                <Grille blocs={tableau.blocs} initiaux={recus} lignesAuto={tableau.lignesAuto} />
               ) : (
                 <div className={styles.chargement} role="status" style={{ padding: '3rem 0' }}>
                   <span>Chargement…</span>

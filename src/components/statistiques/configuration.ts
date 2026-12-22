@@ -363,7 +363,7 @@ const pageComptes: TableauDeBord = {
       carte: 81,
       titre: 'Nombre de comptes utilisateur',
       description: 'La fusion des outils = 10 août',
-      visualisation: { type: 'tableau' },
+      visualisation: { type: 'tableau', retourLigne: true },
       periode: 'past6months~',
       position: { ligne: 0, colonne: 15, largeur: 9, hauteur: 8 }
     },
@@ -403,7 +403,7 @@ const pageTacctoscope: TableauDeBord = {
       type: 'carte',
       carte: 99,
       titre: 'Nombre de comptes utilisateur',
-      visualisation: { type: 'tableau' },
+      visualisation: { type: 'tableau', retourLigne: true },
       periode: 'past6months~',
       position: { ligne: 0, colonne: 0, largeur: 12, hauteur: 7 }
     },
@@ -419,7 +419,9 @@ const pageTacctoscope: TableauDeBord = {
       type: 'carte',
       carte: 97,
       titre: 'Complétion des questionnaires',
-      visualisation: { type: 'tableau' },
+      description:
+        "Calculs sur les questions actuelles du TACCToscope : les réponses aux questions supprimées ne sont pas comptées.\nSessions en moyenne : pour chaque questionnaire complété à 100 %, chaque réponse est rattachée à la session de la dernière page TACCToscope vue avant elle. Seuls les questionnaires dont toutes les réponses ont pu être rattachées sont comptés. Les réponses données sans être connecté sont importées en une fois à la connexion et comptent pour une seule session.",
+      visualisation: { type: 'tableau', retourLigne: true },
       periode: 'past6months~',
       position: { ligne: 7, colonne: 0, largeur: 12, hauteur: 6 }
     },
@@ -477,11 +479,35 @@ const pageTacctoscope: TableauDeBord = {
   ]
 };
 
-export const TABLEAUX_DE_BORD: TableauDeBord[] = [pagePublique, pagePrivee, pageComptes, pageTacctoscope];
+const pageReponsesTacctoscope: TableauDeBord = {
+  id: 8,
+  nom: 'Réponses TACCToscope',
+  lignesAuto: true,
+  blocs: [
+    {
+      type: 'carte',
+      carte: 104,
+      titre: 'Répartition des réponses par question',
+      description:
+        'Lecture : X % des utilisateurs ayant répondu à la question ont choisi cette réponse. La réponse la plus choisie est mise en avant.\nLa période porte sur la date de la première réponse à la question.',
+      visualisation: { type: 'repartitionTacctoscope' },
+      periode: 'past6months~',
+      position: { ligne: 0, colonne: 0, largeur: 24, hauteur: 1 }
+    }
+  ]
+};
+
+export const TABLEAUX_DE_BORD: TableauDeBord[] = [
+  pagePublique,
+  pagePrivee,
+  pageComptes,
+  pageTacctoscope,
+  pageReponsesTacctoscope
+];
 
 export const TABLEAU_PUBLIC = pagePublique;
 
-export const TABLEAUX_PRIVES: TableauDeBord[] = [pagePrivee, pageTacctoscope, pageComptes];
+export const TABLEAUX_PRIVES: TableauDeBord[] = [pagePrivee, pageTacctoscope, pageReponsesTacctoscope, pageComptes];
 
 export const CARTES_PUBLIQUES = new Set(
   pagePublique.blocs.flatMap((bloc) => (bloc.type === 'carte' ? [bloc.carte] : []))

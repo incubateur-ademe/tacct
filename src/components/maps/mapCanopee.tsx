@@ -1,5 +1,6 @@
 'use client';
 
+import { BoutonSecondaireClassic } from '@/design-system/base/Boutons';
 import maplibregl from '@/lib/maplibre';
 import { mapStyles } from 'carte-facile';
 import 'carte-facile/carte-facile.css';
@@ -240,7 +241,7 @@ export const MapCanopee = (props: {
   legend?: React.ReactNode;
   style?: React.CSSProperties;
   onLoadingChange?: (isLoading: boolean) => void;
-  onHauteurMoyenne?: (hauteurMoyenne: HauteurMoyenneCanopee) => void;
+  onHauteurMoyenne?: (hauteurMoyenne: HauteurMoyenneCanopee | undefined) => void;
 }) => {
   const {
     coordonneesCommunes,
@@ -255,6 +256,8 @@ export const MapCanopee = (props: {
   } = props;
 
   const [isLoading, setIsLoading] = useState(true);
+  const [echecChargement, setEchecChargement] = useState(false);
+  const [tentative, setTentative] = useState(0);
   const [maxObservedVal, setMaxObservedVal] = useState<number | null>(null);
   const hasLoadedOnce = useRef(false);
   const rasterDataRef = useRef<RasterData | null>(null);
@@ -409,6 +412,7 @@ export const MapCanopee = (props: {
         if (!abortController.signal.aborted) {
           console.error('Erreur chargement COG canopée :', error);
           onHauteurMoyenne?.('indisponible');
+          setEchecChargement(true);
         }
       } finally {
         if (!abortController.signal.aborted) {
@@ -430,47 +434,72 @@ export const MapCanopee = (props: {
         mapRef.current = null;
       }
     };
-  }, [coordonneesCommunes, contoursCommunes, contourTerritoire]);
+  }, [coordonneesCommunes, contoursCommunes, contourTerritoire, tentative]);
+
+  const recharger = () => {
+    setEchecChargement(false);
+    onHauteurMoyenne?.(undefined);
+    setTentative((t) => t + 1);
+  };
 
   return (
-    <AccessibleMapWrapper
-      ariaLabel="Carte raster représentant la hauteur de la canopée forestière (en mètres) sur votre territoire"
-      style={{ position: 'relative', ...style }}
-    >
-      <style jsx global>{`
-        @keyframes spin {
-          0% {
-            transform: rotate(0deg);
+    <div style={{ position: 'relative' }}>
+      <AccessibleMapWrapper
+        ariaLabel="Carte raster représentant la hauteur de la canopée forestière (en mètres) sur votre territoire"
+        style={{ position: 'relative', ...style }}
+      >
+        <style jsx global>{`
+          @keyframes spin {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
           }
-          100% {
-            transform: rotate(360deg);
-          }
-        }
-      `}</style>
-      <div ref={mapContainer} style={{ height: '500px', width: '100%' }} />
-      {isLoading && (
-        <div className={styles.tileLoadingWrapper}>
-          <div
-            style={{
-              width: '16px',
-              height: '16px',
-              border: '2px solid #f3f3f3',
-              borderTop: '2px solid #3498db',
-              borderRadius: '50%',
-              animation: 'spin 1s linear infinite',
-              alignSelf: 'center',
-              marginRight: '0.5rem'
-            }}
+        `}</style>
+        <div ref={mapContainer} style={{ height: '500px', width: '100%' }} />
+        {isLoading && (
+          <div className={styles.tileLoadingWrapper}>
+            <div
+              style={{
+                width: '16px',
+                height: '16px',
+                border: '2px solid #f3f3f3',
+                borderTop: '2px solid #3498db',
+                borderRadius: '50%',
+                animation: 'spin 1s linear infinite',
+                alignSelf: 'center',
+                marginRight: '0.5rem'
+              }}
+            />
+            Chargement des données cartographiques...
+          </div>
+        )}
+        <div
+          className={`${styles.legendRGA} canopeeLegendWrapper`}
+          style={{ width: 'auto', justifyContent: 'center' }}
+        >
+          <HauteurCanopeeLegend />
+        </div>
+      </AccessibleMapWrapper>
+      {echecChargement && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '250px',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 1000
+          }}
+        >
+          <BoutonSecondaireClassic
+            size="md"
+            text="Recharger les données"
+            onClick={recharger}
           />
-          Chargement des données cartographiques...
         </div>
       )}
-      <div
-        className={`${styles.legendRGA} canopeeLegendWrapper`}
-        style={{ width: 'auto', justifyContent: 'center' }}
-      >
-        <HauteurCanopeeLegend />
-      </div>
-    </AccessibleMapWrapper>
+    </div>
   );
 };
