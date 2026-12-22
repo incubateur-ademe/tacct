@@ -332,7 +332,8 @@ export const ExportPngMaplibreButton = ({
               html2canvas(originalLegendDiv, {
                 useCORS: true,
                 logging: false,
-                imageTimeout: 4000
+                imageTimeout: 4000,
+                windowWidth: document.documentElement.clientWidth
               }),
               new Promise<never>((_, reject) =>
                 setTimeout(
@@ -476,7 +477,8 @@ export async function generateMapPngBlob({
             html2canvas(originalLegendDiv, {
               useCORS: true,
               logging: false,
-              imageTimeout: 4000
+              imageTimeout: 4000,
+              windowWidth: document.documentElement.clientWidth
             }),
             new Promise<never>((_, reject) =>
               setTimeout(() => reject(new Error('html2canvas timeout')), 20000)

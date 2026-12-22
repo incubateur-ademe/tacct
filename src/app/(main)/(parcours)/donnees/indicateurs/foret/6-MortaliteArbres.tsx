@@ -86,12 +86,12 @@ export const MortaliteArbres = ({
             )}
             <div className={styles.text}>
               <MortaliteArbresDynamicText departements={departements} isOutreMer={isOutreMer} type={type} />
+              <CustomTooltipNouveauParcours
+                title={mortaliteArbresTooltipText}
+                texte="D'où vient ce chiffre ?"
+              />
             </div>
           </div>
-          <CustomTooltipNouveauParcours
-            title={mortaliteArbresTooltipText}
-            texte="D'où vient ce chiffre ?"
-          />
           <ReadMoreFade maxHeight={100}>
             <MortaliteArbresText />
           </ReadMoreFade>

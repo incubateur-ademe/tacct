@@ -105,7 +105,12 @@ export const MapDeficitFoliaire = ({
         if (hoveredRef.current !== proprietes.code_greco) {
           hoveredRef.current = proprietes.code_greco;
           popupRef.current?.remove();
-          popupRef.current = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: 'none' })
+          popupRef.current = new maplibregl.Popup({
+            closeButton: false,
+            closeOnClick: false,
+            maxWidth: 'none',
+            className: 'popup-premier-plan'
+          })
             .setLngLat(e.lngLat)
             .setHTML(html)
             .addTo(map);
@@ -161,12 +166,18 @@ export const MapDeficitFoliaire = ({
           border-radius: 6px !important;
           padding: 0.5rem 1rem !important;
         }
+        .map-container {
+          overflow: visible !important;
+        }
+        .popup-premier-plan {
+          z-index: 2;
+        }
       `}</style>
       <AccessibleMapWrapper
         ariaLabel={ariaLabel}
         style={{ position: 'relative', aspectRatio: '1.146' }}
       >
-        <div ref={mapContainer} style={{ position: 'absolute', inset: 0 }} />
+        <div ref={mapContainer} className="map-container" style={{ position: 'absolute', inset: 0 }} />
       </AccessibleMapWrapper>
     </>
   );

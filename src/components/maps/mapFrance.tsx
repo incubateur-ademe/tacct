@@ -123,7 +123,8 @@ export const MapJson = (props: {
           popupRef.current = new maplibregl.Popup({
             closeButton: false,
             closeOnClick: false,
-            maxWidth: 'none'
+            maxWidth: 'none',
+            className: 'popup-premier-plan'
           })
             .setLngLat(e.lngLat)
             .setHTML(MoustiqueTigreTooltip(nom, valeur, couleur))
@@ -217,12 +218,15 @@ export const MapJson = (props: {
         .map-container {
             overflow: visible !important;
           }
+        .popup-premier-plan {
+          z-index: 2;
+        }
       `}</style>
       <AccessibleMapWrapper
         ariaLabel={ariaLabel}
         style={{ position: 'relative', aspectRatio: '1.146' }}
       >
-        <div ref={mapContainer} style={{ position: 'absolute', inset: 0 }} />
+        <div ref={mapContainer} className="map-container" style={{ position: 'absolute', inset: 0 }} />
       </AccessibleMapWrapper>
     </>
   );
