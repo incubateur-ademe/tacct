@@ -966,6 +966,8 @@ export type TableCommuneModel = {
   codes_greco: string[] | null;
   surfaces_greco_ha: number[] | null;
   nombre_campings: number | null;
+  nombre_golfs: number | null;
+  nombre_hotels: number | null;
 };
 
 export type DebroussaillementModel = {

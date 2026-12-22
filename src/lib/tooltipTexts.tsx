@@ -884,7 +884,8 @@ export const eauPreleveeTourismeTooltipText = (
 export const restrictionsEauTourismeTooltipText = (
   <Body weight="bold" size="sm">
     Il s’agit du nombre de jours, du 1er juin au 30 septembre, où au moins une
-    commune du territoire accueillant un camping ou une station de ski était
+    commune du territoire accueillant un camping, un hôtel, un golf ou une
+    station de ski était
     en alerte renforcée ou en crise, d’après les arrêtés de restriction pris
     par les préfets. À l’échelle d’une commune, le chiffre porte sur toutes
     les communes de son EPCI. Les mesures citées sont les mesures minimales du

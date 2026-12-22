@@ -99,8 +99,9 @@ export const NombreCampingsDynamicText = ({
   );
 };
 
-// Sources du texte (databases_v2.secheresses, table_commune.nombre_campings, stations_ski) :
-// « ont passé […] jours en alerte renforcée ou en crise » : jours du 1er juin au 30 septembre où au moins une commune avec camping ou station est au niveau alerte renforcée ou crise (src/lib/charts/tourisme.ts)
+// Sources du texte (databases_v2.secheresses, table_commune.nombre_campings / nombre_hotels / nombre_golfs, stations_ski) :
+// « ont passé […] jours en alerte renforcée ou en crise » : jours du 1er juin au 30 septembre où au moins une commune avec camping, hôtel, golf ou station est au niveau alerte renforcée ou crise (src/lib/charts/tourisme.ts)
+// nombre_hotels : Insee, DS_TOUR_CAP 2026 (notebook nombre_campings) ; nombre_golfs : Insee, BPE 2025, type F108, installations avec parcours ou practice (notebook nombre_golfs)
 // « limiter l’arrosage des golfs […] piscines collectives » : Guide de mise en œuvre des mesures de restriction des usages de l'eau en période de sécheresse, 2026, p. 19-20, https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_secheresse-2026.pdf
 // « l’arrêté-cadre sécheresse limite aussi la production de neige de culture » : arrêtés-cadres Savoie 2023-0424 (p. 29), Isère 38-2023-07-10-00009 (p. 23), Haute-Savoie DDT-2024-0474 (guide de lecture, p. 22)
 export const RestrictionsEauTourismeDynamicText = ({
@@ -121,7 +122,7 @@ export const RestrictionsEauTourismeDynamicText = ({
   if (!aDesActivites) {
     return (
       <Body weight="bold" style={style}>
-        Aucun camping ni station de ski n’est recensé dans {lieu}.
+        Aucun camping, hôtel, golf ni station de ski n’est recensé dans {lieu}.
       </Body>
     );
   }
@@ -131,16 +132,16 @@ export const RestrictionsEauTourismeDynamicText = ({
   if (joursForts === 0) {
     return (
       <Body weight="bold" style={style}>
-        À l’été {annee}, les communes de {lieu} qui accueillent un camping ou
-        une station de ski n’ont connu aucun jour en alerte renforcée ou en
-        crise.{phraseNeige}
+        À l’été {annee}, les communes de {lieu} qui accueillent un camping, un
+        hôtel, un golf ou une station de ski n’ont connu aucun jour en alerte
+        renforcée ou en crise.{phraseNeige}
       </Body>
     );
   }
   return (
     <Body weight="bold" style={style}>
-      À l’été {annee}, les communes de {lieu} qui accueillent un camping ou une
-      station de ski ont passé {joursForts}&nbsp;{joursForts > 1 ? 'jours' : 'jour'} en
+      À l’été {annee}, les communes de {lieu} qui accueillent un camping, un
+      hôtel, un golf ou une station de ski ont passé {joursForts}&nbsp;{joursForts > 1 ? 'jours' : 'jour'} en
       alerte renforcée ou en crise. À ces niveaux, le guide national prévoit de
       limiter l’arrosage des golfs et d’interdire le remplissage des piscines
       collectives, sauf remise à niveau.{phraseNeige}

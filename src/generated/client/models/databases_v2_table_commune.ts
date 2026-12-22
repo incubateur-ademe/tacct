@@ -33,6 +33,8 @@ export type Databases_v2_table_communeAvgAggregateOutputType = {
   surface_foret_ha: number | null
   surfaces_greco_ha: number | null
   nombre_campings: number | null
+  nombre_golfs: number | null
+  nombre_hotels: number | null
 }
 
 export type Databases_v2_table_communeSumAggregateOutputType = {
@@ -42,6 +44,8 @@ export type Databases_v2_table_communeSumAggregateOutputType = {
   surface_foret_ha: number | null
   surfaces_greco_ha: number[]
   nombre_campings: number | null
+  nombre_golfs: number | null
+  nombre_hotels: number | null
 }
 
 export type Databases_v2_table_communeMinAggregateOutputType = {
@@ -68,6 +72,8 @@ export type Databases_v2_table_communeMinAggregateOutputType = {
   surface_commune_ha: number | null
   surface_foret_ha: number | null
   nombre_campings: number | null
+  nombre_golfs: number | null
+  nombre_hotels: number | null
 }
 
 export type Databases_v2_table_communeMaxAggregateOutputType = {
@@ -94,6 +100,8 @@ export type Databases_v2_table_communeMaxAggregateOutputType = {
   surface_commune_ha: number | null
   surface_foret_ha: number | null
   nombre_campings: number | null
+  nombre_golfs: number | null
+  nombre_hotels: number | null
 }
 
 export type Databases_v2_table_communeCountAggregateOutputType = {
@@ -127,6 +135,8 @@ export type Databases_v2_table_communeCountAggregateOutputType = {
   codes_greco: number
   surfaces_greco_ha: number
   nombre_campings: number
+  nombre_golfs: number
+  nombre_hotels: number
   _all: number
 }
 
@@ -138,6 +148,8 @@ export type Databases_v2_table_communeAvgAggregateInputType = {
   surface_foret_ha?: true
   surfaces_greco_ha?: true
   nombre_campings?: true
+  nombre_golfs?: true
+  nombre_hotels?: true
 }
 
 export type Databases_v2_table_communeSumAggregateInputType = {
@@ -147,6 +159,8 @@ export type Databases_v2_table_communeSumAggregateInputType = {
   surface_foret_ha?: true
   surfaces_greco_ha?: true
   nombre_campings?: true
+  nombre_golfs?: true
+  nombre_hotels?: true
 }
 
 export type Databases_v2_table_communeMinAggregateInputType = {
@@ -173,6 +187,8 @@ export type Databases_v2_table_communeMinAggregateInputType = {
   surface_commune_ha?: true
   surface_foret_ha?: true
   nombre_campings?: true
+  nombre_golfs?: true
+  nombre_hotels?: true
 }
 
 export type Databases_v2_table_communeMaxAggregateInputType = {
@@ -199,6 +215,8 @@ export type Databases_v2_table_communeMaxAggregateInputType = {
   surface_commune_ha?: true
   surface_foret_ha?: true
   nombre_campings?: true
+  nombre_golfs?: true
+  nombre_hotels?: true
 }
 
 export type Databases_v2_table_communeCountAggregateInputType = {
@@ -232,6 +250,8 @@ export type Databases_v2_table_communeCountAggregateInputType = {
   codes_greco?: true
   surfaces_greco_ha?: true
   nombre_campings?: true
+  nombre_golfs?: true
+  nombre_hotels?: true
   _all?: true
 }
 
@@ -352,6 +372,8 @@ export type Databases_v2_table_communeGroupByOutputType = {
   codes_greco: string[]
   surfaces_greco_ha: number[]
   nombre_campings: number | null
+  nombre_golfs: number | null
+  nombre_hotels: number | null
   _count: Databases_v2_table_communeCountAggregateOutputType | null
   _avg: Databases_v2_table_communeAvgAggregateOutputType | null
   _sum: Databases_v2_table_communeSumAggregateOutputType | null
@@ -408,6 +430,8 @@ export type databases_v2_table_communeWhereInput = {
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
   nombre_campings?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
+  nombre_golfs?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
+  nombre_hotels?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
 }
 
 export type databases_v2_table_communeOrderByWithRelationInput = {
@@ -441,6 +465,8 @@ export type databases_v2_table_communeOrderByWithRelationInput = {
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type databases_v2_table_communeWhereUniqueInput = Prisma.AtLeast<{
@@ -477,6 +503,8 @@ export type databases_v2_table_communeWhereUniqueInput = Prisma.AtLeast<{
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
   nombre_campings?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
+  nombre_golfs?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
+  nombre_hotels?: Prisma.IntNullableFilter<"databases_v2_table_commune"> | number | null
 }, "index">
 
 export type databases_v2_table_communeOrderByWithAggregationInput = {
@@ -510,6 +538,8 @@ export type databases_v2_table_communeOrderByWithAggregationInput = {
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrderInput | Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.databases_v2_table_communeCountOrderByAggregateInput
   _avg?: Prisma.databases_v2_table_communeAvgOrderByAggregateInput
   _max?: Prisma.databases_v2_table_communeMaxOrderByAggregateInput
@@ -551,6 +581,8 @@ export type databases_v2_table_communeScalarWhereWithAggregatesInput = {
   codes_greco?: Prisma.StringNullableListFilter<"databases_v2_table_commune">
   surfaces_greco_ha?: Prisma.FloatNullableListFilter<"databases_v2_table_commune">
   nombre_campings?: Prisma.IntNullableWithAggregatesFilter<"databases_v2_table_commune"> | number | null
+  nombre_golfs?: Prisma.IntNullableWithAggregatesFilter<"databases_v2_table_commune"> | number | null
+  nombre_hotels?: Prisma.IntNullableWithAggregatesFilter<"databases_v2_table_commune"> | number | null
 }
 
 export type databases_v2_table_communeCreateInput = {
@@ -584,6 +616,8 @@ export type databases_v2_table_communeCreateInput = {
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
   nombre_campings?: number | null
+  nombre_golfs?: number | null
+  nombre_hotels?: number | null
 }
 
 export type databases_v2_table_communeUncheckedCreateInput = {
@@ -617,6 +651,8 @@ export type databases_v2_table_communeUncheckedCreateInput = {
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
   nombre_campings?: number | null
+  nombre_golfs?: number | null
+  nombre_hotels?: number | null
 }
 
 export type databases_v2_table_communeUpdateInput = {
@@ -650,6 +686,8 @@ export type databases_v2_table_communeUpdateInput = {
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
   nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_golfs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_hotels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeUncheckedUpdateInput = {
@@ -683,6 +721,8 @@ export type databases_v2_table_communeUncheckedUpdateInput = {
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
   nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_golfs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_hotels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeCreateManyInput = {
@@ -716,6 +756,8 @@ export type databases_v2_table_communeCreateManyInput = {
   codes_greco?: Prisma.databases_v2_table_communeCreatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeCreatesurfaces_greco_haInput | number[]
   nombre_campings?: number | null
+  nombre_golfs?: number | null
+  nombre_hotels?: number | null
 }
 
 export type databases_v2_table_communeUpdateManyMutationInput = {
@@ -749,6 +791,8 @@ export type databases_v2_table_communeUpdateManyMutationInput = {
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
   nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_golfs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_hotels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type databases_v2_table_communeUncheckedUpdateManyInput = {
@@ -782,6 +826,8 @@ export type databases_v2_table_communeUncheckedUpdateManyInput = {
   codes_greco?: Prisma.databases_v2_table_communeUpdatecodes_grecoInput | string[]
   surfaces_greco_ha?: Prisma.databases_v2_table_communeUpdatesurfaces_greco_haInput | number[]
   nombre_campings?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_golfs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  nombre_hotels?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type FloatNullableListFilter<$PrismaModel = never> = {
@@ -823,6 +869,8 @@ export type databases_v2_table_communeCountOrderByAggregateInput = {
   codes_greco?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeAvgOrderByAggregateInput = {
@@ -832,6 +880,8 @@ export type databases_v2_table_communeAvgOrderByAggregateInput = {
   surface_foret_ha?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeMaxOrderByAggregateInput = {
@@ -858,6 +908,8 @@ export type databases_v2_table_communeMaxOrderByAggregateInput = {
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeMinOrderByAggregateInput = {
@@ -884,6 +936,8 @@ export type databases_v2_table_communeMinOrderByAggregateInput = {
   surface_commune_ha?: Prisma.SortOrder
   surface_foret_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeSumOrderByAggregateInput = {
@@ -893,6 +947,8 @@ export type databases_v2_table_communeSumOrderByAggregateInput = {
   surface_foret_ha?: Prisma.SortOrder
   surfaces_greco_ha?: Prisma.SortOrder
   nombre_campings?: Prisma.SortOrder
+  nombre_golfs?: Prisma.SortOrder
+  nombre_hotels?: Prisma.SortOrder
 }
 
 export type databases_v2_table_communeCreateaires_appellations_controlees_nomInput = {
@@ -999,6 +1055,8 @@ export type databases_v2_table_communeSelect<ExtArgs extends runtime.Types.Exten
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
   nombre_campings?: boolean
+  nombre_golfs?: boolean
+  nombre_hotels?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1032,6 +1090,8 @@ export type databases_v2_table_communeSelectCreateManyAndReturn<ExtArgs extends 
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
   nombre_campings?: boolean
+  nombre_golfs?: boolean
+  nombre_hotels?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1065,6 +1125,8 @@ export type databases_v2_table_communeSelectUpdateManyAndReturn<ExtArgs extends 
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
   nombre_campings?: boolean
+  nombre_golfs?: boolean
+  nombre_hotels?: boolean
 }, ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type databases_v2_table_communeSelectScalar = {
@@ -1098,9 +1160,11 @@ export type databases_v2_table_communeSelectScalar = {
   codes_greco?: boolean
   surfaces_greco_ha?: boolean
   nombre_campings?: boolean
+  nombre_golfs?: boolean
+  nombre_hotels?: boolean
 }
 
-export type databases_v2_table_communeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"index" | "code_geographique" | "libelle_geographique" | "epci" | "libelle_epci" | "departement" | "libelle_departement" | "region" | "ept" | "libelle_petr" | "code_pnr" | "libelle_pnr" | "atlas_biodiversite_nom" | "atlas_biodiversite_annee_debut" | "atlas_biodiversite_avancement" | "type_touristique" | "otex_12_postes" | "part_irr_sau_2020" | "agriculture_part_over_55" | "couverture_lcz" | "aires_appellations_controlees_nom" | "aires_appellations_controlees_signe" | "projets_alimentaires_territoriaux" | "surface_commune_ha" | "surface_foret_ha" | "code_polem" | "libelle_polem" | "codes_greco" | "surfaces_greco_ha" | "nombre_campings", ExtArgs["result"]["databases_v2_table_commune"]>
+export type databases_v2_table_communeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"index" | "code_geographique" | "libelle_geographique" | "epci" | "libelle_epci" | "departement" | "libelle_departement" | "region" | "ept" | "libelle_petr" | "code_pnr" | "libelle_pnr" | "atlas_biodiversite_nom" | "atlas_biodiversite_annee_debut" | "atlas_biodiversite_avancement" | "type_touristique" | "otex_12_postes" | "part_irr_sau_2020" | "agriculture_part_over_55" | "couverture_lcz" | "aires_appellations_controlees_nom" | "aires_appellations_controlees_signe" | "projets_alimentaires_territoriaux" | "surface_commune_ha" | "surface_foret_ha" | "code_polem" | "libelle_polem" | "codes_greco" | "surfaces_greco_ha" | "nombre_campings" | "nombre_golfs" | "nombre_hotels", ExtArgs["result"]["databases_v2_table_commune"]>
 
 export type $databases_v2_table_communePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "databases_v2_table_commune"
@@ -1136,6 +1200,8 @@ export type $databases_v2_table_communePayload<ExtArgs extends runtime.Types.Ext
     codes_greco: string[]
     surfaces_greco_ha: number[]
     nombre_campings: number | null
+    nombre_golfs: number | null
+    nombre_hotels: number | null
   }, ExtArgs["result"]["databases_v2_table_commune"]>
   composites: {}
 }
@@ -1589,6 +1655,8 @@ export interface databases_v2_table_communeFieldRefs {
   readonly codes_greco: Prisma.FieldRef<"databases_v2_table_commune", 'String[]'>
   readonly surfaces_greco_ha: Prisma.FieldRef<"databases_v2_table_commune", 'Float[]'>
   readonly nombre_campings: Prisma.FieldRef<"databases_v2_table_commune", 'Int'>
+  readonly nombre_golfs: Prisma.FieldRef<"databases_v2_table_commune", 'Int'>
+  readonly nombre_hotels: Prisma.FieldRef<"databases_v2_table_commune", 'Int'>
 }
     
 

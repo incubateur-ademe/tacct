@@ -31,30 +31,49 @@ const lirePeriodes = (secheresse: SecheressesPasseesModel): PeriodeRestriction[]
     ) as PeriodeRestriction[])
     : [];
 
+type ColonneEquipement = 'nombre_campings' | 'nombre_hotels' | 'nombre_golfs';
+
+const COLONNES_EQUIPEMENTS: ColonneEquipement[] = [
+  'nombre_campings',
+  'nombre_hotels',
+  'nombre_golfs'
+];
+
 export const communesTouristiques = (
   tableCommune: TableCommuneModel[],
   stationsSki: StationsSkiModel[]
 ) =>
   new Set([
     ...tableCommune
-      .filter((c) => (c.nombre_campings ?? 0) > 0)
+      .filter((c) => COLONNES_EQUIPEMENTS.some((colonne) => (c[colonne] ?? 0) > 0))
       .map((c) => c.code_geographique),
     ...stationsSki.filter((c) => c.stations.length > 0).map((c) => c.code_geographique)
   ]);
+
+// Arrondissements exclus : la commune de Paris, Lyon ou Marseille porte déjà leur somme
+const compterEquipement = (tableCommune: TableCommuneModel[], colonne: ColonneEquipement) => {
+  const communes = tableCommune.filter(
+    (c) => !listeArrondissements.includes(c.code_geographique) && (c[colonne] ?? 0) > 0
+  );
+  return {
+    nombre: communes.reduce((acc, c) => acc + (c[colonne] ?? 0), 0),
+    communes: communes.length
+  };
+};
 
 export const activitesPresentes = (
   tableCommune: TableCommuneModel[],
   stationsSki: StationsSkiModel[]
 ) => {
-  const communesAvecCamping = tableCommune.filter(
-    (c) => !listeArrondissements.includes(c.code_geographique) && (c.nombre_campings ?? 0) > 0
-  );
   const communesAvecStation = stationsSki.filter((c) => c.stations.length > 0);
   return {
-    campings: communesAvecCamping.reduce((acc, c) => acc + (c.nombre_campings ?? 0), 0),
-    communesCampings: communesAvecCamping.length,
-    stations: new Set(communesAvecStation.flatMap((c) => c.stations.map((s) => s.id))).size,
-    communesStations: communesAvecStation.length
+    campings: compterEquipement(tableCommune, 'nombre_campings'),
+    hotels: compterEquipement(tableCommune, 'nombre_hotels'),
+    golfs: compterEquipement(tableCommune, 'nombre_golfs'),
+    stations: {
+      nombre: new Set(communesAvecStation.flatMap((c) => c.stations.map((s) => s.id))).size,
+      communes: communesAvecStation.length
+    }
   };
 };
 

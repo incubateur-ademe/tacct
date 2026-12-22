@@ -27,7 +27,7 @@ import { useMemo, useState } from 'react';
 import styles from '../../explorerDonnees.module.scss';
 
 const SOURCE =
-  'Source : Ministère de la transition écologique, 2026 ; INSEE, 2026 ; STRMTG et INRAE, 2026 (consultées en décembre 2026)';
+  'Source : Ministère de la transition écologique, 2026 ; INSEE (capacité d’hébergement touristique, base permanente des équipements), 2026 et 2025 ; STRMTG et INRAE, 2026 (consultées en décembre 2026)';
 
 const pluriel = (n: number, singulier: string, plurielTexte: string) =>
   `${n} ${n > 1 ? plurielTexte : singulier}`;
@@ -55,11 +55,16 @@ export const RestrictionsEauTourisme = ({
 
   const activites = activitesPresentes(tableCommune, stationsSki);
   const presents = [
-    activites.campings > 0 &&
-      `${pluriel(activites.campings, 'camping', 'campings')} (${pluriel(activites.communesCampings, 'commune', 'communes')})`,
-    activites.stations > 0 &&
-      `${pluriel(activites.stations, 'station de ski', 'stations de ski')} (${pluriel(activites.communesStations, 'commune', 'communes')})`
-  ].filter((p): p is string => Boolean(p));
+    { ...activites.campings, singulier: 'camping', plurielTexte: 'campings' },
+    { ...activites.hotels, singulier: 'hôtel', plurielTexte: 'hôtels' },
+    { ...activites.golfs, singulier: 'golf', plurielTexte: 'golfs' },
+    { ...activites.stations, singulier: 'station de ski', plurielTexte: 'stations de ski' }
+  ]
+    .filter((a) => a.nombre > 0)
+    .map(
+      (a) =>
+        `${pluriel(a.nombre, a.singulier, a.plurielTexte)} (${pluriel(a.communes, 'commune', 'communes')})`
+    );
 
   const codesStations = new Set(
     stationsSki.filter((c) => c.stations.length > 0).map((c) => c.code_geographique)
